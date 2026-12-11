@@ -55,6 +55,15 @@ limitations, and [CPU evidence](docs/cpu-results.md) for preliminary measurement
 The technical report is the last stage; its [outline and template preparation](report/README.md)
 contain no fabricated GPU or learning-quality results.
 
+[Regression CI](docs/validation-ci.md) adds frozen native expectations and live
+Simglucose comparisons; CUDA qualification is an explicit manual workflow.
+The attached Isaac Gym paper informs the [learning and figure protocol](docs/isaac-gym-study.md).
+Read the [rental and data-return plan](docs/gpu-rental-and-data.md) before renting:
+GPU access and full learning-quality runners remain prerequisites. The planned
+US$100 study ceiling is a budget constraint, not a live price quote or permission
+to purchase compute.
+
+
 Scientific behavior also changed: meal digestion now converts food grams to
 milligrams consistently with Simglucose 0.2.11, resets clear episode histories,
 sensors take an initial measurement at time zero, and SBB targets/meal cooldown

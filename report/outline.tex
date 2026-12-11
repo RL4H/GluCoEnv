@@ -16,9 +16,10 @@ equivalence or learning-efficiency conclusion is asserted by this outline.
 \end{reportabstract}
 \section{Motivation and related work}
 Describe the research iteration-cost problem and the user's Isaac Gym
-inspiration. Review arXiv:2108.10470 directly before finalizing this section;
-network access to the paper was denied during preparation. Distinguish
-GPU-resident simulation throughput from time to a useful learned policy.
+inspiration. The supplied arXiv:2108.10470v2 PDF has now been reviewed,
+including Sections 4--6 and Appendices A.2--A.4. Use the page/figure mapping in
+\texttt{docs/isaac-gym-study.md} for the related-work and experiment discussion.
+Distinguish GPU-resident simulation throughput from time to a useful learned policy.
 \section{Patient model and numerical fidelity}
 State the 13-state model, units, parameters, action semantics and simulator
 versions. Present all-subject protocol comparisons, solver convergence,
@@ -31,7 +32,10 @@ to source revisions and accuracy gates. Results pending.
 \section{Experimental method}
 Report exact CPU/GPU allocation, software, warmup/compilation, repeated timing,
 memory/energy collection, workload definitions, matched baselines and cost
-assumptions. Use independent runs and prespecified uncertainty calculations.
+assumptions. Use five independent training seeds with mean and standard
+deviation, paired curves against wall time and interactions, and prespecified
+uncertainty calculations. Keep environment count, rollout horizon and collected
+batch explicit in the fixed-experience and horizon-rescue experiments.
 \section{Performance and scalability}
 Insert generated throughput, capacity, cold-start amortization and cost figures
 only after the corresponding hardware runs complete. Record failed gates,
@@ -39,7 +43,10 @@ out-of-memory limits and unrun configurations explicitly. Results pending.
 \section{Learning efficiency and experiment cost}
 Compare fixed-interaction and fixed-wall-budget PPO studies across multiple
 seeds and held-out subjects/scenarios. Report physiological evaluation metrics
-and time/cost to prespecified quality thresholds. Results pending.
+and time/cost to prespecified quality thresholds. Treat feedforward versus
+windowed-LSTM PPO as an architecture ablation; separately evaluate validated
+SAC and TD3 implementations with explicit replay/update-to-data accounting.
+The current PPO timing CLI is insufficient for those learning curves. Results pending.
 \section{Limitations}
 Separate numerical agreement from clinical validity, component stochasticity,
 solver approximations, hardware specificity and unvalidated capabilities.
@@ -48,9 +55,9 @@ Link source revision/archive hashes, experiment manifests, raw traces, figure
 generation scripts and the pinned report-template revision. Do not replace
 missing experiments with synthetic result illustrations.
 \begin{thebibliography}{9}
-\bibitem{isaacgym} Isaac Gym: High Performance GPU-Based Physics Simulation
-For Robot Learning. arXiv:2108.10470.
-\url{https://arxiv.org/abs/2108.10470}. Direct review pending.
+\bibitem{isaacgym} V. Makoviychuk et al. Isaac Gym: High Performance GPU-Based
+Physics Simulation For Robot Learning. arXiv:2108.10470v2, 25 August 2021.
+\url{https://arxiv.org/abs/2108.10470v2}. Reviewed from the user-supplied PDF.
 \bibitem{simglucose} Simglucose, pinned reference version 0.2.11.
 \url{https://github.com/jxx123/simglucose}.
 \bibitem{template} symbiont64 report template, commit
