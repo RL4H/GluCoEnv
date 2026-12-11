@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "patient_source_sha256": "161286fcb26ceebbae92a22f93298f82b556ee0d5c5023a453a2cb762e0e6645",
+  "simulator_python_sha256": "9656ce50500b033cf8deffcc435597c18bddf92c1942c955040bd823505a4cdf",
+  "archive": "compensated-source.tar.gz",
+  "archive_sha256": "5437cfd5df200bfaa02815e1bad1ffed5c1102d7faa311cf996c2a1a6b0dabec",
+  "scope": "Numerical qualification source after compensated float32 RK4 accumulation; throughput figure uses the separate earlier optimized-source.tar.gz.",
+  "files": [
+    {
+      "path": "glucoenv/T1DEnv.py",
+      "sha256": "b2298ab0326c72f5ee1fe4cb5a36db7b559081c5c8f3f72ffba36356d22adaf3"
+    },
+    {
+      "path": "glucoenv/__init__.py",
+      "sha256": "1ab4f42329d4d02bff9ec11268b74bfbcf6b2003486852dfbf2795b0b593c441"
+    },
+    {
+      "path": "glucoenv/agent/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "glucoenv/agent/ppo/models.py",
+      "sha256": "40b00a0acea66d1567043b5881724fa07590219a5bc0b9ef3912252ae8456d19"
+    },
+    {
+      "path": "glucoenv/agent/ppo/ppo.py",
+      "sha256": "202d2b4f0062b4535df7d76d02b8f18d314b8e2d9ecc3cc7bb6af454ac18cbf4"
+    },
+    {
+      "path": "glucoenv/agent/sbb/benchmark.py",
+      "sha256": "096cbf975e2eeb1fe7624a7fe8b808e4a2f9eb085cc171fca8d674e6c266d103"
+    },
+    {
+      "path": "glucoenv/agent/utils/buffers.py",
+      "sha256": "bebef718821a6b9068b1f8360d808df822d8962930fd9032c302085211b38996"
+    },
+    {
+      "path": "glucoenv/agent/utils/reward_normalizer.py",
+      "sha256": "8eddf3cbda8a8e331abd029b147fc33990455f430fc9232ada270397cdd721c4"
+    },
+    {
+      "path": "glucoenv/agent/utils/utils.py",
+      "sha256": "5d77911205b73e92aa303c67c90acfd90f2a1f02c49401afe887ceede1b3aae7"
+    },
+    {
+      "path": "glucoenv/env/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "glucoenv/env/core.py",
+      "sha256": "79269e36a5fe7009836a2817fb5559f3d1833a67ac6c7a470c4da5fc4abc5387"
+    },
+    {
+      "path": "glucoenv/env/env.py",
+      "sha256": "3b0ecc1aa449c163cb9e312279c1af7759f59b115734c542a626bfef98bf5fdb"
+    },
+    {
+      "path": "glucoenv/env/memory.py",
+      "sha256": "4fe84030267c3914d20eaa16236ab7b07d471f4d4bc46917efecb1296b8b2c14"
+    },
+    {
+      "path": "glucoenv/env/patient.py",
+      "sha256": "161286fcb26ceebbae92a22f93298f82b556ee0d5c5023a453a2cb762e0e6645"
+    },
+    {
+      "path": "glucoenv/env/pump.py",
+      "sha256": "44bcda05f5536757b72d63a091f81a13a114b0428d6e021de64685b72f189b36"
+    },
+    {
+      "path": "glucoenv/env/reward.py",
+      "sha256": "e688d34bf5240de941a978549b3c65671d85c43fb0a4397a54965c4d9949d86d"
+    },
+    {
+      "path": "glucoenv/env/scenario.py",
+      "sha256": "cf013bbc27ce8439fc0a794580d3045a9cf431a98874a70b54d0af94495f2b44"
+    },
+    {
+      "path": "glucoenv/env/sensor.py",
+      "sha256": "a81e1b9a5fbe4bf9deb1d626651dc97ff4c70f7dd0675adeccdf15781ecd8c55"
+    },
+    {
+      "path": "glucoenv/utils/utils.py",
+      "sha256": "9c9fc732250efa17a862904c27ec4bbee1f4af61ceed3514332cedc7e508552b"
+    },
+    {
+      "path": "glucoenv/visualiser/T1DVisu.py",
+      "sha256": "263d099c0d624f50eb3f99a4287a184721ed616f9afa40a662ff35455c60b467"
+    },
+    {
+      "path": "glucoenv/visualiser/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

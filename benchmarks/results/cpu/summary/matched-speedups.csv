@@ -1,0 +1,7 @@
+n_envs,optimized_backend,baseline,ratio_of_median_throughputs,comparison
+1,glucoenv,legacy,4.0637767958276765,matched no-meal basal patient workload; native solver tolerances differ
+1,glucoenv,simglucose,0.25496086881262425,matched no-meal basal patient workload; native solver tolerances differ
+8,glucoenv,legacy,7.785762949214586,matched no-meal basal patient workload; native solver tolerances differ
+8,glucoenv,simglucose,2.38256681553238,matched no-meal basal patient workload; native solver tolerances differ
+32,glucoenv,legacy,17.666554770411885,matched no-meal basal patient workload; native solver tolerances differ
+32,glucoenv,simglucose,9.79963279031655,matched no-meal basal patient workload; native solver tolerances differ

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "config": {
+    "n_envs": 32,
+    "mode": "env",
+    "patient": "adolescent#001",
+    "device": "cpu",
+    "solver": "dopri5",
+    "substeps": 32,
+    "dtype": "float32",
+    "compile": false,
+    "warmup": 2,
+    "steps": 3,
+    "threads": 1,
+    "seed": 0,
+    "output_dir": "results/profiles/cpu-dopri5-n32",
+    "backend": "glucoenv"
+  },
+  "metadata": {
+    "python": "3.10.12 (main, Jul 26 2023, 13:20:36) [Clang 16.0.3 ]",
+    "torch_math_settings": {
+      "float32_matmul_precision": "highest",
+      "cuda_matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "cudnn_benchmark": false,
+      "deterministic_algorithms": false
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "versions": {
+      "torch": "2.2.0+cpu",
+      "torchdiffeq": "0.2.3",
+      "numpy": "1.26.3",
+      "scipy": "1.15.3",
+      "glucoenv": "0.1.0"
+    },
+    "source_root": "/workspace/GluCoEnv",
+    "simulator_source_root": "/workspace/GluCoEnv/glucoenv",
+    "source_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "source_dirty": true,
+    "legacy_source_matches_ref": null,
+    "python_source_sha256": "f03b7902f9653df06f22f694837f82e3594bd2b8a3c03d018c73fde3c7903a7d",
+    "worker_pid": 8152
+  },
+  "cuda": {},
+  "activities": [
+    "CPU"
+  ],
+  "init_seconds": 1.3440524319998985,
+  "cold_first_step_seconds": 0.07746057899976222,
+  "warmup_seconds": 0.13910910599997806,
+  "profiled_wall_seconds": 17.620374820000052,
+  "profiled_steps": 3,
+  "profiled_transitions": 96,
+  "minutes_per_transition": 5,
+  "profiler_event_count": 195650,
+  "operator_count": 81,
+  "trace_event_count": 415924,
+  "trace_step_regions": 3,
+  "trace_sha256": "194cef0be757cdec45d0c1d616eb89cf02e45a18085850aa931fa08b7b877cef",
+  "trace_bytes": 129075034,
+  "trace_path": "/workspace/GluCoEnv/results/profiles/cpu-dopri5-n32/trace.json",
+  "peak_process_rss_bytes": 2600718336,
+  "peak_cuda_allocated_bytes": null,
+  "peak_cuda_reserved_bytes": null,
+  "notes": [
+    "Full environment with GuardianRT/Insulet, no meals, fixed 0.01 U/min action.",
+    "Sensor RNG streams and reward implementations differ from Simglucose; this is a throughput profile, not trajectory parity.",
+    "Environment termination and autoreset behavior is included and can differ between implementations.",
+    "Adaptive GluCoEnv uses rtol=1e-8, atol=1e-8; RK4 uses the configured fixed substeps. Native Simglucose uses different solver tolerances.",
+    "Cold first step (including optional compilation) and warmup are outside the capture.",
+    "Profiler timings include instrumentation overhead; use throughput.py for speed comparisons.",
+    "CPU/CUDA synchronization occurs at capture boundaries; operator tables separate host and device time.",
+    "RSS is the process-lifetime peak including imports, initialization and profiler buffers."
+  ]
+}

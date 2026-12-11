@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "scope": "deterministic patient dynamics, no CGM/pump/controller/episode resets",
+  "config": {
+    "reference_python": "/workspace/.venvs/simglucose/bin/python",
+    "backend": "legacy",
+    "legacy_root": "/workspace/glucoenv-baseline",
+    "subjects": "adolescent#001,adult#001,child#001",
+    "protocol": "meal",
+    "minutes": 120,
+    "solver": "dopri5",
+    "substeps": 4,
+    "dtype": "float64",
+    "device": "cpu",
+    "compile": false,
+    "threads": 1,
+    "seed": 0,
+    "rtol": 1e-08,
+    "atol": 1e-08,
+    "bg_max_tolerance": 0.5,
+    "state_relative_tolerance": 0.002,
+    "output": "results/benchmarks/reference-legacy-meal.json",
+    "save_trajectories": true
+  },
+  "subjects": [
+    "adolescent#001",
+    "adult#001",
+    "child#001"
+  ],
+  "results": [
+    {
+      "protocol": "meal",
+      "passed": false,
+      "metrics": {
+        "finite": true,
+        "bg_max_abs_mg_dl": 134.56685285294654,
+        "bg_rmse_mg_dl": 41.82237198610867,
+        "state_max_abs": [
+          0.00011656483411570662,
+          18160.520712805446,
+          4170.12519034303,
+          276.99375752252547,
+          147.43708034365363,
+          6.927791673660977e-14,
+          7.180789004341643e-13,
+          9.805489753489383e-13,
+          7.247535904753022e-13,
+          2.2648549702353193e-14,
+          7.389644451905042e-13,
+          1.2789769243681803e-12,
+          258.29107465752907
+        ],
+        "state_rmse": [
+          3.498903042643727e-05,
+          8356.520999718015,
+          1625.3587425618834,
+          100.3531159759443,
+          49.43589543970024,
+          2.5953559432455605e-14,
+          2.719465234834078e-13,
+          3.8979234219397263e-13,
+          2.9124445319058403e-13,
+          9.094021510001272e-15,
+          2.829256900094095e-13,
+          4.327917088481891e-13,
+          80.26246801935835
+        ],
+        "state_normalized_max": 1.6288859154429434,
+        "normalization": "absolute error / max(1, abs(reference state))",
+        "initial_state_max_abs": 0.0
+      },
+      "per_patient": {
+        "adolescent#001": {
+          "finite": true,
+          "bg_max_abs_mg_dl": 6.1770497460914955,
+          "bg_rmse_mg_dl": 1.8008535334035662,
+          "state_max_abs": [
+            1.2572927516885102e-06,
+            3671.22982403242,
+            959.2536852958476,
+            17.1931765206067,
+            9.03548697939695,
+            3.197442310920451e-14,
+            1.4968722766311157e-13,
+            6.821210263296962e-13,
+            6.110667527536862e-13,
+            1.8207657603852567e-14,
+            4.192202140984591e-13,
+            5.542233338928781e-13,
+            10.388562262976677
+          ],
+          "state_rmse": [
+            6.488552555146902e-07,
+            1255.6432628225346,
+            433.3563114765328,
+            5.808358702980469,
+            2.6775641507818557,
+            1.1931746523528973e-14,
+            8.038180218856873e-14,
+            3.423085305269029e-13,
+            2.776554461904345e-13,
+            7.851552199302805e-15,
+            1.388682916142856e-13,
+            2.4351809047114745e-13,
+            3.0286754724781173
+          ],
+          "state_normalized_max": 0.5189532160554401,
+          "normalization": "absolute error / max(1, abs(reference state))",
+          "initial_state_max_abs": 0.0
+        },
+        "adult#001": {
+          "finite": true,
+          "bg_max_abs_mg_dl": 34.1742022438992,
+          "bg_rmse_mg_dl": 14.116717178310884,
+          "state_max_abs": [
+            4.1818409954430535e-05,
+            16937.0129306062,
+            3730.0808076058975,
+            74.16781571844524,
+            43.30461287716619,
+            4.440892098500626e-14,
+            3.627078974121026e-13,
+            9.805489753489383e-13,
+            6.963318810448982e-13,
+            2.2648549702353193e-14,
+            7.389644451905042e-13,
+            1.2789769243681803e-12,
+            65.45043213751575
+          ],
+          "state_rmse": [
+            2.3016877640831186e-05,
+            8574.627838591932,
+            2048.0016218444466,
+            36.13781130619121,
+            18.206721025996643,
+            1.948512967156687e-14,
+            2.019131768511111e-13,
+            4.631460254808202e-13,
+            2.648544104152944e-13,
+            1.1122397801922216e-14,
+            3.1865077462509564e-13,
+            6.836314594485413e-13,
+            27.036336739901007
+          ],
+          "state_normalized_max": 1.6100948960322399,
+          "normalization": "absolute error / max(1, abs(reference state))",
+          "initial_state_max_abs": 0.0
+        },
+        "child#001": {
+          "finite": true,
+          "bg_max_abs_mg_dl": 134.56685285294654,
+          "bg_rmse_mg_dl": 71.02680915184175,
+          "state_max_abs": [
+            0.00011656483411570662,
+            18160.520712805446,
+            4170.12519034303,
+            276.99375752252547,
+            147.43708034365363,
+            6.927791673660977e-14,
+            7.180789004341643e-13,
+            7.389644451905042e-13,
+            7.247535904753022e-13,
+            1.4654943925052066e-14,
+            5.684341886080801e-13,
+            3.126388037344441e-13,
+            258.29107465752907
+          ],
+          "state_rmse": [
+            5.605799747646054e-05,
+            11592.818772082874,
+            1882.3561805070292,
+            169.9192903157838,
+            83.62457314375307,
+            3.871336833992225e-14,
+            4.1789301237870053e-13,
+            3.5232774388205787e-13,
+            3.274592936949635e-13,
+            7.921431491246806e-15,
+            3.454245498178403e-13,
+            1.878109608322964e-13,
+            136.33068230682574
+          ],
+          "state_normalized_max": 1.6288859154429434,
+          "normalization": "absolute error / max(1, abs(reference state))",
+          "initial_state_max_abs": 0.0
+        }
+      },
+      "glucoenv_seconds": 2.8784213870001167,
+      "simglucose_seconds": 0.6284878769999978,
+      "timing_scope": "trajectory collection, no steady-state warmup; use throughput CLI for speed claims",
+      "trajectory_file": "results/benchmarks/reference-legacy-meal-meal.npz"
+    }
+  ],
+  "metadata": {
+    "git_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "git_dirty": true,
+    "tracked_diff_sha256": "173f814cdf07d0c98dcc005e6171fbcb687feddfe72b4c06095116cdc00dbd8d",
+    "python": "3.10.12",
+    "torch": "2.2.0+cpu",
+    "simglucose": "0.2.11",
+    "numpy": "1.26.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cuda_device": null
+  },
+  "limitations": [
+    "Engineering parity thresholds, not clinical validation.",
+    "Float32 or fixed-step/compiled modes require their own independent gates.",
+    "Simglucose uses SciPy dopri5 defaults; GluCoEnv uses configured tolerances.",
+    "Meal protocol includes events at minutes30,360,720; challenge adds35,1080 and insulin perturbations."
+  ]
+}

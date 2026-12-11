@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "config": {
+    "backend": "simglucose",
+    "reference_python": "/workspace/.venvs/simglucose/bin/python",
+    "legacy_root": "/workspace/glucoenv-baseline",
+    "legacy_ref": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "mode": "patient",
+    "patient": "adolescent#001",
+    "n_envs": 32,
+    "steps": 100,
+    "warmup": 10,
+    "repetitions": 5,
+    "solver": "dopri5",
+    "substeps": 4,
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1,
+    "seed": 0,
+    "compile": false,
+    "output": "results/benchmarks/cpu/robust-simglucose-patient-n32-float64.json"
+  },
+  "effective_dtype": "float64",
+  "minutes_per_transition": 1,
+  "init_seconds": 0.47230092400013746,
+  "cold_first_step_seconds": 0.18218034500000613,
+  "warmup_seconds": 0.4634105449999879,
+  "repetition_state": "continuing trajectory; no reset between timed repetitions",
+  "samples": [
+    {
+      "repetition": 0,
+      "seconds": 4.207002825000018,
+      "process_cpu_seconds": 4.1875392499999995,
+      "transitions": 3200,
+      "transitions_per_second": 760.6365227482314,
+      "simulated_patient_minutes_per_second": 760.6365227482314,
+      "peak_process_rss_bytes": 123842560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 1,
+      "seconds": 3.7593283209998845,
+      "process_cpu_seconds": 3.7478941069999996,
+      "transitions": 3200,
+      "transitions_per_second": 851.2158893184627,
+      "simulated_patient_minutes_per_second": 851.2158893184627,
+      "peak_process_rss_bytes": 123842560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 2,
+      "seconds": 3.487846064999985,
+      "process_cpu_seconds": 3.4824786460000006,
+      "transitions": 3200,
+      "transitions_per_second": 917.4716832005639,
+      "simulated_patient_minutes_per_second": 917.4716832005639,
+      "peak_process_rss_bytes": 123842560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 3,
+      "seconds": 3.3996034490000966,
+      "process_cpu_seconds": 3.3891603870000004,
+      "transitions": 3200,
+      "transitions_per_second": 941.2862552958038,
+      "simulated_patient_minutes_per_second": 941.2862552958038,
+      "peak_process_rss_bytes": 123842560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 4,
+      "seconds": 3.4444536650000828,
+      "process_cpu_seconds": 3.442783521999999,
+      "transitions": 3200,
+      "transitions_per_second": 929.0297711117339,
+      "simulated_patient_minutes_per_second": 929.0297711117339,
+      "peak_process_rss_bytes": 123842560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    }
+  ],
+  "summary": {
+    "median_seconds": 3.487846064999985,
+    "median_transitions_per_second": 917.4716832005639,
+    "min_seconds": 3.3996034490000966,
+    "max_seconds": 4.207002825000018
+  },
+  "metadata": {
+    "python": "3.10.12 (main, Jul 26 2023, 13:20:36) [Clang 16.0.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "logical_cpu_count": 5,
+    "versions": {
+      "numpy": "1.26.3",
+      "scipy": "1.15.3",
+      "simglucose": "0.2.11"
+    },
+    "source_root": "/workspace/GluCoEnv",
+    "simulator_source_root": "/workspace/.venvs/simglucose/lib/python3.10/site-packages/simglucose",
+    "source_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "source_dirty": true,
+    "legacy_source_matches_ref": null,
+    "python_source_sha256": "77a9b3a300c9fb7708427a1809f678b6574a2f23c5aa1dae2c24e7d08e7bf6bc",
+    "worker_pid": 4168
+  },
+  "cuda": {},
+  "notes": [
+    "Native sequential Simglucose patients; no meals; basal insulin u2ss*BW/6000 U/min."
+  ]
+}
