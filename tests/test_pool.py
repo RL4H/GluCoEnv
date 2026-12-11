@@ -1,5 +1,6 @@
 """Check native multicore cohort partitioning and independent reference workers."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import unittest
 from benchmarks.pool import partition_indices
 
 
-REFERENCE = Path('/workspace/.venvs/simglucose/bin/python')
+REFERENCE = Path(os.environ.get('GLUCOENV_REFERENCE_PYTHON', '/workspace/.venvs/simglucose/bin/python'))
 
 
 class PartitionTests(unittest.TestCase):
