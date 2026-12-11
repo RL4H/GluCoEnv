@@ -18,7 +18,7 @@ class FeatureExtractor(nn.Module):
 
     def forward(self, s):
         output, (hid, cell) = self.LSTM(s)
-        lstm_output = hid.view(hid.size(1), -1)  # => batch , layers * hid
+        lstm_output = hid.transpose(0, 1).reshape(hid.size(1), -1)
         return lstm_output
 
 
@@ -40,18 +40,22 @@ class ActionModule(nn.Module):
         self.sigma = NormedLinear(self.last_hidden, self.output, scale=0.1)
         self.normalDistribution = torch.distributions.Normal
 
-    def forward(self, extract_states):
+    def distribution_parameters(self, extract_states):
         fc_output1 = F.relu(self.fc_layer1(extract_states))
         fc_output2 = F.relu(self.fc_layer2(fc_output1))
         fc_output = F.relu(self.fc_layer3(fc_output2))
         mu = torch.tanh(self.mu(fc_output))
-        sigma = torch.sigmoid(self.sigma(fc_output) + 1e-5)  # * 0.66
-        batch_size = sigma.shape[0]
-        z = self.normalDistribution(torch.zeros(batch_size, 1, device=self.device),
-                                    torch.ones(batch_size, 1, device=self.device)).sample()
+        sigma = torch.sigmoid(self.sigma(fc_output) + 1e-5).clamp_min(torch.finfo(fc_output.dtype).eps)
+        return mu, sigma
+
+    def forward(self, extract_states):
+        mu, sigma = self.distribution_parameters(extract_states)
+        z = torch.randn_like(mu)
         action = mu + sigma * z
         action = torch.clamp(action, -1, 1)
-        dst = self.normalDistribution(mu, sigma)
+        # Positive bounded scale is constructed above. Distribution validation
+        # would otherwise synchronize CUDA tensors during every rollout step.
+        dst = self.normalDistribution(mu, sigma, validate_args=False)
         log_prob = dst.log_prob(action)
         return mu, sigma, action, log_prob
 
@@ -93,6 +97,9 @@ class ActorNetwork(nn.Module):
         mu, sigma, action, log_prob = self.ActionModule.forward(extract_states)
         return mu, sigma, action, log_prob
 
+    def distribution_parameters(self, s):
+        return self.ActionModule.distribution_parameters(self.FeatureExtractor(s))
+
 
 class CriticNetwork(nn.Module):
     def __init__(self, args, device):
@@ -119,24 +126,28 @@ class ActorCritic(nn.Module):
         self.distribution = torch.distributions.Normal
         self.is_testing_worker = False
 
+    @torch.no_grad()
     def get_action(self, s):
-        _, _, actions, log_probs = self.Actor(s.to(self.device))
-        values = self.Critic(s.to(self.device))
+        s = s.to(device=self.device, dtype=next(self.Actor.parameters()).dtype)
+        _, _, actions, log_probs = self.Actor(s)
+        values = self.Critic(s)
         return actions.detach().to(self.env_device), values.detach().to(self.env_device), log_probs.detach().to(self.env_device)
 
+    @torch.no_grad()
     def get_final_value(self, s):
-        return self.Critic(s.to(self.device)).detach().to(self.env_device)
+        s = s.to(device=self.device, dtype=next(self.Critic.parameters()).dtype)
+        return self.Critic(s).detach().to(self.env_device)
 
     def evaluate_actor(self, state, action):  # evaluate batch
-        action_mean, action_std, _, _ = self.Actor(state)
-        dist = self.distribution(action_mean, action_std)
+        action_mean, action_std = self.Actor.distribution_parameters(state)
+        dist = self.distribution(action_mean, action_std, validate_args=False)
         action_logprobs = dist.log_prob(action)
         dist_entropy = dist.entropy()
         return action_logprobs, dist_entropy
 
     def evaluate_critic(self, state):  # evaluate batch
         state_value = self.Critic(state)
-        return torch.squeeze(state_value)  # todo is this redundant
+        return state_value.squeeze(-1)
 
     def save(self, episode):
         actor_path = self.experiment_dir + '/checkpoints/episode_' + str(episode) + '_Actor.pth'

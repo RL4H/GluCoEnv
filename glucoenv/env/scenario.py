@@ -53,7 +53,7 @@ class Scenario(nn.Module):
         filt_time = (((self.meal_times - ma) <= daily_t) & (daily_t <= self.meal_times)) * self.meal_times
         time, _ = torch.max(filt_time, 1)
         time = torch.unsqueeze(time, 1)
-        time_delta = time - t
+        time_delta = time - daily_t
         time_delta = torch.max(time_delta, self.cont_zeros)
         return cho, time_delta
 

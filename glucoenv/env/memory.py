@@ -21,12 +21,12 @@ class Memory(nn.Module):
         self.const_ones = torch.ones(self.n_steps, self.n_env, device=self.device, dtype=torch.float32)
 
     def update(self, step, glucose, CGM, insulin, CHO, MA, t):
-        self.glucose[step, :] = glucose[0]
-        self.insulin[step, :] = insulin[0]
-        self.CHO[step, :] = CHO[0]
-        self.cgm[step, :] = CGM[0]
-        self.t[step, :] = t[0]
-        self.MA[step, :] = MA[0]
+        self.glucose[step, :] = glucose.detach().reshape(self.n_env)
+        self.insulin[step, :] = insulin.detach().reshape(self.n_env)
+        self.CHO[step, :] = CHO.detach().reshape(self.n_env)
+        self.cgm[step, :] = CGM.detach().reshape(self.n_env)
+        self.t[step, :] = t.detach().reshape(self.n_env)
+        self.MA[step, :] = MA.detach().reshape(self.n_env)
 
     def reset(self):
         self.t = self.const_ones * 0

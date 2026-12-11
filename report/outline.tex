@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{symbiont64}
+\reportmeta{GluCoEnv study protocol}{Study outline | empirical report pending}
+\hypersetup{pdftitle={GluCoEnv parallel simulation study protocol}}
+\begin{document}
+\reporttitle{GluCoEnv: parallel glucose simulation study}
+  {Authors and affiliations to be completed}
+  {STUDY OUTLINE}
+  {December 2026 | results pending}
+  {}
+\begin{reportabstract}
+This document specifies the planned numerical validation, performance and
+reinforcement-learning study of GluCoEnv against Simglucose. Empirical GPU
+results and the final technical report are pending. No speedup, clinical
+equivalence or learning-efficiency conclusion is asserted by this outline.
+\end{reportabstract}
+\section{Motivation and related work}
+Describe the research iteration-cost problem and the user's Isaac Gym
+inspiration. Review arXiv:2108.10470 directly before finalizing this section;
+network access to the paper was denied during preparation. Distinguish
+GPU-resident simulation throughput from time to a useful learned policy.
+\section{Patient model and numerical fidelity}
+State the 13-state model, units, parameters, action semantics and simulator
+versions. Present all-subject protocol comparisons, solver convergence,
+precision and batch-composition effects. Explain corrected model differences
+separately from implementation optimizations. Results pending.
+\section{System architecture}
+Describe batched tensor state, integration choices, device residency, sensor
+generation, resets and PPO rollout/update flow. Provide an ablation table tied
+to source revisions and accuracy gates. Results pending.
+\section{Experimental method}
+Report exact CPU/GPU allocation, software, warmup/compilation, repeated timing,
+memory/energy collection, workload definitions, matched baselines and cost
+assumptions. Use independent runs and prespecified uncertainty calculations.
+\section{Performance and scalability}
+Insert generated throughput, capacity, cold-start amortization and cost figures
+only after the corresponding hardware runs complete. Record failed gates,
+out-of-memory limits and unrun configurations explicitly. Results pending.
+\section{Learning efficiency and experiment cost}
+Compare fixed-interaction and fixed-wall-budget PPO studies across multiple
+seeds and held-out subjects/scenarios. Report physiological evaluation metrics
+and time/cost to prespecified quality thresholds. Results pending.
+\section{Limitations}
+Separate numerical agreement from clinical validity, component stochasticity,
+solver approximations, hardware specificity and unvalidated capabilities.
+\section*{Reproducibility}
+Link source revision/archive hashes, experiment manifests, raw traces, figure
+generation scripts and the pinned report-template revision. Do not replace
+missing experiments with synthetic result illustrations.
+\begin{thebibliography}{9}
+\bibitem{isaacgym} Isaac Gym: High Performance GPU-Based Physics Simulation
+For Robot Learning. arXiv:2108.10470.
+\url{https://arxiv.org/abs/2108.10470}. Direct review pending.
+\bibitem{simglucose} Simglucose, pinned reference version 0.2.11.
+\url{https://github.com/jxx123/simglucose}.
+\bibitem{template} symbiont64 report template, commit
+\texttt{3e4196c2de67a6d373ec9a70546485ef8df99b52}.
+\url{https://github.com/symbiont64/latex-template}.
+\end{thebibliography}
+\end{document}
