@@ -82,6 +82,18 @@ Repeat the reference command with each solver (`dopri5`, `rk4`) and dtype (`floa
 
 ## Review rules and remaining gaps
 
+The same CPU job now discovers the research learner regressions under
+`tests/test_learning_*.py`: bounded PPO likelihood/GAE, SAC/TD3 targets and
+optimizers, replay wrapping, complete held-out evaluation, actor exports,
+full-state continuation, wall-cap carry-over, checkpoint retention, SIGTERM
+recovery and study-budget accounting. Actual simulator training tests compare
+resumed and uninterrupted checkpoints, including optimizer, replay, physiology
+and RNG state. Changes under `experiments/` also trigger the workflow. These
+checks detect implementation regressions; they do not assert learned-policy
+convergence. Reproduction commands are described in
+[the learning pipeline guide](learning-pipelines.md) and
+[study admission](rl-study-readiness.md).
+
 Expected values, native pins, patient data, units, solver settings and acceptance thresholds are scientific changes. Generate candidate fixtures to new temporary paths, inspect their independent provenance, compare parameter/protocol changes, and run the full live matrix before deliberately replacing reviewed fixtures and their pinned test digests. The offline generators are [trajectory checkpoints](../.github/scripts/update_numerical_fixture.py) and [native RHS](../.github/scripts/update_rhs_fixture.py); both refuse accidental overwrites. Do not regenerate expected results from GluCoEnv or automatically accept changed outputs to make CI pass.
 
 Repository administrators should require the CPU unit and four reference checks and scientific-owner review for the fixtures, generators, thresholds, patient data and workflow files. Branch protection/required reviews are GitHub repository settings; these files do not create or verify those settings. Protecting only a checksum in the same editable pull request cannot replace independent review.
@@ -91,3 +103,12 @@ The deterministic native checks exclude CGM noise, pumps, rewards/controllers an
 Local verification used newly installed main/reference environments from the committed setup instructions. Both `pip check` runs passed. With `GLUCOENV_TEST_COMPILE=1` and `GLUCOENV_REFERENCE_PYTHON=/workspace/.ci-repro/reference/bin/python`, the final whole test collection completed with **141 passed and 8 CUDA-dependent skips** in 71.46 seconds, including real CPU compilation and native multiprocessing tests using the fresh locked reference environment. All **12 representative live comparisons** passed: four solver/precision configurations × three protocols × three subjects × 400 minutes. Local configurations reused the verified native cache after its first independent native generation; hosted workflow jobs start with fresh job-local caches.
 
 Both workflow files pass Actionlint 1.7.7, YAML parsing, and shell syntax checks. These checks ran on the Cloud Linux machine, not a remote GitHub-hosted Ubuntu runner. No remote GitHub Actions run or manual GPU job is claimed until those jobs actually execute after review.
+
+After adding the research PPO/SAC/TD3 pipelines, the complete locked CPU suite
+passed **246 tests with 10 CUDA-dependent skips** in 121.79 seconds, with real CPU
+compilation and native multiprocessing enabled. A fresh representative RK4-32
+float32 native comparison passed basal, meal and challenge protocols for three
+age-stratified subjects over 400 minutes. The separate source-bound CPU proof
+also runs all four algorithm/architecture identifiers through full, paused and
+resumed training. Retained evidence and its scope are linked from
+[the learning study readiness record](rl-study-readiness.md).

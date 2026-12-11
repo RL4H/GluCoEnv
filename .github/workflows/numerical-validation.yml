@@ -4,7 +4,7 @@ on:
   pull_request: {}
   push:
     branches: [main]
-    paths: ['glucoenv/**', 'benchmarks/**', 'tests/**', '.github/**', 'pyproject.toml', 'setup.py']
+    paths: ['glucoenv/**', 'benchmarks/**', 'experiments/**', 'tests/**', '.github/**', 'pyproject.toml', 'setup.py']
   schedule:
     - cron: '17 19 * * 0'
   workflow_dispatch:
@@ -35,7 +35,7 @@ env:
 
 jobs:
   unit:
-    name: CPU unit and frozen native regressions
+    name: CPU simulator, training and native regressions
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
@@ -62,7 +62,7 @@ jobs:
           "${{ steps.setup.outputs.main-python }}" .github/scripts/validation-metadata.py --reference-python "${{ steps.setup.outputs.reference-python }}" --output results/ci/identity.json
           "${{ steps.setup.outputs.main-python }}" -m pip freeze > results/ci/main-freeze.txt
           "${{ steps.setup.outputs.reference-python }}" -m pip freeze > results/ci/reference-freeze.txt
-      - name: Run unit, state-isolation, and frozen-reference regressions
+      - name: Run simulator, learner, evaluation, resume and frozen-reference regressions
         env:
           GLUCOENV_REFERENCE_PYTHON: ${{ steps.setup.outputs.reference-python }}
         run: '"${{ steps.setup.outputs.main-python }}" -m pytest -q --junitxml=results/ci/unit.xml'

@@ -27,6 +27,10 @@ class LearningPlanTests(unittest.TestCase):
                 self.assertEqual(job['rollout_batch'], 36864)
             if job['budget']['kind'] == 'interactions':
                 self.assertEqual(job['budget']['target'] % job['rollout_batch'], 0)
+            self.assertEqual(job['ppo']['objective_version'], 'discounted-gae-tanh-v1')
+            self.assertEqual(job['ppo']['return_type'], 'discount')
+            self.assertEqual(job['ppo']['gamma'], .99)
+            self.assertEqual(job['ppo']['gae_lambda'], .95)
 
     def test_disjoint_balanced_subjects_and_five_training_seeds(self):
         plan = make_plan()

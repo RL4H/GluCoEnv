@@ -25,10 +25,10 @@ REPORT_CORE_RULES = (
     ('td3', 'off_policy_parallelism', ((144, None),)),
 )
 READINESS = {
-    'bounded_action_likelihood': 'missing: historical clipped-Gaussian density is not a valid exact likelihood at action bounds',
-    'learning_runner': 'missing: benchmarks.ppo measures short optimizer throughput, not complete training trials',
-    'evaluation_trace_recorder': 'missing: separate minute-level plasma Gp/VG and interstitial Gsc/VG, native-cadence CGM, reward cadence, terminal/reset records and fixed-horizon evaluation',
-    'checkpoint_reload': 'missing: complete optimizer, policy, normalizer, RNG and continuation state plus reload tests',
+    'bounded_action_likelihood': 'research tanh-Normal implementation present; requires source-bound CPU proof (legacy benchmark retains its different sampler)',
+    'learning_runner': 'research PPO/SAC/TD3 runner present; source-bound CPU integration proof required before admission',
+    'evaluation_trace_recorder': 'typed plasma/interstitial/CGM evaluation collector present; complete-bank CPU evidence required before admission',
+    'checkpoint_reload': 'immutable full-state checkpoint/resume present; source-bound continuation proof required before admission',
     'learning_curve_validation': 'unrun: independent seed curves, held-out evaluation, predefined selection and uncertainty',
     'gpu_numerics_and_execution': 'unrun: GPU numerical gates and actual training/device execution',
     'quality_threshold_registration': 'missing: prespecify any quality/cost-to-quality target before confirmatory runs',
@@ -48,6 +48,12 @@ def validate_plan(plan):
         raise ValueError('This schema describes a blocked study design, never an executable training manifest')
     if not plan.get('algorithms') or set(plan['algorithms']) - set(ALGORITHMS):
         raise ValueError('Unknown algorithm identifier; windowed LSTM is not episode-recurrent PPO')
+    simulation = plan.get('simulation')
+    if simulation is not None:
+        if simulation.get('solver') not in ('dopri5', 'rk4') or simulation.get('dtype') not in ('float32', 'float64'):
+            raise ValueError('Unknown frozen numerical solver/precision')
+        if isinstance(simulation.get('substeps'), bool) or not isinstance(simulation.get('substeps'), int) or simulation['substeps'] < 1:
+            raise ValueError('Substeps must be a positive integer')
     training, validation, test = (set(plan['population'][key]) for key in ('training_patients', 'validation_patients', 'test_patients'))
     if training & validation or training & test or validation & test:
         raise ValueError('Training, validation and test patients must be disjoint')
@@ -58,6 +64,18 @@ def validate_plan(plan):
         if job['id'] in identifiers:
             raise ValueError('Duplicate learning job identifier')
         identifiers.add(job['id'])
+        if not isinstance(job['id'], str) or not job['id'] or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in job['id']):
+            raise ValueError('Job identifiers must be safe unique filenames')
+        cap = job['budget']['hard_wall_cap_seconds']
+        target = job['budget']['target']
+        if not isinstance(cap, (float, int)) or not math.isfinite(cap) or cap <= 0 or not isinstance(target, (float, int)) or not math.isfinite(target) or target <= 0:
+            raise ValueError('Trial budgets must be finite and positive')
+        if isinstance(job['n_envs'], bool) or not isinstance(job['n_envs'], int) or job['n_envs'] < 1:
+            raise ValueError('Environment count must be a positive integer')
+        if job['budget']['kind'] not in ('interactions', 'wall_seconds'):
+            raise ValueError('Unknown trial stopping policy')
+        if job['budget']['kind'] == 'interactions' and (isinstance(target, bool) or not isinstance(target, int)):
+            raise ValueError('Interaction targets must be exact positive integers')
         if job['execution']['runnable'] or job['execution']['command'] is not None:
             raise ValueError('A design cannot claim a training command is implemented')
         if job['n_envs'] % len(training):
@@ -67,7 +85,7 @@ def validate_plan(plan):
                 raise ValueError('PPO rollout batch must equal N*H')
             if job['budget']['kind'] == 'interactions' and job['budget']['target'] % job['rollout_batch']:
                 raise ValueError('Fixed interaction targets must be divisible by the full PPO rollout batch')
-    if plan['profile'] != 'engineering-pilot' and plan['seeds'] != [0, 1, 2, 3, 4]:
+    if plan['profile'] not in ('engineering-pilot', 'cpu-debug') and plan['seeds'] != [0, 1, 2, 3, 4]:
         raise ValueError('Confirmatory designs require five prespecified independent training seeds')
     if not plan['jobs']:
         raise ValueError('Empty learning plan')
@@ -85,11 +103,13 @@ def validate_plan(plan):
 
 def make_plan(profile='minimal', algorithms=None, include_rescue=False,
               include_exploratory=False, wall_seconds=None, hourly_rate=None, currency='USD',
-              source_identity=None):
+              source_identity=None, simulation=None):
+    if profile == 'cpu-debug':
+        return make_cpu_debug_plan(algorithms, wall_seconds, source_identity)
     if profile == 'report-core':
         if algorithms is not None or include_rescue or include_exploratory:
             raise ValueError('report-core locks its algorithm/settings selection; do not supply --algorithms or generic rescue/exploratory flags')
-        return make_report_core(wall_seconds, hourly_rate, currency, source_identity)
+        return make_report_core(wall_seconds, hourly_rate, currency, source_identity, simulation)
     algorithms = ('ppo-windowed-lstm',) if algorithms is None else tuple(algorithms)
     if profile not in ('engineering-pilot', 'minimal', 'full') or not algorithms or set(algorithms) - set(ALGORITHMS):
         raise ValueError('Unknown profile or algorithm')
@@ -136,6 +156,8 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
                             missing.append('algorithm_implementation:' + algorithm)
                         if group in ('batch_rescue', 'short_credit_horizon'):
                             missing.append('prespecified_ablation_decision_rule')
+                        if n_envs % (len(training) * 2):
+                            missing.append('balanced_scenario_replication')
                         job = dict(
                             id=label, algorithm=algorithm, study_group=group, n_envs=n_envs,
                             horizon_steps=horizon, rollout_batch=n_envs * horizon if horizon else None,
@@ -143,24 +165,27 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
                             training_replicas_per_patient=n_envs // len(training), seed=seed,
                             budget=dict(kind=budget, target=target if budget == 'interactions' else wall_seconds,
                                         hard_wall_cap_seconds=wall_seconds,
-                                        completion_rule='Interaction target must be reached exactly; otherwise incomplete.' if budget == 'interactions' else 'Stop at the actual inclusive wall budget; record incomplete updates.'),
+                                        completion_rule='Interaction target must be reached exactly; otherwise incomplete.' if budget == 'interactions' else 'Inclusive wall cap with reserved final evaluation/checkpoint time; no idle padding. Record used/unused time and boundary reason.'),
                             execution=dict(runnable=False, command=None, blocked_by=missing),
                         )
                         if horizon:
                             job['ppo'] = dict(minibatch_size=1024, actor_epochs=5, critic_epochs=5,
-                                              policy_lr=.0003, value_lr=.0003, clip_ratio=.1,
-                                              target_kl=.01, entropy_coefficient=.001,
-                                              return_type='average', gamma=1., gae_lambda=1.,
+                                              policy_lr=.0003, value_lr=.0003, clip_ratio=.2,
+                                              target_kl=.03, entropy_coefficient=.001, value_coef=.5,
+                                              max_grad_norm=.5, adam_epsilon=1e-5,
+                                              initial_log_std=-.5, log_std_min=-5., log_std_max=2.,
+                                              objective_version='discounted-gae-tanh-v1',
+                                              return_type='discount', gamma=.99, gae_lambda=.95,
                                               observation_history_samples=12, observation_history_hours=1.,
                                               recurrent_state='Windowed LSTM; hidden/cell initialized for each decision, not persisted across environment steps.',
-                                              actor_hidden_size=16, critic_hidden_size=16,
-                                              normalized_action_distribution='tanh-transformed Normal with exact log-Jacobian; NOT YET IMPLEMENTED',
+                                              actor_hidden_size=64, critic_hidden_size=64,
+                                              normalized_action_distribution='research tanh-transformed Normal with exact log-Jacobian; source-bound CPU/GPU admission required',
                                               action_mapping='Common exponential transform and explicit U/min bounds; identical across families after validation.',
                                               forced_global_reset_interval=0,
                                               exact_rollout_updates_at_interaction_target=target // (n_envs * horizon) if budget == 'interactions' else None)
                         else:
                             job['off_policy'] = dict(
-                                implementation_status='not implemented', observation='same 12-sample CGM/insulin history flattened for feedforward policies',
+                                implementation_status='research implementation present; source-bound CPU/GPU admission required', observation='same 12-sample CGM/insulin history flattened for feedforward policies',
                                 replay_capacity=1000000, replay_batch_size=256, learning_starts_individual_transitions=10000,
                                 gradient_updates_per_new_individual_transition=dict(numerator=1, denominator=32),
                                 gradient_schedule='Carry an integer transition accumulator across vector steps; never round N/32 independently each step.',
@@ -173,7 +198,12 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
     hard_cap_hours = sum(job['budget']['hard_wall_cap_seconds'] for job in jobs) / 3600
     plan = dict(
         schema_version=1, manifest_type='learning-study-design', executable=False, readiness='blocked',
-        profile=profile, algorithms=list(algorithms), seeds=seeds,
+        profile=profile, research=True, algorithms=list(algorithms), seeds=seeds,
+        simulation=dict(simulation or dict(device='cuda', solver='rk4', substeps=32, dtype='float32', compile=False)),
+        task=dict(task_version='continuous-infusion-history-v1', max_insulin_u_min=.1, action_curve=8.,
+                  action_endpoints_u_min=[0., .1], observation_history_samples=12,
+                  objective_version='discounted-gae-tanh-v1',
+                  interpretation='Registered research task; different from the legacy clipped-Gaussian average-return timing benchmark.'),
         future_variants={'episode_recurrent_ppo': dict(
             implementation_status='not implemented', included_in_generated_jobs=False,
             requirements=['persistent hidden/cell state', 'episode reset masks',
@@ -202,6 +232,7 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
             quality_target=None,
         ),
         logging=dict(
+            checkpoint_interval_updates=1000, checkpoint_interval_seconds=300, checkpoint_keep_recent=2,
             axes=['actual elapsed inclusive wall seconds', 'individual environment interactions', 'simulated patient-minutes', 'completed rollout updates', 'actor/critic optimizer updates'],
             phase_times=['startup/import', 'device initialization', 'compilation', 'collection', 'normalization/GAE', 'actor optimization', 'critic optimization', 'evaluation', 'serialization', 'checkpoint'],
             timing='Synchronize CUDA at declared measurement boundaries, retain both host wall and CUDA events when available; distinguish submission timings.',
@@ -209,6 +240,7 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
             files=['immutable manifest', 'source snapshot', 'per-update JSONL', 'evaluation JSONL', 'checkpoints', 'hardware/software/price metadata', 'failures and interruption statuses'],
         ),
         analysis=dict(
+            ablation_decision_rule='Compare the prespecified paired settings over all five seeds and identical evaluation banks; retain every outcome. No seed/result-based scope selection or automatic profile promotion.',
             primary_units='independent training seeds, not correlated minibatches, patient samples or timing repetitions',
             curves='Reward and glucose metrics versus actual interactions AND inclusive wall time, including evaluation/checkpoint/compile cost.',
             uncertainty='Report per-seed values and mean/standard deviation; hierarchical or seed-level bootstrap intervals with fixed bootstrap seed. Five seeds are a minimum, not a power calculation.',
@@ -227,7 +259,7 @@ def make_plan(profile='minimal', algorithms=None, include_rescue=False,
     return plan
 
 
-def make_report_core(wall_seconds=None, hourly_rate=None, currency='USD', source_identity=None):
+def make_report_core(wall_seconds=None, hourly_rate=None, currency='USD', source_identity=None, simulation=None):
     """Select the declared budgeted design BEFORE sealing; no execution implied."""
     if currency != 'USD':
         raise ValueError('report-core is allocated in USD; supply a verified USD quote rather than mixing currencies')
@@ -238,7 +270,7 @@ def make_report_core(wall_seconds=None, hourly_rate=None, currency='USD', source
     # The larger unsealed candidate design reuses the same scientific contracts.
     # Only the declared rules below are selected; no result/seed-based selection.
     plan = make_plan('minimal', ALGORITHMS, include_rescue=True, wall_seconds=wall_seconds,
-                     hourly_rate=hourly_rate, currency=currency, source_identity=source_identity)
+                     hourly_rate=hourly_rate, currency=currency, source_identity=source_identity, simulation=simulation)
     selections = {(algorithm, group, n, h) for algorithm, group, settings in REPORT_CORE_RULES for n, h in settings}
     plan['jobs'] = [job for job in plan['jobs']
                     if (job['algorithm'], job['study_group'], job['n_envs'], job['horizon_steps']) in selections]
@@ -266,21 +298,51 @@ def make_report_core(wall_seconds=None, hourly_rate=None, currency='USD', source
     return plan
 
 
+def make_cpu_debug_plan(algorithms=None, wall_seconds=None, source_identity=None):
+    """Small local orchestration check, explicitly excluded from research results."""
+    algorithms = tuple(algorithms or ('ppo-feedforward',))
+    if not algorithms or len(algorithms) > 2 or len(set(algorithms)) != len(algorithms) or set(algorithms) - set(ALGORITHMS):
+        raise ValueError('cpu-debug admits at most two known algorithms')
+    cap = 60 if wall_seconds is None else wall_seconds
+    if not isinstance(cap, int) or not 1 <= cap <= 60:
+        raise ValueError('cpu-debug wall cap must be 1..60 seconds')
+    plan = make_plan('engineering-pilot', algorithms, wall_seconds=cap, source_identity=source_identity)
+    plan.update(profile='cpu-debug', research=False, seeds=[100],
+                simulation=dict(device='cpu', solver='rk4', substeps=32, dtype='float32', compile=False))
+    plan['population'].update(training_patients=['adolescent#001'], validation_patients=['adolescent#007'],
+                              test_patients=['adolescent#008'], training_scenarios=['moderate'],
+                              validation_scenarios=['moderate'], final_test_scenarios=['moderate'])
+    selected = []
+    for algorithm in algorithms:
+        job = deepcopy(next(j for j in plan['jobs'] if j['algorithm'] == algorithm and j['budget']['kind'] == 'interactions'))
+        horizon = 4 if algorithm.startswith('ppo') else None
+        job.update(id='cpu-debug-' + algorithm, n_envs=2, horizon_steps=horizon,
+                   rollout_batch=8 if horizon else None, training_replicas_per_patient=2, seed=100)
+        job['budget'].update(target=16, hard_wall_cap_seconds=cap)
+        if horizon:
+            job['ppo'].update(minibatch_size=4, actor_epochs=1, critic_epochs=1,
+                              exact_rollout_updates_at_interaction_target=2)
+        else:
+            job['off_policy'].update(replay_capacity=128, replay_batch_size=4,
+                                     learning_starts_individual_transitions=2,
+                                     gradient_updates_per_new_individual_transition=dict(numerator=1, denominator=2))
+        selected.append(job)
+    plan['jobs'] = selected
+    plan['evaluation'].update(validation_protocol_seeds=[10000], final_test_protocol_seeds=[20000],
+                              validation_burnin_days=0, validation_scored_days_per_replica=1 / 288,
+                              final_test_burnin_days=0, final_test_scored_days_per_replica=1 / 288,
+                              validation_schedule_interactions=16, validation_schedule_wall_seconds=60)
+    plan['budget'].update(number_of_jobs=len(selected), summed_hard_wall_caps_hours=len(selected) * cap / 3600,
+                          total_project_budget_usd=100,
+                          allocation_usd=dict(engineering_pilot=5, core_trial_compute=70, second_gpu_confirmation=5, reserve=20),
+                          hourly_rate_supplied=0, hard_cap_compute_cost=0)
+    validate_plan(plan)
+    return plan
+
+
 def source_identity(root):
-    hasher = hashlib.sha256()
-    for source in sorted((root / 'glucoenv').rglob('*')):
-        if source.suffix in ('.py', '.yaml', '.csv'):
-            hasher.update(str(source.relative_to(root)).encode())
-            hasher.update(source.read_bytes())
-    def git(*arguments):
-        result = subprocess.run(['git', '-C', str(root), *arguments], capture_output=True, check=False)
-        return result.stdout if result.returncode == 0 else b''
-    return dict(git_commit=git('rev-parse', 'HEAD').decode().strip() or None,
-                git_branch=git('branch', '--show-current').decode().strip() or None,
-                dirty=bool(git('status', '--porcelain')),
-                simulator_code_parameters_sha256=hasher.hexdigest(),
-                tracked_diff_sha256=hashlib.sha256(git('diff', '--binary', '--', 'glucoenv', 'pyproject.toml', 'setup.py')).hexdigest(),
-                source_archive_required_before_execution=True)
+    from glucoenv.learning.provenance import source_identity as shared_identity
+    return shared_identity(root)
 
 
 def seal(plan):
@@ -303,13 +365,18 @@ def verify(plan):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--profile', choices=('engineering-pilot', 'minimal', 'full', 'report-core'), default='minimal')
+    cli.add_argument('--profile', choices=('engineering-pilot', 'minimal', 'full', 'report-core', 'cpu-debug'), default='minimal')
     cli.add_argument('--algorithms', nargs='+', choices=ALGORITHMS, default=None)
     cli.add_argument('--include-rescue', action='store_true')
     cli.add_argument('--include-exploratory', action='store_true')
     cli.add_argument('--wall-seconds', type=int)
     cli.add_argument('--hourly-rate', type=float)
     cli.add_argument('--currency', default='USD')
+    cli.add_argument('--solver', choices=('dopri5', 'rk4'), default='rk4')
+    cli.add_argument('--substeps', type=int, default=32)
+    cli.add_argument('--dtype', choices=('float32', 'float64'), default='float32')
+    cli.add_argument('--compile', action='store_true')
+    cli.add_argument('--cpu-proof', type=Path, help='Source-bound CPU validation evidence, never a GPU qualification')
     cli.add_argument('--output', type=Path)
     cli.add_argument('--verify', type=Path)
     args = cli.parse_args()
@@ -322,7 +389,11 @@ def main():
     try:
         plan = make_plan(args.profile, args.algorithms, args.include_rescue, args.include_exploratory,
                          args.wall_seconds, args.hourly_rate, args.currency,
-                         source_identity(Path(__file__).resolve().parents[1]))
+                         source_identity(Path(__file__).resolve().parents[1]),
+                         dict(device='cuda', solver=args.solver, substeps=args.substeps, dtype=args.dtype, compile=args.compile))
+        if args.cpu_proof:
+            from experiments.learning_study import apply_cpu_proof
+            plan = apply_cpu_proof(plan, args.cpu_proof)
     except ValueError as error:
         cli.error(str(error))
     plan['created_at_utc'] = datetime.now(timezone.utc).isoformat()
@@ -331,7 +402,7 @@ def main():
     with args.output.open('x') as stream:
         json.dump(plan, stream, indent=2, allow_nan=False)
         stream.write('\n')
-    print(json.dumps(dict(output=str(args.output), readiness='blocked', jobs=len(plan['jobs']), budget=plan['budget'])))
+    print(json.dumps(dict(output=str(args.output), readiness=plan['readiness'], jobs=len(plan['jobs']), budget=plan['budget'])))
 
 
 if __name__ == '__main__':

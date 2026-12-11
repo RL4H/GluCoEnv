@@ -32,6 +32,9 @@ class T1DSimEnv(nn.Module):
         self.counter = torch.zeros(1, device=device, dtype=self.dtype)
         self._elapsed_minutes = 0
         self._reset_count = 0
+        # Optional evaluation instrumentation. Leave unset for normal rollouts;
+        # copies/transfers and trace serialization belong to the observer.
+        self._minute_observer = None
         self.BG_hist = torch.zeros(n_env, self.window, device=device, dtype=self.dtype)
         self.CGM_hist = torch.full_like(self.BG_hist, 40)
         self.ins_hist = torch.zeros_like(self.BG_hist)
@@ -106,7 +109,18 @@ class T1DSimEnv(nn.Module):
         self.Action.set_action(ins=action, cho=meal)
         self.env.step(self.Action.get_action())
         self._elapsed_minutes += 1
-        cgm = self.sensor.measure(self.env, sample=self._elapsed_minutes % self._sample_minutes == 0)
+        sampled = self._elapsed_minutes % self._sample_minutes == 0
+        cgm = self.sensor.measure(self.env, sample=sampled)
+        if self._minute_observer is not None:
+            self._minute_observer({
+                'elapsed_minutes': self._elapsed_minutes,
+                'plasma_glucose': (self.env.states[:, 3:4] / self.env.VG).detach().clone(),
+                'interstitial_glucose': self.env.observation().detach().clone(),
+                'cgm': cgm.detach().clone(),
+                'meal': meal.detach().clone(),
+                'insulin': action.detach().clone(),
+                'sampled': sampled,
+            })
         return meal, action, self.env.observation(), cgm
 
     @torch.no_grad()

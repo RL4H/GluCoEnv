@@ -59,7 +59,7 @@ class Scenario(nn.Module):
 
     def create_scenario(self):
         # create a random meal time, amount and store in meals, meal_time of size  -  (n_env, n_meals)
-        self.rand_prob = torch.rand(self.n_env, self.n_meals, generator=self.rand_gen, device=self.device)
+        self.rand_prob = torch.rand(self.n_env, self.n_meals, generator=self.rand_gen, device=self.device, dtype=self.prob.dtype)
         if self.meal_type == 'normal':
             self.meals = torch.max(torch.round(torch.normal(self.amount_mu, self.amount_sigma, generator=self.rand_gen)),
                                self.cont_zeros2) * (self.rand_prob < self.prob)

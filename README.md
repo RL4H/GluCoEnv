@@ -58,8 +58,10 @@ contain no fabricated GPU or learning-quality results.
 [Regression CI](docs/validation-ci.md) adds frozen native expectations and live
 Simglucose comparisons; CUDA qualification is an explicit manual workflow.
 The attached Isaac Gym paper informs the [learning and figure protocol](docs/isaac-gym-study.md).
+The [shared PPO, SAC and TD3 pipelines](docs/learning-pipelines.md) provide
+training, fixed-bank evaluation, verified checkpoints and exact CPU continuation.
 Read the [rental and data-return plan](docs/gpu-rental-and-data.md) before renting:
-GPU access and full learning-quality runners remain prerequisites. The planned
+GPU access, numerical qualification and measured study forecasts remain prerequisites. The planned
 US$100 study ceiling is a budget constraint, not a live price quote or permission
 to purchase compute.
 

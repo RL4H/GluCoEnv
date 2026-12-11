@@ -94,7 +94,7 @@ An actual extra [native-pool smoke result](results/cpu-pool-smoke-2026-12-11.jso
 
 The PPO timing matrix varies environment count while measuring real rollout/optimizer work with evaluation explicitly disabled. It is not a learning-efficiency result. For the research report, repeat a fixed-total-environment-interaction study and a fixed-wall-budget study using at least five training seeds, held-out subjects/scenarios and identical evaluation horizons. Log optimizer updates, interactions, reward, TIR/TBR/TAR, severe event rates and completed simulated days. Keep batch size, rollout length, discounting, episode truncation and optimizer schedule explicit when parallelism changes. Report confidence intervals and time/cost to a predefined quality threshold, and show cases where higher throughput reduces sample efficiency.
 
-The shipped PPO retains the historical clipped-Gaussian action sampler. A finite
+The legacy `benchmarks.ppo` path retains the historical clipped-Gaussian action sampler. A finite
 optimizer update is not proof that clipping gives an exact bounded-action
 likelihood. Before a learning-quality claim, compare a correctly transformed
 bounded distribution (with its Jacobian correction) as an explicit algorithm
@@ -157,6 +157,8 @@ may be a regression for actual research workloads.
 ## Paper and final report provenance
 
 The user has now supplied the actual Isaac Gym paper, arXiv:2108.10470v2 (25 August 2021), as a PDF. Its relevant methodology and results in Sections 2, 4–6 and Appendices A.2–A.4 have been reviewed directly. [The paper-based GPU study](isaac-gym-study.md) records the attachment hashes, exact page/figure mapping, fixed-experience PPO parallelism/horizon contrasts, five-seed learning/statistics requirements, SAC/TD3 extensions, figure-data contracts and staged GPU-hour caps. The current short PPO timing CLI does not implement that complete learning-quality study.
+
+The separate `glucoenv.learning.train` research path implements corrected tanh-Normal PPO, SAC and TD3, retained evaluation and immutable continuation. [CPU evidence](results/learning-cpu-proof-summary.json) verifies actual updates, evaluation, all-family resume and two-job study orchestration. [Study admission](learning-executor.md) requires source-bound CPU proof, separate actual CUDA qualification and the shared US$100 ledger before research execution. This is software validation, not converged-policy or GPU performance evidence.
 
 Earlier network retrieval was denied by the egress proxy, and an additive draft for `arxiv.org` / `export.arxiv.org` was saved without a verified runtime update or publication. Applying that draft is no longer a prerequisite for reviewing the supplied paper. It supplies no GPU measurements or learning evidence.
 

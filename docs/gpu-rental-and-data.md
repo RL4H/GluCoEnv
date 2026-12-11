@@ -2,6 +2,13 @@
 
 ## Recommendation before paying
 
+The research PPO (windowed LSTM and feedforward), SAC and TD3 pipelines now pass
+CPU training, fixed-bank evaluation and full checkpoint/resume validation. See
+[the retained CPU evidence](../benchmarks/results/learning-cpu/README.md) and
+[execution/admission commands](learning-executor.md). The next stage is actual
+CUDA numerical/device qualification and a measured cost forecast; CPU passes do
+not establish CUDA readiness or convergence.
+
 Start with one **on-demand NVIDIA L4, 24 GB**, on a verified Vast.ai host. A single
 **A10, 24 GB**, is a reasonable fallback if the complete host offer is materially
 cheaper. A10G is the AWS variant name; check the actual Vast.ai model rather than
@@ -62,7 +69,7 @@ instances and checking retained-storage charges remain explicit operations.
 
 Use a **four-hour pilot ceiling**, billed hourly rather than a long advance
 commitment. Aim to spend roughly the first portion on access/setup and numerical
-qualification, then measure simulation and real PPO rollout/update throughput,
+qualification, then measure simulation and real PPO/SAC/TD3 collection/update throughput,
 profile the bottleneck, and export evidence. This is an engineering window, not
 a promise of convergence or a complete paper dataset. Stop earlier if an access,
 accuracy or setup gate fails. The pilot does not authorize a purchase.
@@ -104,9 +111,11 @@ The design's default two-hour cap per trial means 60 trial-hours at most for 30
 trials, or 160 for the expanded 80-trial PPO design; these are configured stop
 limits, not estimated durations. A fixed-interaction trial that hits its cap
 before its target is incomplete and cannot silently enter a matched-budget plot.
-SAC/TD3 studies are additional and need their own measured collection/update
-rates, replay warmup and update-to-data ratios. A simulator FPS number cannot
-price those algorithms.
+SAC/TD3 need their own measured collection/update rates, replay warmup and
+update-to-data ratios. They are already included in the 70-trial report-core
+preset, rather than added outside its allocation. A simulator FPS number cannot
+price those algorithms. Reserve the pilot-forecast complete held-out test and
+export cost within the US$20 reserve before admitting core training.
 
 After the pilot, estimate each configuration separately:
 
