@@ -31,7 +31,7 @@ if __name__ == '__main__':
 
     # using settings yaml.
     env = T1DEnv.make(settings='example_settings.yaml')
-    SBB = T1DEnv.benchmark_controller(env='adolescent#001', n_env=env.n_env, sample_time=env.sample_time,
+    SBB = T1DEnv.benchmark_controller(settings='example_settings.yaml', sample_time=env.sample_time,
                                       mode='perfect', device=env.device, env_device=ENV_DEVICE)
 
     action = SBB.init_action()

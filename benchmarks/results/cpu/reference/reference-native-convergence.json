@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "independent Simglucose tolerance convergence",
+  "subjects": [
+    "adult#007"
+  ],
+  "protocol": "challenge",
+  "minutes": 400,
+  "coarse_reference": {
+    "rtol": 1e-10,
+    "atol": 1e-12
+  },
+  "fine_reference": {
+    "rtol": 1e-12,
+    "atol": 1e-14
+  },
+  "normalized_state_max": 7.562089044381088e-10,
+  "bg_max_abs_mg_dl": 7.131593180403091e-08,
+  "gates": {
+    "normalized_state_max": 1e-08,
+    "bg_max_abs_mg_dl": 1e-06
+  },
+  "sources": [
+    "reference-native-tight-diagnosis.json",
+    "reference-native-tighter-diagnosis.json"
+  ]
+}

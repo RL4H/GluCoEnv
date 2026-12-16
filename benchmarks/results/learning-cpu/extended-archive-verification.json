@@ -1,0 +1,19 @@
+{
+  "pack": {
+    "status": "packed",
+    "archive": "/workspace/GluCoEnv/benchmarks/results/learning-cpu/extended-cpu-validation.tar.gz",
+    "sha256_sidecar": "/workspace/GluCoEnv/benchmarks/results/learning-cpu/extended-cpu-validation.tar.gz.sha256",
+    "archive_sha256": "3ec446879e3b085a09bd0e2a82ffcfa1327da17c2d699cc2b6ad552857ee772e",
+    "file_count": 236,
+    "uncompressed_file_bytes": 7366117,
+    "experiment_status": "not_evaluated"
+  },
+  "verification": {
+    "status": "integrity_verified",
+    "archive": "/workspace/GluCoEnv/benchmarks/results/learning-cpu/extended-cpu-validation.tar.gz",
+    "archive_sha256": "3ec446879e3b085a09bd0e2a82ffcfa1327da17c2d699cc2b6ad552857ee772e",
+    "file_count": 236,
+    "uncompressed_file_bytes": 7366117,
+    "experiment_status": "not_evaluated"
+  }
+}

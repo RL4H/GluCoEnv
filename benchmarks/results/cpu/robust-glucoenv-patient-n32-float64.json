@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "config": {
+    "backend": "glucoenv",
+    "reference_python": "/workspace/.venvs/simglucose/bin/python",
+    "legacy_root": "/workspace/glucoenv-baseline",
+    "legacy_ref": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "mode": "patient",
+    "patient": "adolescent#001",
+    "n_envs": 32,
+    "steps": 100,
+    "warmup": 10,
+    "repetitions": 5,
+    "solver": "dopri5",
+    "substeps": 4,
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1,
+    "seed": 0,
+    "compile": false,
+    "output": "/workspace/.glucoenv-onboarding/cpu-stable/robust-glucoenv-patient-n32-float64.json"
+  },
+  "effective_dtype": "float64",
+  "minutes_per_transition": 1,
+  "init_seconds": 1.2851983680000103,
+  "cold_first_step_seconds": 0.004935164000016812,
+  "warmup_seconds": 0.03768651899986253,
+  "repetition_state": "continuing trajectory; no reset between timed repetitions",
+  "samples": [
+    {
+      "repetition": 0,
+      "seconds": 0.3484266349998961,
+      "process_cpu_seconds": 0.34832711000000005,
+      "transitions": 3200,
+      "transitions_per_second": 9184.142882764843,
+      "simulated_patient_minutes_per_second": 9184.142882764843,
+      "peak_process_rss_bytes": 303419392,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 1,
+      "seconds": 0.294070518999888,
+      "process_cpu_seconds": 0.29406612899999973,
+      "transitions": 3200,
+      "transitions_per_second": 10881.743640549084,
+      "simulated_patient_minutes_per_second": 10881.743640549084,
+      "peak_process_rss_bytes": 303550464,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 2,
+      "seconds": 0.35591599600002155,
+      "process_cpu_seconds": 0.35591852700000004,
+      "transitions": 3200,
+      "transitions_per_second": 8990.885590879165,
+      "simulated_patient_minutes_per_second": 8990.885590879165,
+      "peak_process_rss_bytes": 303550464,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 3,
+      "seconds": 0.8440162960000634,
+      "process_cpu_seconds": 0.8438320849999998,
+      "transitions": 3200,
+      "transitions_per_second": 3791.395989823115,
+      "simulated_patient_minutes_per_second": 3791.395989823115,
+      "peak_process_rss_bytes": 303681536,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    },
+    {
+      "repetition": 4,
+      "seconds": 1.2368505960000675,
+      "process_cpu_seconds": 1.236666913,
+      "transitions": 3200,
+      "transitions_per_second": 2587.2162816986065,
+      "simulated_patient_minutes_per_second": 2587.2162816986065,
+      "peak_process_rss_bytes": 303681536,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null
+    }
+  ],
+  "summary": {
+    "median_seconds": 0.35591599600002155,
+    "median_transitions_per_second": 8990.885590879165,
+    "min_seconds": 0.294070518999888,
+    "max_seconds": 1.2368505960000675
+  },
+  "metadata": {
+    "python": "3.10.12 (main, Jul 26 2023, 13:20:36) [Clang 16.0.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "versions": {
+      "torch": "2.2.0+cpu",
+      "torchdiffeq": "0.2.3",
+      "numpy": "1.26.3",
+      "scipy": "1.15.3",
+      "glucoenv": "0.1.0"
+    },
+    "source_root": "/workspace/GluCoEnv",
+    "simulator_source_root": "/workspace/GluCoEnv/glucoenv",
+    "source_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "source_dirty": true,
+    "legacy_source_matches_ref": null,
+    "python_source_sha256": "f03b7902f9653df06f22f694837f82e3594bd2b8a3c03d018c73fde3c7903a7d",
+    "worker_pid": 5821
+  },
+  "cuda": {},
+  "notes": [
+    "No meals; patient basal insulin u2ss*BW/6000 U/min; no sensor, pump, reward, policy or reset.",
+    "Adaptive GluCoEnv uses rtol=1e-8, atol=1e-8; RK4 uses the configured fixed substeps. Native Simglucose uses different solver tolerances."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "deterministic patient dynamics, no CGM/pump/controller/episode resets",
+  "config": {
+    "reference_python": "/workspace/.venvs/simglucose/bin/python",
+    "backend": "glucoenv",
+    "legacy_root": "/workspace/glucoenv-baseline",
+    "subjects": "adult#007",
+    "protocol": "challenge",
+    "minutes": 400,
+    "solver": "dopri5",
+    "substeps": 4,
+    "dtype": "float64",
+    "device": "cpu",
+    "compile": false,
+    "threads": 1,
+    "seed": 0,
+    "rtol": 1e-08,
+    "atol": 1e-08,
+    "reference_rtol": 1e-10,
+    "reference_atol": 1e-12,
+    "bg_max_tolerance": 0.5,
+    "state_relative_tolerance": 0.002,
+    "output": "results/benchmarks/reference-native-tight-diagnosis.json",
+    "save_trajectories": true
+  },
+  "subjects": [
+    "adult#007"
+  ],
+  "results": [
+    {
+      "protocol": "challenge",
+      "passed": true,
+      "metrics": {
+        "finite": true,
+        "bg_max_abs_mg_dl": 4.1483659243692255e-06,
+        "bg_rmse_mg_dl": 2.4875439321363224e-06,
+        "state_max_abs": [
+          3.5850851418217644e-05,
+          0.00012132049596402794,
+          8.64493646020037e-05,
+          1.4403864724954474e-05,
+          5.9532626437430736e-06,
+          2.3824211936585016e-08,
+          1.5259229702024868e-07,
+          2.597855086605705e-08,
+          4.2080614548467565e-09,
+          8.47222692001992e-09,
+          6.236248850655102e-09,
+          1.3836555012858298e-08,
+          7.66203186230996e-06
+        ],
+        "state_rmse": [
+          1.3132165983300616e-05,
+          3.384564061667834e-05,
+          8.68037209891631e-06,
+          4.776157005605234e-06,
+          3.525947426747184e-06,
+          4.4651471334325546e-09,
+          3.481425681546547e-08,
+          6.590489254508886e-09,
+          1.4914581135168605e-09,
+          1.6688399612294195e-09,
+          2.6712917909314903e-09,
+          5.7746399329625045e-09,
+          4.594493642655787e-06
+        ],
+        "state_normalized_max": 6.600450501755718e-07,
+        "normalization": "absolute error / max(1, abs(reference state))",
+        "initial_state_max_abs": 0.0
+      },
+      "per_patient": {
+        "adult#007": {
+          "finite": true,
+          "bg_max_abs_mg_dl": 4.1483659243692255e-06,
+          "bg_rmse_mg_dl": 2.4875439321363224e-06,
+          "state_max_abs": [
+            3.5850851418217644e-05,
+            0.00012132049596402794,
+            8.64493646020037e-05,
+            1.4403864724954474e-05,
+            5.9532626437430736e-06,
+            2.3824211936585016e-08,
+            1.5259229702024868e-07,
+            2.597855086605705e-08,
+            4.2080614548467565e-09,
+            8.47222692001992e-09,
+            6.236248850655102e-09,
+            1.3836555012858298e-08,
+            7.66203186230996e-06
+          ],
+          "state_rmse": [
+            1.3132165983300616e-05,
+            3.384564061667834e-05,
+            8.68037209891631e-06,
+            4.776157005605234e-06,
+            3.525947426747184e-06,
+            4.4651471334325546e-09,
+            3.481425681546547e-08,
+            6.590489254508886e-09,
+            1.4914581135168605e-09,
+            1.6688399612294195e-09,
+            2.6712917909314903e-09,
+            5.7746399329625045e-09,
+            4.594493642655787e-06
+          ],
+          "state_normalized_max": 6.600450501755718e-07,
+          "normalization": "absolute error / max(1, abs(reference state))",
+          "initial_state_max_abs": 0.0
+        }
+      },
+      "glucoenv_seconds": 3.820916120999982,
+      "simglucose_seconds": 2.564784244000066,
+      "simglucose_solver": {
+        "method": "scipy.integrate.ode dopri5",
+        "rtol": 1e-10,
+        "atol": 1e-12
+      },
+      "timing_scope": "trajectory collection, no steady-state warmup; use throughput CLI for speed claims",
+      "trajectory_file": "results/benchmarks/reference-native-tight-diagnosis-challenge.npz"
+    }
+  ],
+  "metadata": {
+    "git_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+    "git_dirty": true,
+    "tracked_diff_sha256": "bb8fde2967bebfb3a4e18fc389b8065e42f5ee369e753b06f5a040025f51449d",
+    "python": "3.10.12",
+    "torch": "2.2.0+cpu",
+    "simglucose": "0.2.11",
+    "numpy": "1.26.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "patient_source_root": "/workspace/GluCoEnv",
+    "patient_source_sha256": "0d9f044c57218cab9bc2c9aab1fb5af119623913deee39440454ff80c07ca22d",
+    "cuda_device": null
+  },
+  "limitations": [
+    "Engineering parity thresholds, not clinical validation.",
+    "Float32 or fixed-step/compiled modes require their own independent gates.",
+    "Reference uses explicit SciPy Dopri5 tolerances; throughput benchmarks retain native defaults.",
+    "Meal protocol includes events at minutes30,360,720; challenge adds35,1080 and insulin perturbations."
+  ]
+}

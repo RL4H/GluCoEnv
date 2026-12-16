@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "authoritative_adaptive": "reference-tight-full-dopri5.json",
+  "qualified_fixed_step_float64": "reference-tight-full-rk4-32.json",
+  "qualified_adaptive_float32": "reference-tight-full-dopri5-float32.json",
+  "qualified_compensated_fixed_step_float32": "reference-compensated-full-rk4-32-float32.json",
+  "failed_uncompensated_fixed_step_float32": "reference-tight-full-rk4-32-float32.json",
+  "qualification_source_provenance": "compensated-source-provenance.json",
+  "files": [
+    {
+      "file": "reference-compensated-basal.json",
+      "status": "passed",
+      "sha256": "6eed88cfb0546d296bdef0a22fe510d5d91db7225f35764671dca3f8dd053d05"
+    },
+    {
+      "file": "reference-compensated-challenge-final.json",
+      "status": "passed",
+      "sha256": "64533fd52306524ef05b0c7cb8a1bbf23c2908a5d95c58f1653f10c537d54cd6"
+    },
+    {
+      "file": "reference-compensated-full-rk4-32-float32.json",
+      "status": "passed",
+      "sha256": "41cd6a9b4954af1a165a6c4ff5d3956ab61887b91a46fc8cc01982e23e7ff96e"
+    },
+    {
+      "file": "reference-compensated-meal.json",
+      "status": "passed",
+      "sha256": "b748e6d1c772bbca7066bdc57038d0fe91889878c3bd18329d2b26cfa64d645b"
+    },
+    {
+      "file": "reference-full-dopri5.json",
+      "status": "failed",
+      "sha256": "836db4b7266244900b016ca0782e88f5f5a0efb47edcac47e47408d11a25bb2d"
+    },
+    {
+      "file": "reference-full-rk4-8.json",
+      "status": "failed",
+      "sha256": "892e117aab17402fe34a7ae89ea5dc2a7e36e5f15f041202ec973f29a8422463"
+    },
+    {
+      "file": "reference-legacy-meal.json",
+      "status": "failed",
+      "sha256": "96d421c278a8c8be40014a0e5c743d1ceaf3ac3ab6dd110ed7d02b0f68ee77bd"
+    },
+    {
+      "file": "reference-native-convergence.json",
+      "status": "passed",
+      "sha256": "42944d9651f1513a37a69e3c60295e1ccc7fc694abaf1d9060d53ba13b1b6fd5"
+    },
+    {
+      "file": "reference-native-tight-diagnosis.json",
+      "status": "passed",
+      "sha256": "4f659f0df431d23a432160088b683465964976e16c01dd01e7b8e6f974dd492a"
+    },
+    {
+      "file": "reference-native-tighter-diagnosis.json",
+      "status": "passed",
+      "sha256": "2ffe652379059c2c5ba23898501468083b1b271fa6542ad83f25c2c6a814c8d3"
+    },
+    {
+      "file": "reference-tight-full-dopri5-float32.json",
+      "status": "passed",
+      "sha256": "719aaad2675c47e9759c64e659b0c668c1d7d54ae970c3a9343ce513c1b05e02"
+    },
+    {
+      "file": "reference-tight-full-dopri5.json",
+      "status": "passed",
+      "sha256": "506b6d01d26a118036caba48feba631f0c1893526278e7ea03a82d6ac019e6bf"
+    },
+    {
+      "file": "reference-tight-full-rk4-32-float32.json",
+      "status": "failed",
+      "sha256": "6c49c714572223f2f5c7846e0a21923b0b01198416f42f1c6cfe29933ed7704e"
+    },
+    {
+      "file": "reference-tight-full-rk4-32.json",
+      "status": "passed",
+      "sha256": "56ff81e33f437cf2a37a1ca383a8b69cc4c9615fead75ba5596346b697c2fe65"
+    },
+    {
+      "file": "screen-rk4-16.json",
+      "status": "failed",
+      "sha256": "116b983a440f6b2b53585932439a16d21c29f49f0d07f66680913ca097c0e6ab"
+    },
+    {
+      "file": "screen-rk4-32.json",
+      "status": "passed",
+      "sha256": "3a68a462ba97fb6f1954ca48e197ebf1d8876bb094ee0776029099bde4d9871b"
+    }
+  ]
+}

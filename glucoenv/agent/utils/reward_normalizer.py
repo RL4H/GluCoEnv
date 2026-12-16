@@ -13,17 +13,18 @@ class RunningMeanStd(nn.Module):
         epsilon: "initial count (with mean=0 ,var=1)" = 1e-4,
         shape: "unbatched shape of data" = (),
         distributed: "whether to allreduce stats" = True,
+        device=None,
     ):
         super().__init__()
-        self.register_buffer("mean", th.zeros(shape))
-        self.register_buffer("var", th.ones(shape))
-        self.register_buffer("count", th.tensor(epsilon))
+        self.register_buffer("mean", th.zeros(shape, device=device))
+        self.register_buffer("var", th.ones(shape, device=device))
+        self.register_buffer("count", th.tensor(epsilon, device=device))
         # self.distributed = distributed and tu.is_distributed()
 
+    @th.no_grad()
     def update(self, x):
         batch_mean = x.mean(dim=0)
         batch_var = x.var(dim=0, unbiased=False)
-        batch_count = th.tensor([x.shape[0]], device=x.device, dtype=th.float32)
         # if self.distributed:
         #     # flatten+unflatten so we just need one allreduce
         #     flat = tu.flatten_tensors([batch_mean, batch_var, batch_count])
@@ -31,13 +32,17 @@ class RunningMeanStd(nn.Module):
         #     tu.all_mean_(flat)
         #     tu.unflatten_to(flat, [batch_mean, batch_var, batch_count])
         #     batch_count *= dist.get_world_size()
-        self.update_from_moments(batch_mean, batch_var, batch_count[0])
+        self.update_from_moments(batch_mean, batch_var, x.shape[0])
 
+    @th.no_grad()
     def update_from_moments(self, batch_mean, batch_var, batch_count):
         # pylint: disable=attribute-defined-outside-init
-        self.mean, self.var, self.count = update_mean_var_count_from_moments(
+        mean, var, count = update_mean_var_count_from_moments(
             self.mean, self.var, self.count, batch_mean, batch_var, batch_count
         )
+        self.mean.copy_(mean)
+        self.var.copy_(var)
+        self.count.copy_(count)
 
 
 def update_mean_var_count_from_moments(
@@ -56,7 +61,7 @@ def update_mean_var_count_from_moments(
     return new_mean, new_var, new_count
 
 
-class RewardNormalizer:
+class RewardNormalizer(nn.Module):
     """
     Pseudocode can be found in https://arxiv.org/pdf/1811.02553.pdf
     section 9.3 (which is based on our Baselines code, haha)
@@ -65,32 +70,34 @@ class RewardNormalizer:
     have similar statistics to the rewards, and normalize the time-reversed rewards.
     """
 
-    def __init__(self, num_envs, cliprew=10.0, gamma=0.99, epsilon=1e-8, per_env=False):
+    def __init__(self, num_envs, cliprew=10.0, gamma=0.99, epsilon=1e-8, per_env=False, device=None):
+        super().__init__()
         #print(f"Creating reward normalizer for {num_envs} environments.")
         ret_rms_shape = (num_envs,) if per_env else ()
-        self.ret_rms = RunningMeanStd(shape=ret_rms_shape)
+        self.ret_rms = RunningMeanStd(shape=ret_rms_shape, device=device)
         self.cliprew = cliprew
-        self.ret = th.zeros(num_envs)
+        self.register_buffer("ret", th.zeros(num_envs, device=device))
         self.gamma = gamma
         self.epsilon = epsilon
         self.per_env = per_env
 
-    def __call__(self, reward, first, type=None):
+    @th.no_grad()
+    def forward(self, reward, first, type=None):
         if type == 'average':
             # rets = backward_average_sum(prevret=self.ret, reward=reward.cpu(), first=first.cpu(), gamma=self.gamma,
             #                             ret_mean=self.ret_rms.mean)
             rets = reward  # this corresponds to 'proper'
         else:
-            rets = backward_discounted_sum(prevret=self.ret, reward=reward.cpu(), first=first.cpu(), gamma=self.gamma)
-        self.ret = rets[:, -1]
-        self.ret_rms.update(rets if self.per_env else rets.reshape(-1))
+            rets = backward_discounted_sum(prevret=self.ret, reward=reward, first=first, gamma=self.gamma)
+        self.ret.copy_(rets[:, -1])
+        self.ret_rms.update(rets.transpose(0, 1) if self.per_env else rets.reshape(-1))
         result = self.transform_average(reward) if type == 'average' else self.transform(reward)
         return result
 
     def transform(self, reward):
         #print('\nThe mean: {} ret_var: {} sqrt: {}'.format(self.ret_rms.mean, self.ret_rms.var, th.sqrt(self.ret_rms.var + self.epsilon)))
         return th.clamp(
-            reward / th.sqrt(self.ret_rms.var + self.epsilon),
+            reward / th.sqrt(self._statistic(self.ret_rms.var) + self.epsilon),
             -self.cliprew,
             self.cliprew,
         )
@@ -100,7 +107,10 @@ class RewardNormalizer:
         #     -self.cliprew,
         #     self.cliprew,
         # )
-        return (reward - self.ret_rms.mean)   #/ th.sqrt(self.ret_rms.var + self.epsilon)
+        return reward - self._statistic(self.ret_rms.mean)
+
+    def _statistic(self, statistic):
+        return statistic[:, None] if self.per_env else statistic
 
 
 def backward_discounted_sum(

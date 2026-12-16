@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "simulator_python_sha256": "f03b7902f9653df06f22f694837f82e3594bd2b8a3c03d018c73fde3c7903a7d",
+  "git_commit": "ceee3ae96e647979af8bee80c7f3a8df0b9a88b2",
+  "tracked_glucoenv_diff_sha256": "97d6615ac6f9dff30165bd67f294a75f83fa0fbf9444357aabde006664897559",
+  "archive": "optimized-source.tar.gz",
+  "archive_sha256": "85ed700a29e49ebdbd520f27bde2920fca4dc07b7f4630b9e316e1a3a0e6493d",
+  "files": [
+    {
+      "path": "glucoenv/T1DEnv.py",
+      "sha256": "f07b1aa361e0de9c6eca630c6e2018c4aa19bca4f58ea91fb29ef94bbd99247f"
+    },
+    {
+      "path": "glucoenv/__init__.py",
+      "sha256": "1ab4f42329d4d02bff9ec11268b74bfbcf6b2003486852dfbf2795b0b593c441"
+    },
+    {
+      "path": "glucoenv/agent/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "glucoenv/agent/ppo/models.py",
+      "sha256": "40b00a0acea66d1567043b5881724fa07590219a5bc0b9ef3912252ae8456d19"
+    },
+    {
+      "path": "glucoenv/agent/ppo/ppo.py",
+      "sha256": "202d2b4f0062b4535df7d76d02b8f18d314b8e2d9ecc3cc7bb6af454ac18cbf4"
+    },
+    {
+      "path": "glucoenv/agent/sbb/benchmark.py",
+      "sha256": "096cbf975e2eeb1fe7624a7fe8b808e4a2f9eb085cc171fca8d674e6c266d103"
+    },
+    {
+      "path": "glucoenv/agent/utils/buffers.py",
+      "sha256": "bebef718821a6b9068b1f8360d808df822d8962930fd9032c302085211b38996"
+    },
+    {
+      "path": "glucoenv/agent/utils/reward_normalizer.py",
+      "sha256": "8eddf3cbda8a8e331abd029b147fc33990455f430fc9232ada270397cdd721c4"
+    },
+    {
+      "path": "glucoenv/agent/utils/utils.py",
+      "sha256": "5d77911205b73e92aa303c67c90acfd90f2a1f02c49401afe887ceede1b3aae7"
+    },
+    {
+      "path": "glucoenv/env/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "glucoenv/env/core.py",
+      "sha256": "79269e36a5fe7009836a2817fb5559f3d1833a67ac6c7a470c4da5fc4abc5387"
+    },
+    {
+      "path": "glucoenv/env/env.py",
+      "sha256": "3b0ecc1aa449c163cb9e312279c1af7759f59b115734c542a626bfef98bf5fdb"
+    },
+    {
+      "path": "glucoenv/env/memory.py",
+      "sha256": "4fe84030267c3914d20eaa16236ab7b07d471f4d4bc46917efecb1296b8b2c14"
+    },
+    {
+      "path": "glucoenv/env/patient.py",
+      "sha256": "0d9f044c57218cab9bc2c9aab1fb5af119623913deee39440454ff80c07ca22d"
+    },
+    {
+      "path": "glucoenv/env/pump.py",
+      "sha256": "44bcda05f5536757b72d63a091f81a13a114b0428d6e021de64685b72f189b36"
+    },
+    {
+      "path": "glucoenv/env/reward.py",
+      "sha256": "e688d34bf5240de941a978549b3c65671d85c43fb0a4397a54965c4d9949d86d"
+    },
+    {
+      "path": "glucoenv/env/scenario.py",
+      "sha256": "cf013bbc27ce8439fc0a794580d3045a9cf431a98874a70b54d0af94495f2b44"
+    },
+    {
+      "path": "glucoenv/env/sensor.py",
+      "sha256": "a81e1b9a5fbe4bf9deb1d626651dc97ff4c70f7dd0675adeccdf15781ecd8c55"
+    },
+    {
+      "path": "glucoenv/utils/utils.py",
+      "sha256": "9c9fc732250efa17a862904c27ec4bbee1f4af61ceed3514332cedc7e508552b"
+    },
+    {
+      "path": "glucoenv/visualiser/T1DVisu.py",
+      "sha256": "263d099c0d624f50eb3f99a4287a184721ed616f9afa40a662ff35455c60b467"
+    },
+    {
+      "path": "glucoenv/visualiser/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

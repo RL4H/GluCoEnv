@@ -27,6 +27,52 @@ You can find more details and our RL-based glucose control algorithms by visitin
 
 **This project is under active development, where additional glucose dynamics models, clinical metrics, RL algorithms, and visualisation tools will be introduced.**
 
+### Parallel simulation development
+
+The simulation now keeps the cohort in a batched `(n_env, 13)` tensor and requests
+only ODE endpoints. Adaptive Dopri5 remains the default. Fixed-step RK4,
+solver precision, and an optional compiled RHS are explicit experimental controls;
+qualify each configuration against the independent reference before using it for
+research. `n_env` is the **total** number of parallel instances; patient-name
+lists cycle through that total.
+
+```python
+from glucoenv import T1DEnv
+
+env = T1DEnv.make(env='adolescent#001', n_env=32, device='cpu',
+                 solver='dopri5', dtype='float64', seed=0)
+```
+
+Use a CUDA-enabled PyTorch installation and `device='cuda'` for the GPU study.
+Construct the simulator on its target device and keep the policy there too;
+moving a live simulator with `Module.to()` is not a supported migration path.
+CPU checks do not establish CUDA readiness or GPU speedups.
+
+Run `python -m pytest` after installing the `dev` extra. See
+[the benchmark guide](benchmarks/README.md) for Simglucose reference setup,
+[the study protocol](docs/performance.md) for bounded GPU experiments and research
+limitations, and [CPU evidence](docs/cpu-results.md) for preliminary measurements.
+The technical report is the last stage; its [outline and template preparation](report/README.md)
+contain no fabricated GPU or learning-quality results.
+
+[Regression CI](docs/validation-ci.md) adds frozen native expectations and live
+Simglucose comparisons; CUDA qualification is an explicit manual workflow.
+The attached Isaac Gym paper informs the [learning and figure protocol](docs/isaac-gym-study.md).
+The [shared PPO, SAC and TD3 pipelines](docs/learning-pipelines.md) provide
+training, fixed-bank evaluation, verified checkpoints and exact CPU continuation.
+Read the [rental and data-return plan](docs/gpu-rental-and-data.md) before renting:
+GPU access, numerical qualification and measured study forecasts remain prerequisites. The planned
+US$100 study ceiling is a budget constraint, not a live price quote or permission
+to purchase compute.
+
+
+Scientific behavior also changed: meal digestion now converts food grams to
+milligrams consistently with Simglucose 0.2.11, resets clear episode histories,
+sensors take an initial measurement at time zero, and SBB targets/meal cooldown
+are corrected. Historical meal trajectories are therefore not equivalent to the
+corrected model. Compare original-code throughput under the matched no-meal
+protocol rather than attributing physiology changes to optimization.
+
 ### Installation & Dependencies
 Create a Python 3.10.12 virtual environemnt and install PyTorch 2.2.0.
 ```

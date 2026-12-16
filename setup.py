@@ -13,7 +13,7 @@ setup(
             'torchaudio==2.2.0+cu118',
             'torchvision==0.17.0+cu118',
             'torchdiffeq==0.2.3',
-            'torchcubicspline @ git+https://github.com/patrick-kidger/torchcubicspline.git',
+            'torchcubicspline @ git+https://github.com/patrick-kidger/torchcubicspline.git@d16c6bf5b63d03dbf2977c70e19a320653b5e4a8',
         ],
     url='capsml.com',
     license='MIT License',

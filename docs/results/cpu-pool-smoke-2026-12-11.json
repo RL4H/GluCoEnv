@@ -1,0 +1,218 @@
+{
+  "scope": "Native multiprocessing pipeline smoke; not a controlled scaling result",
+  "manifest_status": "complete",
+  "elapsed_seconds": 1.7702382909999415,
+  "source_archive_sha256": "acadb28aa4dcad1dcf663343ef75be94f53f820af33b0291d70c9ff4233852be",
+  "result": {
+    "schema_version": 1,
+    "status": "passed",
+    "backend": "simglucose-pool",
+    "mode": "patient",
+    "config": {
+      "reference_python": "/workspace/.venvs/simglucose/bin/python",
+      "workers": 2,
+      "n_envs": 4,
+      "steps": 10,
+      "warmup": 2,
+      "repetitions": 2,
+      "threads": 1,
+      "seed": 0,
+      "patient": "adolescent#001",
+      "patients": null,
+      "timeout": 300.0,
+      "output": "results/matrix-pool-cpu-smoke/simglucose-pool-workers2-n32-seed0.json"
+    },
+    "effective_dtype": "float64",
+    "device": "cpu",
+    "minutes_per_transition": 1,
+    "init_seconds": 0.8990811439998652,
+    "cold_first_step_seconds": 0.027373369999850183,
+    "warmup_seconds": 0.011038031999987652,
+    "expected_worker_steps": 23,
+    "expected_total_patient_transitions": 92,
+    "patient_names": [
+      "adolescent#001",
+      "adolescent#001",
+      "adolescent#001",
+      "adolescent#001"
+    ],
+    "partitions": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "final_states": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        250.6218359992165,
+        176.50655990198865,
+        4.697517761993304,
+        -4.444981620631004e-11,
+        97.55399999997925,
+        97.55399999999827,
+        3.198149172615384,
+        57.95122447196352,
+        93.22588284620647,
+        250.62183599958735
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        250.6218359992165,
+        176.50655990198865,
+        4.697517761993304,
+        -4.444981620631004e-11,
+        97.55399999997925,
+        97.55399999999827,
+        3.198149172615384,
+        57.95122447196352,
+        93.22588284620647,
+        250.62183599958735
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        250.6218359992165,
+        176.50655990198865,
+        4.697517761993304,
+        -4.444981620631004e-11,
+        97.55399999997925,
+        97.55399999999827,
+        3.198149172615384,
+        57.95122447196352,
+        93.22588284620647,
+        250.62183599958735
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        250.6218359992165,
+        176.50655990198865,
+        4.697517761993304,
+        -4.444981620631004e-11,
+        97.55399999997925,
+        97.55399999999827,
+        3.198149172615384,
+        57.95122447196352,
+        93.22588284620647,
+        250.62183599958735
+      ]
+    ],
+    "samples": [
+      {
+        "repetition": 0,
+        "seconds": 0.06861692999996194,
+        "transitions": 40,
+        "transitions_per_second": 582.9465118888617,
+        "simulated_patient_minutes_per_second": 582.9465118888617,
+        "parent_process_cpu_seconds": 0.0019283400000000284,
+        "worker_process_cpu_seconds": [
+          0.02564432299999997,
+          0.02665871200000003
+        ],
+        "total_process_cpu_seconds": 0.054231375000000026,
+        "parent_usage": {
+          "pid": 6285,
+          "process_cpu_seconds": 0.271367587,
+          "lifetime_peak_rss_bytes": 51580928,
+          "current_rss_bytes": 51671040
+        },
+        "workers_usage": [
+          {
+            "pid": 6295,
+            "process_cpu_seconds": 0.690361938,
+            "lifetime_peak_rss_bytes": 121810944,
+            "current_rss_bytes": 121913344
+          },
+          {
+            "pid": 6296,
+            "process_cpu_seconds": 0.726010758,
+            "lifetime_peak_rss_bytes": 123080704,
+            "current_rss_bytes": 123191296
+          }
+        ],
+        "sum_process_lifetime_peak_rss_bytes": 296472576,
+        "snapshot_total_rss_bytes": 296775680,
+        "worker_steps_completed": 13
+      },
+      {
+        "repetition": 1,
+        "seconds": 0.08275287700007539,
+        "transitions": 40,
+        "transitions_per_second": 483.36688040421313,
+        "simulated_patient_minutes_per_second": 483.36688040421313,
+        "parent_process_cpu_seconds": 0.002629418999999966,
+        "worker_process_cpu_seconds": [
+          0.033985971999999975,
+          0.03275059400000002
+        ],
+        "total_process_cpu_seconds": 0.06936598499999996,
+        "parent_usage": {
+          "pid": 6285,
+          "process_cpu_seconds": 0.274520706,
+          "lifetime_peak_rss_bytes": 51580928,
+          "current_rss_bytes": 51687424
+        },
+        "workers_usage": [
+          {
+            "pid": 6295,
+            "process_cpu_seconds": 0.724454409,
+            "lifetime_peak_rss_bytes": 121810944,
+            "current_rss_bytes": 121925632
+          },
+          {
+            "pid": 6296,
+            "process_cpu_seconds": 0.758892446,
+            "lifetime_peak_rss_bytes": 123080704,
+            "current_rss_bytes": 123207680
+          }
+        ],
+        "sum_process_lifetime_peak_rss_bytes": 296472576,
+        "snapshot_total_rss_bytes": 296820736,
+        "worker_steps_completed": 23
+      }
+    ],
+    "summary": {
+      "median_seconds": 0.07568490350001866,
+      "median_transitions_per_second": 533.1566961465373,
+      "min_seconds": 0.06861692999996194,
+      "max_seconds": 0.08275287700007539
+    },
+    "metadata": {
+      "python": "3.10.12 (main, Jul 26 2023, 13:20:36) [Clang 16.0.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "processor": "",
+      "logical_cpu_count": 5,
+      "versions": {
+        "simglucose": "0.2.11",
+        "numpy": "1.26.3",
+        "scipy": "1.15.3"
+      },
+      "benchmark_source_sha256": "7e20285242c89585cf14fe035aeae45e3433458ab0c797a51d5b85c01f6a16da",
+      "reference_source_and_parameter_sha256": "3e40af11cb48849f445a3a9449f5f19dd9582e45533952ccb6651b3b65dfc044",
+      "solver": "scipy.integrate.ode dopri5",
+      "rtol": 1e-06,
+      "atol": 1e-12
+    },
+    "notes": [
+      "Fasting patients with native u2ss*BW/6000 U/min basal; no sensor, pump, reward, policy, meals or resets.",
+      "Exactly one RPC to each worker per outer one-minute step, returning every patient state (13 float64 variables).",
+      "Each worker owns a fixed balanced cohort partition. Seed uses global environment index, independent of partition.",
+      "Measured repetitions continue the same trajectories after cold/warmup steps; initialization is excluded.",
+      "Total CPU seconds sum parent process CPU plus every native worker CPU; worker statistics are sampled just outside wall timing.",
+      "RSS snapshots sum live parent/worker RSS at repetition end. Sum of process lifetime peak RSS is an upper bound, not a simultaneous aggregate peak; shared pages can be counted repeatedly.",
+      "A finite-state throughput check does not establish physiological parity; use the separate reference validation gates.",
+      "Native Simglucose solver tolerances differ from GluCoEnv; compare validated configurations and resource allocations."
+    ]
+  }
+}

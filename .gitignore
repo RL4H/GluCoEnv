@@ -5,3 +5,16 @@ __pycache__/
 results/
 analysis/
 .egg-info
+
+# Local development environments and generated build caches.
+.venv/
+.reference-env/
+/env/
+*.egg-info/
+.pytest_cache/
+/build/
+/dist/
+
+# Small, reviewed research evidence is versioned; generated run trees stay ignored.
+!docs/results/
+!benchmarks/results/

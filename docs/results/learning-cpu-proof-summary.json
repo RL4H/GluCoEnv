@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "CPU software/pipeline evidence, not GPU or learning-convergence results",
+  "source_sha256": "45cb8a757d4a7914a2bb053e131392b573891ad778312dbda426e2177257f640",
+  "cpu_component_tests": {
+    "passed": 115,
+    "deselected_cuda": 2
+  },
+  "continuation": {
+    "algorithms": [
+      "ppo-windowed-lstm",
+      "ppo-feedforward",
+      "sac",
+      "td3"
+    ],
+    "transitions": 64,
+    "paused_after": 18,
+    "bitwise_components": [
+      "agent",
+      "environment",
+      "replay",
+      "rng"
+    ]
+  },
+  "study_integration": {
+    "status": "complete",
+    "jobs": [
+      {
+        "id": "cpu-debug-ppo-windowed-lstm",
+        "status": "completed",
+        "attempts": 1
+      },
+      {
+        "id": "cpu-debug-td3",
+        "status": "completed",
+        "attempts": 1
+      }
+    ],
+    "pause_resume_preserved_completed_jobs": true,
+    "quoted_compute_cost_usd": "0E-8",
+    "research": false,
+    "repository_archive": "benchmarks/results/learning-cpu/learning-study-cpu-integration-final-001.tar.gz"
+  },
+  "proof_archive": {
+    "path": "/workspace/artifacts/learning-cpu-validation-final-001.tar.gz",
+    "sha256": "b067cd349da24559ce4af41b26b88431b51decfbf659305dd1d3d6879d2dba34",
+    "files": 232,
+    "bytes_uncompressed": 2549411,
+    "restored_proof_valid": true,
+    "relative_artifact_paths": true,
+    "repository_path": "benchmarks/results/learning-cpu/learning-cpu-validation-final-001.tar.gz"
+  },
+  "limitations": [
+    "CUDA execution and all-GPU numerical qualification remain unrun.",
+    "No five-seed learning curves or treatment-quality conclusions.",
+    "Budget estimates use declared quotes/expenses; no provider billing or rental was controlled."
+  ]
+}
