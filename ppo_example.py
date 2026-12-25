@@ -1,27 +1,37 @@
-import torch
-torch.set_default_dtype(torch.float32)
+"""A short run of two independent PPO fits with validation and actor export."""
+
 import argparse
-from glucoenv import T1DEnv
-from glucoenv.agent.ppo.ppo import PPO
-from glucoenv.utils.utils import load_args
+from pathlib import Path
 
-parser = argparse.ArgumentParser()
-parser.add_argument('--folder_id', type=str, default='test3')
-args = parser.parse_args()
+import torch
 
-
-if __name__ == '__main__':
-    ppo_args = load_args(FILE='glucoenv/agent/ppo/config.yaml', folder_id='test123', path=False)
-    env = T1DEnv.make(env=['adult#001', 'adult#002', 'adult#010'], n_env=2, env_type='train', obs_type='past_history', scenario='moderate', device='cpu')
-    eval_env = T1DEnv.make(env=['adult#001', 'adult#002', 'adult#003'], n_env=2, env_type='eval', obs_type='past_history', scenario='moderate', device='cpu')
-    model = PPO(args=ppo_args, env=env, eval_env=eval_env, device='cpu')
-    model.learn(total_timesteps=512*3)
+from glucoenv.learning.batched_train import preflight, run_batched_training
+from glucoenv.learning.train import TrainConfig
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--output", type=Path, default=Path("results/ppo-example"))
+    args = parser.parse_args()
+    cuda = args.device == "cuda"
+    rows = [
+        TrainConfig(algorithm="ppo-feedforward", device=args.device, seed=seed,
+                    patients=("adult#001",), eval_patients=("adult#002",),
+                    n_envs=4, horizon=8, epochs=2, minibatch_size=16, total_transitions=160,
+                    solver="rk4-fused" if cuda else "rk4", substeps=32, eval_score_minutes=5)
+        for seed in (101, 102)
+    ]
+    torch.set_num_threads(1)
+    plan = preflight(rows, cuda_graphs=cuda)
+    if plan["fits"] is False:
+        parser.error(plan["reason"])
+    result = run_batched_training(rows, args.output, cuda_graphs=cuda)
+    if result["status"] != "completed":
+        raise RuntimeError(result["reason"])
+    for policy in result["policies"]:
+        print(policy["path"])
 
 
-
-
-
-
-
+if __name__ == "__main__":
+    main()
