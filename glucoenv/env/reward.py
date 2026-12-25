@@ -8,8 +8,7 @@ def risk_index(BG, horizon):
     # horizon in samples
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
-        BG_to_compute = BG[:, -horizon:]
-        BG_to_compute[BG_to_compute < 1] = 1
+        BG_to_compute = BG[:, -horizon:].clamp_min(1)
         fBG = 1.509 * (torch.log(BG_to_compute) ** 1.084 - 5.381)
         rl = 10 * (fBG * (fBG < 0)) ** 2
         rh = 10 * (fBG * (fBG > 0)) ** 2

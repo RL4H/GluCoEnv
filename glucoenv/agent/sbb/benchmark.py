@@ -13,21 +13,13 @@ class SBB(nn.Module):
         self.params = setup_benchmark_controller(device, patients, n_env)
         self.sample_time = sample_time.to(self.device)
         self.mode = 'perfect' if mode is None else mode # perfect, error_linear, error_quadratic
-        self.BW = torch.zeros(self.n_envs, 1, device=self.device)
-        self.u2ss = torch.zeros(self.n_envs, 1, device=self.device)
-        self.TDI = torch.zeros(self.n_envs, 1, device=self.device)
-        self.CR = torch.zeros(self.n_envs, 1, device=self.device)
-        self.CF = torch.zeros(self.n_envs, 1, device=self.device)
-        for p in range(0, self.n_envs):
-            self.BW[p] = self.params[p]['BW']
-            self.u2ss[p] = self.params[p]['u2ss']
-            self.TDI[p] = self.params[p]['TDI']
-            self.CR[p] = self.params[p]['CR']
-            self.CF[p] = self.params[p]['CF']
+        for key in ('BW', 'u2ss', 'TDI', 'CR', 'CF'):
+            setattr(self, key, torch.cat([p[key].reshape(1) for p in self.params]).reshape(self.n_envs, 1))
         self.basal = self.u2ss * self.BW / 6000
-        self.target = torch.zeros(self.n_envs, 1, device=self.device) * 140
-        self.cf_target = torch.zeros(self.n_envs, 1, device=self.device) * 150
-        self.past_meal_memory = torch.zeros(self.n_envs, int(180/self.sample_time), device=self.device) # meal memory for 3 hours
+        self.target = torch.full((self.n_envs, 1), 140., device=self.device)
+        self.cf_target = torch.full((self.n_envs, 1), 150., device=self.device)
+        self._meal_window = int(180 / self.sample_time.item())
+        self.past_meal_memory = torch.zeros(self.n_envs, self._meal_window, device=self.device) # meal memory for 3 hours
         self.const_ones = torch.ones(self.n_envs, 1, device=self.device)
         self.const_zeros = torch.zeros(self.n_envs, 1, device=self.device)
         self.adjust_parameters()
@@ -38,6 +30,7 @@ class SBB(nn.Module):
         self.CF = 1800 / self.TDI
         self.basal = (self.TDI * 0.48) / (24 * 60)
 
+    @torch.no_grad()
     def get_action(self, glucose, done, meal, t):
         meal = meal.to(self.device)
         glucose = glucose.to(self.device)
@@ -48,7 +41,7 @@ class SBB(nn.Module):
         self.f_cooldown = torch.sum(self.past_meal_memory, 1, keepdim=True) == 0
         self.bolus = self.f_meal / self.CR + (glucose > self.cf_target) * self.f_cooldown * (glucose - self.target) / self.CF
         self.bolus = (self.bolus * (self.f_meal > 0)) / self.sample_time
-        self.past_meal_memory = torch.cat((self.past_meal_memory, self.f_meal), 1)
+        self.past_meal_memory = torch.cat((self.past_meal_memory[:, 1:], self.f_meal), 1)
         return (self.basal + self.bolus).to(self.env_device)
 
     def init_action(self):
@@ -58,6 +51,7 @@ class SBB(nn.Module):
         # paper: https://www.liebertpub.com/doi/full/10.1089/dia.2019.0502
         # UVA /Padova Univesity.
         # CHO_estimate = CHO_real + CHO_estimate_error
+        t = torch.remainder(t, 1440)
         self.breakfast = ((6 <= (t / 60)) & ((t / 60) <= 9)) * self.const_ones
         self.lunch = ((12 <= (t / 60)) & ((t / 60) <= 15)) * self.const_ones
         self.dinner = ((18 <= (t / 60)) & ((t / 60) <= 21)) * self.const_ones

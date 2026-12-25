@@ -5,3 +5,25 @@ __pycache__/
 results/
 analysis/
 .egg-info
+
+# Local development environments and generated build caches.
+.venv/
+.reference-env/
+/env/
+*.egg-info/
+.pytest_cache/
+/build/
+/dist/
+
+# Local training output and research material.
+/experiments/
+/handover/
+/report/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.pdf
+*.tex
+*.zip
