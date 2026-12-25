@@ -1,270 +1,260 @@
+"""Batched UVA/Padova patient dynamics with configurable integration.
+
+The physiological state stays in one (patients, 13) tensor. Adaptive Dopri5
+is the accuracy-oriented default; fixed-step RK4 is an opt-in throughput mode
+whose timestep must be validated for each experimental protocol.
+"""
 import torch
 import torch.nn as nn
 from torchdiffeq import odeint
-torch.set_default_dtype(torch.float64)
 
 
 class T1DCohort(nn.Module):
-    def __init__(self, device, params, n_patients, init_state=None, random_init_bg=False, seed=None, t0=None):
+    _PARAMETERS = {
+        "BW": "BW", "KMAX": "kmax", "B": "b", "D": "d", "KMIN": "kmin",
+        "KABS": "kabs", "F": "f", "KP1": "kp1", "KP2": "kp2", "KP3": "kp3",
+        "FSNC": "Fsnc", "KE1": "ke1", "KE2": "ke2", "K1": "k1", "K2": "k2",
+        "VM0": "Vm0", "VMX": "Vmx", "KM0": "Km0", "M1": "m1", "M2": "m2",
+        "M4": "m4", "KA1": "ka1", "KA2": "ka2", "VI": "Vi", "P2U": "p2u",
+        "IB": "Ib", "KI": "ki", "M30": "m30", "KD": "kd", "KSC": "ksc", "VG": "Vg",
+    }
+    _RESET_FLOATS = (
+        "planned_meal", "to_eat", "_last_foodtaken", "_last_action_ins",
+        "_last_action_CHO", "action_ins", "action_CHO",
+    )
+
+    def __init__(self, device, params, n_patients, init_state=None,
+                 random_init_bg=False, seed=None, t0=None, *, solver="dopri5",
+                 substeps=32, rtol=1e-8, atol=1e-8, dtype=None, compile=False):
         super().__init__()
+        if n_patients < 1 or len(params) != n_patients:
+            raise ValueError("params must contain one entry for each patient")
+        if solver not in ("dopri5", "rk4", "rk4-fused"):
+            raise ValueError("solver must be 'dopri5', 'rk4' or 'rk4-fused'")
+        if isinstance(substeps, bool) or not isinstance(substeps, int) or substeps < 1:
+            raise ValueError("substeps must be a positive integer")
+        if rtol <= 0 or atol <= 0:
+            raise ValueError("rtol and atol must be positive")
+        dtype = torch.float32 if dtype is None else dtype
+        if dtype not in (torch.float32, torch.float64):
+            raise ValueError("patient dtype must be torch.float32 or torch.float64")
+        if solver == "rk4-fused":
+            if torch.device(device).type != "cuda" or dtype != torch.float32 or compile:
+                raise ValueError("rk4-fused requires CUDA float32 with compile=False")
+            try:
+                from glucoenv.env.rk4_fused import integrate
+            except ImportError as error:
+                raise ImportError("rk4-fused requires the Triton package for your CUDA PyTorch build") from error
+            self._integrate_fused = integrate
+        if random_init_bg:
+            raise NotImplementedError("random_init_bg is not implemented for batched patients")
         self.device = device
         self.n_envs = n_patients
         self.n_states = 13
-        self.t0 = torch.zeros(1, device=self.device)
         self.patients = params
-
-        # dynamic parameters
-        self.states = torch.zeros(self.n_envs, 13, device=self.device)
-        self.dxdt = [torch.zeros(self.n_envs, 1) for i in range(0, self.n_states)]
-
-        self.planned_meal = torch.zeros(self.n_envs, 1, device=self.device)
-        self.to_eat = torch.zeros(self.n_envs, 1, device=self.device)
-
-        self.is_eating = torch.zeros(self.n_envs, 1, dtype=torch.bool, device=self.device)
-        self.false_bool_tensor = torch.zeros(self.n_envs, 1, dtype=torch.bool, device=self.device)
-        self.true_bool_tensor = torch.ones(self.n_envs, 1, dtype=torch.bool, device=self.device)
-
-        self._last_foodtaken = torch.zeros(self.n_envs, 1, device=self.device)
-        self._last_Qsto = torch.zeros(self.n_envs, 1, device=self.device)
-        self._last_action_ins = torch.zeros(self.n_envs, 1, device=self.device)
-        self._last_action_CHO = torch.zeros(self.n_envs, 1, device=self.device)
-
-        # current action
-        self.action_ins = torch.zeros(self.n_envs, 1, device=self.device)
-        self.action_CHO = torch.zeros(self.n_envs, 1, device=self.device)
-
-        # CONST patient specific parameters for simulation
-        self.BW = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KMAX = torch.zeros(self.n_envs, 1, device=self.device)
-        self.B = torch.zeros(self.n_envs, 1, device=self.device)
-        self.D = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KMIN = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KABS = torch.zeros(self.n_envs, 1, device=self.device)
-        self.F = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KP1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KP2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KP3 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.FSNC = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KE1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KE2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.K1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.K2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.VM0 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.VMX = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KM0 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.M1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.M2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.M4 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KA1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KA2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.VI = torch.zeros(self.n_envs, 1, device=self.device)
-        self.P2U = torch.zeros(self.n_envs, 1, device=self.device)
-        self.IB = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KI = torch.zeros(self.n_envs, 1, device=self.device)
-        self.M30 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KA1 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KA2 = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KD = torch.zeros(self.n_envs, 1, device=self.device)
-        self.KSC = torch.zeros(self.n_envs, 1, device=self.device)
-        self.VG = torch.zeros(self.n_envs, 1, device=self.device)
-
-        self.SAMPLE_TIME = torch.ones(1, device=self.device) # min
-        self.EAT_RATE = 5 * torch.ones(self.n_envs, 1, device=self.device)  # g/min CHO
-        self.const_zero = torch.zeros(self.n_envs, 1, device=self.device)
-        self.const_ones = torch.ones(self.n_envs, 1, device=self.device)
-
-        self.lin_space = torch.linspace(0.0, 1.0, 500, device=self.device)#[1:-1]
-        self.init_states()
+        self.solver = solver
+        self.substeps = substeps
+        self.rtol = rtol
+        self.atol = atol
+        self.compiled = bool(compile)
         self.odeint = odeint
 
+        # setup_envs reuses a parameter dictionary across replicas. Construct
+        # each column once per unique object and expand it in patient order.
+        subjects = {id(patient): patient for patient in params}
+        replicas = None
+        if len(subjects) < n_patients:
+            positions = {key: index for index, key in enumerate(subjects)}
+            replicas = torch.tensor([positions[id(patient)] for patient in params], device=device)
+
+        def column(key):
+            values = torch.stack([
+                torch.as_tensor(p[key], device=device, dtype=dtype).reshape(())
+                for p in subjects.values()
+            ])
+            if replicas is not None:
+                values = values.index_select(0, replicas)
+            return values.reshape(n_patients, 1)
+
+        for name, key in self._PARAMETERS.items():
+            self.register_buffer(name, column(key))
+        initial = torch.cat([column("x0_" + (f" {s}" if s < 10 else str(s)))
+                             for s in range(1, 14)], dim=1)
+        if init_state is not None:
+            initial = torch.as_tensor(init_state, device=device, dtype=dtype)
+            if initial.shape == (13,):
+                initial = initial.expand(n_patients, -1)
+            if initial.shape != (n_patients, 13):
+                raise ValueError("init_state must have shape (13,) or (patients, 13)")
+        self.register_buffer("_initial_states", initial.detach().clone())
+        self.register_buffer("states", initial.detach().clone())
+        # Retain additions smaller than a state ULP across RK4 substeps and
+        # across minute calls. Otherwise float32 insulin states can stall near
+        # equilibrium when a small timestep is used for long experiments.
+        self.register_buffer("_rk4_compensation", torch.zeros_like(initial))
+        for name in self._RESET_FLOATS:
+            self.register_buffer(name, torch.zeros(n_patients, 1, device=device, dtype=dtype))
+        self.register_buffer("is_eating", torch.zeros(n_patients, 1, device=device, dtype=torch.bool))
+        self.register_buffer("_last_Qsto", initial[:, :2].sum(dim=1, keepdim=True).clone())
+        self.register_buffer("t0", torch.as_tensor([0.0 if t0 is None else t0], device=device, dtype=dtype))
+        self.register_buffer("SAMPLE_TIME", torch.ones(1, device=device, dtype=dtype))
+        self.register_buffer("EAT_RATE", torch.full((n_patients, 1), 5.0, device=device, dtype=dtype))
+        self.register_buffer("const_zero", torch.zeros(n_patients, 1, device=device, dtype=dtype))
+        self.register_buffer("const_ones", torch.ones(n_patients, 1, device=device, dtype=dtype))
+        # Dynamics are autonomous. Relative endpoints avoid increasing clock
+        # roundoff, and eliminate 498 unused dense interpolation outputs/minute.
+        self.register_buffer("lin_space", torch.tensor([0.0, 1.0], device=device, dtype=dtype))
+        self._rhs = torch.compile(self._tensor_rhs, fullgraph=True) if compile else self._tensor_rhs
+
+    @property
+    def tuple_state(self):
+        """Legacy diagnostic adapter; the simulation itself never scalarizes."""
+        return self.matrix_2_tuple(self.states)
+
+    @tuple_state.setter
+    def tuple_state(self, value):
+        self.states = self.tuple_2_matrix(value)
+        self._rk4_compensation.zero_()
+
     def init_states(self):
-        for p in range(0, self.n_envs):
-            for s in range(0, 13):
-                state_num = ' '+str(s+1) if (s+1) < 10 else str(s+1)
-                self.states[p][s] = self.patients[p]['x0_'+state_num]
+        self.full_reset()
 
-            self._last_Qsto[p] = self.patients[p]['x0_ 1'] + self.patients[p]['x0_ 2']
-            self.BW[p] = self.patients[p]['BW']
-            self.KMAX[p] = self.patients[p]['kmax']
-            self.B[p] = self.patients[p]['b']
-            self.D[p] = self.patients[p]['d']
-            self.KMIN[p] = self.patients[p]['kmin']
-            self.KABS[p] = self.patients[p]['kabs']
-            self.F[p] = self.patients[p]['f']
-            self.KP1[p] = self.patients[p]['kp1']
-            self.KP2[p] = self.patients[p]['kp2']
-            self.KP3[p] = self.patients[p]['kp3']
-            self.FSNC[p] = self.patients[p]['Fsnc']
-            self.KE1[p] = self.patients[p]['ke1']
-            self.KE2[p] = self.patients[p]['ke2']
-            self.K1[p] = self.patients[p]['k1']
-            self.K2[p] = self.patients[p]['k2']
-            self.VM0[p] = self.patients[p]['Vm0']
-            self.VMX[p] = self.patients[p]['Vmx']
-            self.KM0[p] = self.patients[p]['Km0']
-            self.M1[p] = self.patients[p]['m1']
-            self.M2[p] = self.patients[p]['m2']
-            self.M4[p] = self.patients[p]['m4']
-            self.KA1[p] = self.patients[p]['ka1']
-            self.KA2[p] = self.patients[p]['ka2']
-            self.VI[p] = self.patients[p]['Vi']
-            self.P2U[p] = self.patients[p]['p2u']
-            self.IB[p] = self.patients[p]['Ib']
-            self.KI[p] = self.patients[p]['ki']
-            self.M30[p] = self.patients[p]['m30']
-            self.KA1[p] = self.patients[p]['ka1']
-            self.KA2[p] = self.patients[p]['ka2']
-            self.KD[p] = self.patients[p]['kd']
-            self.KSC[p] = self.patients[p]['ksc']
-            self.VG[p] = self.patients[p]['Vg']
+    def _tensor_rhs(self, x, cho, insulin, last_qsto, last_foodtaken):
+        # Column views are O(13), independent of the number of environments.
+        xs = x.split(1, dim=1)
+        qsto = xs[0] + xs[1]
+        # Qsto is mg and the consumed food accumulator is g (Simglucose issue41).
+        dbar = last_qsto + last_foodtaken * 1000
+        aa = 2.5 / (1 - self.B) / (dbar + 1e-7)
+        cc = 2.5 / self.D / (dbar + 1e-7)
+        kgut_meal = self.KMIN + (self.KMAX - self.KMIN) / 2 * (
+            torch.tanh(aa * (qsto - self.B * dbar))
+            - torch.tanh(cc * (qsto - self.D * dbar)) + 2)
+        kgut = torch.where(dbar > 0, kgut_meal, self.KMAX)
+        rat = self.F * self.KABS * xs[2] / self.BW
+        egp = self.KP1 - self.KP2 * xs[3] - self.KP3 * xs[8]
+        renal = torch.where(xs[3] > self.KE2, self.KE1 * (xs[3] - self.KE2), 0.0)
+        uid = (self.VM0 + self.VMX * xs[6]) * xs[4] / (self.KM0 + xs[4])
+        it = xs[5] / self.VI
+        derivatives = (
+            -self.KMAX * xs[0] + cho * 1000,
+            self.KMAX * xs[0] - xs[1] * kgut,
+            kgut * xs[1] - self.KABS * xs[2],
+            (egp.clamp_min(0) + rat - self.FSNC - renal - self.K1 * xs[3] + self.K2 * xs[4]) * (xs[3] >= 0),
+            (-uid + self.K1 * xs[3] - self.K2 * xs[4]) * (xs[4] >= 0),
+            (-(self.M2 + self.M4) * xs[5] + self.M1 * xs[9] + self.KA1 * xs[10] + self.KA2 * xs[11]) * (xs[5] >= 0),
+            -self.P2U * xs[6] + self.P2U * (it - self.IB),
+            -self.KI * (xs[7] - it),
+            -self.KI * (xs[8] - xs[7]),
+            (-(self.M1 + self.M30) * xs[9] + self.M2 * xs[5]) * (xs[9] >= 0),
+            (insulin * 6000 / self.BW - (self.KA1 + self.KD) * xs[10]) * (xs[10] >= 0),
+            (self.KD * xs[10] - self.KA2 * xs[11]) * (xs[11] >= 0),
+            (-self.KSC * xs[12] + self.KSC * xs[3]) * (xs[12] >= 0),
+        )
+        return torch.cat(derivatives, dim=1)
 
-        self.tuple_state = self.matrix_2_tuple(self.states)
+    def forward(self, t, x):
+        legacy = isinstance(x, (tuple, list))
+        if legacy:
+            x = self.tuple_2_matrix(x)
+        dx = self._rhs(x, self.action_CHO, self.action_ins,
+                       self._last_Qsto, self._last_foodtaken)
+        return self.matrix_2_tuple(dx) if legacy else dx
 
-    def forward(self, t, tuple_x):
-        # x is a tuple - (patient1[1:13], patient2[1:13]... patientn[1:13])
-        # break x into 2D array. once df_x calculated => return tuple().
-        self.x_states = [torch.unsqueeze(self.tuple_2_matrix(tuple_x)[:, i], 1) for i in range(0, self.n_states)]
-
-        self.f_insulin = self.action_ins * 6000 / self.BW  # U/min -> pmol/kg/min
-        self.f_qsto = self.x_states[0] + self.x_states[1]
-        self.f_Dbar = self._last_Qsto + self._last_foodtaken
-        self.dxdt[0] = -self.KMAX * self.x_states[0] + self.action_CHO * 1000  # Stomach solid  #d = self.action_CHO * 1000  # g -> mg
-
-        #temp_Dbar  = Dbar + 1e-7  # to avoid zero division. Note, self.B & self.D are never zero.
-        self.f_aa = 5 / 2 / (self.const_ones - self.B) / (self.f_Dbar + 1e-7)
-        self.f_cc = 5 / 2 / self.D / (self.f_Dbar + 1e-7)
-
-        self.f_kgut_true = self.KMIN + (self.KMAX - self.KMIN) / 2 * (torch.tanh(self.f_aa * (self.f_qsto - self.B * self.f_Dbar)) - torch.tanh(self.f_cc * (self.f_qsto - self.D * self.f_Dbar)) + (2*self.const_ones))
-        self.f_kgut = torch.where(self.f_Dbar > 0, self.f_kgut_true, self.KMAX)
-
-        self.dxdt[1] = self.KMAX * self.x_states[0] - self.x_states[1] * self.f_kgut  # stomach liquid
-        self.dxdt[2] = self.f_kgut * self.x_states[1] - self.KABS * self.x_states[2]  # intestine
-        self.f_Rat = self.F * self.KABS * self.x_states[2] / self.BW  # Rate of appearance
-        self.f_EGPt = self.KP1 - self.KP2 * self.x_states[3] - self.KP3 * self.x_states[8]  # Glucose Production
-        self.f_Uiit = self.FSNC  # Glucose Utilization
-        self.f_Et_true = self.KE1 * (self.x_states[3] - self.KE2)  # renal excretion
-        self.f_Et = torch.where(self.x_states[3] > self.KE2, self.f_Et_true, self.const_zero)
-
-        # glucose kinetics
-        # plus dextrose IV injection input u[2] if needed
-        self.dxdt[3] = torch.max(self.f_EGPt, self.const_zero) + self.f_Rat - self.f_Uiit - self.f_Et - self.K1 * self.x_states[3] + self.K2 * self.x_states[4]
-        self.dxdt[3] = (self.x_states[3] >= self.const_zero) * self.dxdt[3]
-
-        self.f_Vmt = self.VM0 + self.VMX * self.x_states[6]
-        self.f_Kmt = self.KM0
-        self.f_Uidt = self.f_Vmt * self.x_states[4] / (self.f_Kmt + self.x_states[4])
-        self.dxdt[4] = -self.f_Uidt + self.K1 * self.x_states[3] - self.K2 * self.x_states[4]
-        self.dxdt[4] = (self.x_states[4] >= self.const_zero) * self.dxdt[4]
-
-        # insulin kinetics
-        self.dxdt[5] = -(self.M2 + self.M4) * self.x_states[5] + self.M1 * self.x_states[9] + self.KA1 * self.x_states[10] + self.KA2 * self.x_states[11]  # plus insulin IV injection u[3] if needed
-        self.f_It = self.x_states[5] / self.VI
-        self.dxdt[5] = (self.x_states[5] >= self.const_zero) * self.dxdt[5]
-
-        # insulin action on glucose utilization
-        self.dxdt[6] = -self.P2U * self.x_states[6]  + self.P2U * (self.f_It  - self.IB)
-        # insulin action on production
-        self.dxdt[7] = -self.KI * (self.x_states[7] - self.f_It)
-        self.dxdt[8] = -self.KI * (self.x_states[8] - self.x_states[7])
-        # insulin in the liver (pmol/kg)
-        self.dxdt[9] = -(self.M1 + self.M30) * self.x_states[9] + self.M2 * self.x_states[5]
-        self.dxdt[9] = (self.x_states[9] >= self.const_zero) * self.dxdt[9]
-        # subcutaneous insulin kinetics
-        self.dxdt[10] = self.f_insulin - (self.KA1 + self.KD) * self.x_states[10]
-        self.dxdt[10] = (self.x_states[10] >= self.const_zero) * self.dxdt[10]
-        self.dxdt[11] = self.KD * self.x_states[10] - self.KA2 * self.x_states[11]
-        self.dxdt[11] = (self.x_states[11] >= self.const_zero) * self.dxdt[11]
-        # subcutaneous glcuose
-        self.dxdt[12] = (-self.KSC * self.x_states[12] + self.KSC * self.x_states[3])
-        self.dxdt[12] = (self.x_states[12] >= self.const_zero) * self.dxdt[12]
-
-        self.final_dxdt = torch.cat(self.dxdt, 1)
-        self.final_dxdt = self.matrix_2_tuple(self.final_dxdt)
-        return self.final_dxdt
-
+    @torch.no_grad()
     def step(self, action):
-        self.action_CHO = torch.unsqueeze(nn.utils.parameters_to_vector(action['CHO']), 1)
-        self.action_ins = torch.unsqueeze(nn.utils.parameters_to_vector(action['insulin']), 1)
-        self.action_CHO = self._announce_meal(self.action_CHO)
+        def action_column(key):
+            value = torch.as_tensor(action[key], device=self.states.device, dtype=self.states.dtype)
+            if value.numel() != self.n_envs:
+                raise ValueError(f"{key} must have one value per patient")
+            return value.reshape(self.n_envs, 1)
 
-        # Detect eating or not and update last digestion amount
-        # condition = ((self.action_CHO > 0) & (self._last_action_CHO <= 0))
-        self.s_condition1 = torch.logical_and((self.action_CHO > 0), (self._last_action_CHO <= 0))
-        self._last_Qsto = torch.where(self.s_condition1, (torch.unsqueeze(torch.sum(self.states[:, :2], 1), 1)), self._last_Qsto)
-        self._last_foodtaken = torch.where(self.s_condition1, self.const_zero, self._last_foodtaken)
-        self.is_eating = torch.where(self.s_condition1, self.true_bool_tensor, self.is_eating)
+        self.action_ins = action_column("insulin").clone()
+        self.action_CHO = self._announce_meal(action_column("CHO"))
+        started = (self.action_CHO > 0) & (self._last_action_CHO <= 0)
+        self._last_Qsto = torch.where(started, self.states[:, :2].sum(dim=1, keepdim=True), self._last_Qsto)
+        self._last_foodtaken = torch.where(started, 0.0, self._last_foodtaken)
+        self.is_eating = self.is_eating | started
+        self._last_foodtaken = torch.where(self.is_eating, self._last_foodtaken + self.action_CHO, self._last_foodtaken)
+        ended = (self.action_CHO <= 0) & (self._last_action_CHO > 0)
+        self.is_eating = self.is_eating & ~ended
+        self._last_action_ins = self.action_ins.clone()
+        self._last_action_CHO = self.action_CHO.clone()
 
-        self._last_foodtaken = torch.where(self.is_eating, (self._last_foodtaken+self.action_CHO), self._last_foodtaken)
-
-        # Detect eating ended
-        self.s_condition2 = torch.logical_and((self.action_CHO <= 0), self._last_action_CHO > 0)
-        self.is_eating = torch.where(self.s_condition2, self.false_bool_tensor, self.is_eating)
-
-        # update the action.
-        self._last_action_ins = self.action_ins
-        self._last_action_CHO = self.action_CHO
-
-        solution = self.odeint(self, self.tuple_state, self.lin_space + self.t0, method='dopri5', atol=1e-8,
-                               rtol=1e-8, options={'dtype': torch.float64})  # solve ODE
-        x = torch.stack([s[-1] for s in solution], dim=1)
-        y = x.detach().clone()  # without this, memory leaks!
-        self.tuple_state = torch.tensor_split(torch.flatten(y), self.n_envs * self.n_states)
-        self.states = self.tuple_2_matrix(self.tuple_state)  # update state as a matrix
+        if self.solver == "dopri5":
+            # Original scalar-tuple error control was max(abs(error ratio)),
+            # not an RMS across patients; retain that batch-independent norm.
+            self.states = self.odeint(
+                self, self.states, self.lin_space, method="dopri5",
+                rtol=self.rtol, atol=self.atol,
+                options={"dtype": torch.float64, "norm": lambda error: error.abs().max()},
+            )[-1].detach()
+            self._rk4_compensation.zero_()
+        elif self.solver == "rk4-fused":
+            self.states, self._rk4_compensation = self._integrate_fused(self)
+        else:
+            x = self.states
+            h = 1.0 / self.substeps
+            compensate = x.dtype == torch.float32
+            correction = self._rk4_compensation
+            for _ in range(self.substeps):
+                k1 = self.forward(None, x)
+                k2 = self.forward(None, x + h * k1 / 2)
+                k3 = self.forward(None, x + h * k2 / 2)
+                k4 = self.forward(None, x + h * k3)
+                increment = h * (k1 + 2 * k2 + 2 * k3 + k4) / 6
+                if compensate:
+                    compensated_increment = increment - correction
+                    updated = x + compensated_increment
+                    correction = (updated - x) - compensated_increment
+                    x = updated
+                else:
+                    x = x + increment
+            self.states = x.detach()
+            self._rk4_compensation = correction.detach()
         self.t0 = self.t0 + self.SAMPLE_TIME
 
     def _announce_meal(self, meal):
-        # element-wise implementation
-        self.planned_meal += meal
-        self.a_adj_to_eat = torch.min(self.EAT_RATE, self.planned_meal)
-        self.a_adj = self.planned_meal - self.a_adj_to_eat
-        self.a_adj_plannedMeal = torch.max(self.const_zero, self.a_adj)
-        self.a_false_to_eat = 0 * self.const_ones
-        self.to_eat = torch.where(self.planned_meal > 0, self.a_adj_to_eat, self.a_false_to_eat)
-        self.planned_meal = torch.where(self.planned_meal > 0, self.a_adj_plannedMeal, self.planned_meal)
+        self.planned_meal = self.planned_meal + meal
+        self.to_eat = self.planned_meal.clamp(min=0).minimum(self.EAT_RATE)
+        self.planned_meal = (self.planned_meal - self.to_eat).clamp_min(0)
         return self.to_eat
-        # my original implementation.
-        # for i in range(0, self.n_envs):
-        #     self.planned_meal[i] += meal[i]
-        #     if self.planned_meal[i] > 0:
-        #         self.to_eat[i] = torch.min(self.EAT_RATE, self.planned_meal[i])
-        #         self.planned_meal[i] -= self.to_eat[i]
-        #         self.planned_meal[i] = torch.max(torch.zeros(1, device=self.device), self.planned_meal[i])
-        #     else:
-        #         self.to_eat[i] = torch.zeros(1, device=self.device)
 
+    @torch.no_grad()
     def reset(self, envs):
-        for p in envs:
-            for s in range(0, 13):
-                state_num = ' '+str(s+1) if (s+1) < 10 else str(s+1)
-                self.states[p][s] = self.patients[p]['x0_'+state_num]
-            self._last_Qsto[p] = self.patients[p]['x0_ 1'] + self.patients[p]['x0_ 2']
-        self.tuple_state = self.matrix_2_tuple(self.states)
+        selection = torch.as_tensor(envs, device=self.states.device)
+        if selection.dtype == torch.bool:
+            if selection.numel() != self.n_envs:
+                raise ValueError("reset mask must have one value per patient")
+            mask = selection.reshape(self.n_envs, 1)
+        else:
+            selection = selection.to(dtype=torch.long).reshape(-1)
+            mask = torch.zeros(self.n_envs, device=self.states.device, dtype=torch.bool)
+            mask[selection] = True
+            mask = mask.reshape(self.n_envs, 1)
+        # Fixed output shapes also when no rows finish: boolean advanced
+        # indexing would invoke nonzero and synchronize dynamic sizes on CUDA.
+        self.states = torch.where(mask, self._initial_states, self.states)
+        self._rk4_compensation = torch.where(mask, 0.0, self._rk4_compensation)
+        self._last_Qsto = torch.where(
+            mask, self._initial_states[:, :2].sum(dim=1, keepdim=True), self._last_Qsto)
+        for name in self._RESET_FLOATS:
+            setattr(self, name, torch.where(mask, 0.0, getattr(self, name)))
+        self.is_eating = self.is_eating & ~mask
 
     def full_reset(self):
-        for p in range(0, self.n_envs):
-            for s in range(0, 13):
-                state_num = ' '+str(s+1) if (s+1) < 10 else str(s+1)
-                self.states[p][s] = self.patients[p]['x0_'+state_num]
-            self._last_Qsto[p] = self.patients[p]['x0_ 1'] + self.patients[p]['x0_ 2']
-        self.tuple_state = self.matrix_2_tuple(self.states)
-        self.t0 = torch.zeros(1, device=self.device)
+        # A Boolean mask avoids host iteration, including on CUDA.
+        self.reset(torch.ones(self.n_envs, device=self.states.device, dtype=torch.bool))
+        self.t0.zero_()
 
     def matrix_2_tuple(self, matrix):
-        return torch.split(torch.flatten(matrix), 1)
-        # return torch.tensor_split(torch.flatten(torch.reshape(matrix, (1, self.n_envs * self.n_states))), self.n_envs * self.n_states)
-        # matrix = torch.flatten(torch.reshape(matrix, (1, self.n_envs * self.n_states)))
-        # tuple = torch.tensor_split(matrix, self.n_envs * self.n_states)
+        return torch.split(matrix.reshape(-1), 1)
 
     def tuple_2_matrix(self, input_tuple):
-        return torch.stack(input_tuple, dim=1).view(self.n_envs, self.n_states)
-        # return torch.reshape(torch.stack(list(input_tuple), dim=1), (self.n_envs, self.n_states))
-        # matrix = torch.reshape(torch.stack(list(tuple), dim=1), (self.n_envs, self.n_states)) ==> This is implemented
-        # matrix = torch.reshape(torch.tensor(tuple, device=self.device), (self.n_envs, self.n_states))  # inefficient
+        return torch.cat(input_tuple).reshape(self.n_envs, self.n_states)
 
     def observation(self):
-        self.o_GM = torch.unsqueeze(self.states[:, 12], 1)  # subcutaneous glucose (mg/kg)
-        return torch.div(self.o_GM, self.VG)
-        # Gsub = torch.div(self.o_GM, self.VG)
+        return self.states[:, 12:13] / self.VG
 
     def t(self):
         return self.t0
