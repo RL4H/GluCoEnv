@@ -1,0 +1,25 @@
+{
+  "cohorts": {
+    "adolescent": {
+      "recipes": [
+        "ppo-feedforward",
+        "ppo-refine-01",
+        "sac",
+        "spo-parent",
+        "spo-refine",
+        "td3"
+      ]
+    },
+    "adult": {
+      "recipes": [
+        "ppo-c-15",
+        "ppo-feedforward",
+        "sac",
+        "spo-parent",
+        "td3"
+      ]
+    }
+  },
+  "source_sha256": "2fe122329cae5b5557f8074de4027078582316bb13fed52893cdf7b78bf2766d",
+  "utc": "2026-12-20T07:53:29.506578+00:00"
+}

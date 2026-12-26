@@ -1,0 +1,105 @@
+{
+  "analysis": {
+    "actor_cost_weight": 1.0,
+    "confirmation": "Require five paired independent depth model seeds, all efficacy deltas positive, and the same original endpoint-specific safety rule on fresh meal and sensor streams. The depth confirmation design did not require plain CrossQ adolescent checkpoints. Report its mechanistic comparison in development.",
+    "cost_signal": "Use the identical registered terminal-masked public CGM signal as the cost reranker.",
+    "missingness": "Record failed and capped attempts. Never infer missing endpoints, and only compare curves or endpoints on observed matched training seeds and scheduled interactions.",
+    "patient_weighting": "Average matched scenario and protocol replicates per patient, then give each of the ten patients equal weight within training seed.",
+    "primary_endpoints": [
+      "tir_70_180",
+      "mean_scored_undiscounted_return"
+    ],
+    "primary_glucose_source": "interstitial_glucose",
+    "primary_return": "Sum the original rewards over the full fixed evaluation window, including the rewards before and after natural simulator resets. This is the cumulative return per scheduled evaluation episode.",
+    "rollout_return": "The training log's completed_episode_return_mean covers naturally terminated training episodes only. Report it separately when available, with its episode count and the limitation of termination-dependent exposure.",
+    "safety_endpoints": [
+      "tbr_below_70",
+      "tbr_below_54",
+      "tar_above_180",
+      "low40",
+      "terminal_intervals"
+    ],
+    "safety_rule": "For each efficacy claim, use the PPO/SAC/TD3 baseline with the highest value of that efficacy endpoint as its sole reference on the same cohort, phase and paired seed set. Against that reference a method must show no increase in cohort mean TBR below 70 or 54, no increase in low40 excursion rate per scored patient-day, no increase in terminal rate per scored patient-day, and at most +1 percentage point of TAR above 180. These simulation criteria are relative to the chosen reference.",
+    "selection": "Require both adolescent development training seeds and the original long-budget validation bank, positive mean efficacy versus the strongest paired baseline for the endpoint, the original safety rule, and lower TBR <70 on each seed versus plain long-budget CrossQ with no mean increase in TBR <54, low40 excursions or terminal intervals. Lock at most one candidate and only objectives that pass.",
+    "training_seed_weighting": "Average independent training seeds equally. Show pointwise sample standard deviation when at least two complete seed runs are available and state the contributing seed count."
+  },
+  "baselines": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "candidates": [
+    "sac-crossq-cgm-cost"
+  ],
+  "cohorts": {
+    "adolescent": 10
+  },
+  "hard_deadline_utc": "2026-12-18T21:52:59Z",
+  "schema_version": 1,
+  "started_utc": "2026-12-18T12:02:39Z",
+  "test": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "easy",
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 2880,
+    "seeds": [
+      45001,
+      45002,
+      45003,
+      45004
+    ]
+  },
+  "training": {
+    "checkpoint_interval_seconds": 900,
+    "checkpoint_interval_updates": 60000,
+    "checkpoint_keep_recent": 64,
+    "confirmation_seeds": [
+      17301,
+      17302,
+      17303,
+      17304,
+      17305
+    ],
+    "device": "cuda",
+    "dtype": "float32",
+    "epochs": 5,
+    "hard_wall_cap_seconds": 5400,
+    "horizon": 128,
+    "learning_starts": 10000,
+    "minibatch_size": 1024,
+    "n_envs": 160,
+    "replay_batch_size": 256,
+    "replay_capacity": 1000000,
+    "scenarios": [
+      "easy",
+      "moderate"
+    ],
+    "screening_seeds": [
+      17201,
+      17202
+    ],
+    "solver": "rk4-fused",
+    "substeps": 32,
+    "threads": 1,
+    "total_transitions": 8192000,
+    "utd_denominator": 32,
+    "utd_numerator": 1
+  },
+  "validation": {
+    "burnin_minutes": 0,
+    "interval_transitions": 1638400,
+    "scenarios": [
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 1440,
+    "seeds": [
+      32001,
+      32002
+    ]
+  }
+}

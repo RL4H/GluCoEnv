@@ -1,0 +1,16 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+&&\multicolumn{2}{c}{Two days, mixed meals}&\multicolumn{2}{c}{Seven days, hard meals}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Cohort & Method & TIR (\%) & Reward & TIR (\%) & Reward \\
+\midrule
+Adults & Baseline PPO & 71.83 & 540.60 & 62.58 & 1843.67 \\
+ & Tuned PPO & \textcolor{SymTeal}{\textbf{77.20}} & \textcolor{SymTeal}{\textbf{547.69}} & \textcolor{SymTeal}{\textbf{65.12}} & \textcolor{SymTeal}{\textbf{1869.59}} \\
+ & CrossQ variant & 62.87 & 528.81 & 56.68 & 1813.20 \\
+ & TD3 & 60.95 & 524.68 & 53.45 & 1788.08 \\
+ & SAC & 6.23 & 417.26 & 7.77 & 1402.60 \\
+\midrule
+Adolescents & Baseline PPO & 66.50 & \textcolor{SymTeal}{\textbf{522.91}} & 56.45 & 1741.92 \\
+ & PPO (search) & 65.30 & 515.88 & 55.99 & 1719.77 \\
+ & SPO & \textcolor{SymTeal}{\textbf{67.68}} & 522.49 & \textcolor{SymTeal}{\textbf{58.49}} & \textcolor{SymTeal}{\textbf{1748.43}} \\
+ & TD3 & 56.36 & 455.76 & 52.76 & 1525.90 \\
+ & SAC & 29.75 & 452.19 & 29.63 & 1500.89 \\
+\bottomrule\end{tabular*}

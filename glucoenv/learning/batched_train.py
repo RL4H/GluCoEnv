@@ -72,6 +72,8 @@ def _group(configs, cuda_graphs):
             schedule += ('actor_delay',)
     for row in rows:
         row.validate()
+        if row.variant is not None:
+            raise ValueError('Training variants require their own learner and cannot use this batch')
         if row.total_transitions is None or row.eval_interval_seconds or row.study_config_sha256 is not None:
             raise ValueError('Use standalone interaction-budget configs with transition-based evaluation')
         if any(getattr(row, key) != getattr(first, key) for key in schedule):

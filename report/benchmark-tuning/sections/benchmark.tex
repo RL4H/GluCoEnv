@@ -1,0 +1,15 @@
+\section{From the benchmark to the choice of PPO}\label{sec:survey}
+\subsection{CrossQ led when interactions were scarce}
+Study I screened methods on two training seeds per cohort and budget. We favored gains in either outcome that met the safety checks and allowed a provisional comparison when none passed. CrossQ advanced at the short budget in both cohorts. At the long budget we tested CrossQ in adults and predictive PPO in adolescents. Appendix~\ref{app:survey} reports every screen, including the fixed-data policies.
+
+\tbl[footnotesize]{budget}{Study I two-day tests at two interaction budgets. Each cell reports a mean over three fresh seeds at the short budget or five at the long budget. TIR is a percentage with between-seed standard deviation (SD). Low is the percentage of minutes below 70 mg/dL. A dash marks an untested comparison.}
+
+CrossQ reached 65.28\% adult and 63.69\% adolescent TIR at the short budget. It also earned higher reward than baseline PPO in all three pairs in each cohort. Its time below 70 exceeded PPO's in both cohorts. Offline performance depended strongly on the data source. For example, changing the data used by adult IQL from SAC to CrossQ raised its one-day development TIR from 22.5\% to 63.1\%.
+
+\subsection{Why we selected feedforward PPO}
+At the long budget, PPO had the highest mean TIR and reward in both cohorts. Adult CrossQ beat PPO on TIR in four of five pairs, yet one fit achieved only 32.59\%. Its TIR standard deviation was 20.82 points, compared with 1.97 for PPO. The adolescent predictive policy averaged 61.90\% against 65.17\% for PPO.
+
+\fig{budget}{Two-day TIR for each long-budget training pair. Lines connect policies trained with the same seed, shown by its last two digits. The first adult CrossQ fit reverses the ordering of the means.}{budget}
+
+A separate adult replication favored CrossQ at 76.66\% against 73.02\% TIR, with 2.58 versus 0.17 low-40 events per 100 days. In the long adult screen, PPO took 425 seconds per fit on average against 1,535 for CrossQ. We chose PPO for its combination of long-budget means, consistency and cost.
+\newpage

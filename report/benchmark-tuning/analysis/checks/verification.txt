@@ -1,0 +1,13 @@
+I | 355 seed records, 119 summaries including both checkpoint rules
+II | 302 fits, 150 summary rows, 64 direct comparisons for 9 metrics
+III | 242 fits, 83 summary rows, 100 direct comparisons for 9 metrics
+III | 27280 draws, 1672 score records, all final endpoints verified
+Passed all checks.
+II lock predates fresh fits, settings agree, 404 attempts, 2473984000 transitions, 13.99426 allocated device hours
+III lock predates fresh fits, settings agree, 462 attempts, 1982464000 transitions, 8.48139 allocated device hours
+Sobol designs, inherited hyperparameters and search levels verified
+12 factorial and matched contrasts reconstructed on the designated seed subsets
+PPO settings agree across studies. Checked 110 replication checkpoints and the three SPO configurations.
+Subject-level replication event counts verified.
+adult 5 of 10 subjects gained TIR, two largest increases {'adult#004': 17.128, 'adult#008': 10.512}
+adolescent 7 of 10 subjects gained TIR, two largest increases {'adolescent#003': 6.865, 'adolescent#010': 3.867}

@@ -1,0 +1,221 @@
+{
+  "baselines": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "clock": {
+    "compute_cutoff": "2026-12-19T21:30:38Z",
+    "deadline": "2026-12-19T22:30:38Z",
+    "development_cutoff": "2026-12-19T12:30:38Z",
+    "host": "gpu-server",
+    "source": "c00437401cfb312c46c7c0a168a6271712ab758b",
+    "start": "2026-12-18T22:30:38Z"
+  },
+  "cohorts": {
+    "adolescent": 10,
+    "adult": 10
+  },
+  "confirm_validation": {
+    "burnin_minutes": 0,
+    "interval_transitions": 1638400,
+    "scenarios": [
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 1440,
+    "seeds": [
+      72001,
+      72002
+    ]
+  },
+  "controls": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "design_seed": 63019,
+  "prior_sha256": "df35d8f4d8fee49e2fcfa1dbbff02658bcb0ca6fe40bb2677a0544a25d7ac31e",
+  "protocol_sha256": "6e8ffbb7944a3de31924626b3caeaefb4efdb72db172e69260ab5c4775dcbf43",
+  "schema_version": 1,
+  "sobol": {
+    "ppo-sobol-01": {
+      "clip": 0.2,
+      "entropy_coef": 0.01,
+      "epochs": 10,
+      "gae_lambda": 0.99,
+      "gamma": 0.98,
+      "lr": 0.0007815700927827579
+    },
+    "ppo-sobol-02": {
+      "clip": 0.1,
+      "entropy_coef": 0.0,
+      "epochs": 3,
+      "gae_lambda": 0.9,
+      "gamma": 0.999,
+      "lr": 0.00011937579505804379
+    },
+    "ppo-sobol-03": {
+      "clip": 0.3,
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "lr": 0.000205700877782
+    },
+    "ppo-sobol-04": {
+      "clip": 0.2,
+      "entropy_coef": 0.0001,
+      "epochs": 3,
+      "gae_lambda": 0.97,
+      "gamma": 0.99,
+      "lr": 0.0004576705249042686
+    },
+    "ppo-sobol-05": {
+      "clip": 0.3,
+      "entropy_coef": 0.0001,
+      "epochs": 5,
+      "gae_lambda": 0.99,
+      "gamma": 0.99,
+      "lr": 0.00034056548099638067
+    },
+    "ppo-sobol-06": {
+      "clip": 0.2,
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.9,
+      "gamma": 0.995,
+      "lr": 0.0002764332690847141
+    },
+    "ppo-sobol-07": {
+      "clip": 0.3,
+      "entropy_coef": 0.0,
+      "epochs": 3,
+      "gae_lambda": 0.95,
+      "gamma": 0.999,
+      "lr": 0.0001492812430160478
+    },
+    "ppo-sobol-08": {
+      "clip": 0.1,
+      "entropy_coef": 0.01,
+      "epochs": 10,
+      "gae_lambda": 0.97,
+      "gamma": 0.98,
+      "lr": 0.0006250013189926748
+    },
+    "ppo-sobol-09": {
+      "clip": 0.3,
+      "entropy_coef": 0.001,
+      "epochs": 3,
+      "gae_lambda": 0.97,
+      "gamma": 0.999,
+      "lr": 0.0005729475142327445
+    },
+    "ppo-sobol-10": {
+      "clip": 0.2,
+      "entropy_coef": 0.0001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.98,
+      "lr": 0.00012328785511925443
+    },
+    "ppo-sobol-11": {
+      "clip": 0.2,
+      "entropy_coef": 0.01,
+      "epochs": 5,
+      "gae_lambda": 0.9,
+      "gamma": 0.99,
+      "lr": 0.00022625623103502025
+    },
+    "ppo-sobol-12": {
+      "clip": 0.1,
+      "entropy_coef": 0.0,
+      "epochs": 10,
+      "gae_lambda": 0.99,
+      "gamma": 0.995,
+      "lr": 0.0003094066966634123
+    }
+  },
+  "stress": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "hard"
+    ],
+    "score_minutes": 10080,
+    "seeds": [
+      91001,
+      91002,
+      91003,
+      91004
+    ]
+  },
+  "test": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "easy",
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 2880,
+    "seeds": [
+      81001,
+      81002,
+      81003,
+      81004
+    ]
+  },
+  "training": {
+    "checkpoint_interval_seconds": 900,
+    "checkpoint_interval_updates": 60000,
+    "checkpoint_keep_recent": 64,
+    "confirmation_seeds": [
+      62001,
+      62002,
+      62003,
+      62004,
+      62005
+    ],
+    "device": "cuda",
+    "dtype": "float32",
+    "epochs": 5,
+    "hard_wall_cap_seconds": 5400,
+    "horizon": 128,
+    "learning_starts": 10000,
+    "minibatch_size": 1024,
+    "n_envs": 160,
+    "replay_batch_size": 256,
+    "replay_capacity": 1000000,
+    "scenarios": [
+      "easy",
+      "moderate"
+    ],
+    "screening_seeds": [
+      61001,
+      61002,
+      61003,
+      61004,
+      61005
+    ],
+    "solver": "rk4-fused",
+    "substeps": 32,
+    "threads": 1,
+    "total_transitions": 8192000,
+    "utd_denominator": 32,
+    "utd_numerator": 1
+  },
+  "validation": {
+    "burnin_minutes": 0,
+    "interval_transitions": 1638400,
+    "scenarios": [
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 1440,
+    "seeds": [
+      71001,
+      71002
+    ]
+  }
+}

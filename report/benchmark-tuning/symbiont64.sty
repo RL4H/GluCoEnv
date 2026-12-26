@@ -1,0 +1,78 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{symbiont64}[2026/12/11 v0.3 symbiont64 report style]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{symbiont64}{Use XeLaTeX or LuaLaTeX}{The template needs fontspec.}
+  \expandafter\endinput
+\fi
+\RequirePackage{fontspec}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}
+   \PackageInfo{symbiont64}{Times New Roman not found; using TeX Gyre Termes}}
+\setsansfont{TeX Gyre Heros}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\RequirePackage[a4paper,left=23mm,right=23mm,top=22mm,bottom=23mm,headheight=13pt,headsep=6mm]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\definecolor{SymInk}{HTML}{182524}
+\definecolor{SymPaper}{HTML}{F7F7F2}
+\definecolor{SymTeal}{HTML}{006C67}
+\definecolor{SymClay}{HTML}{A64832}
+\definecolor{SymBlue}{HTML}{2359A6}
+\definecolor{SymViolet}{HTML}{67479B}
+\definecolor{SymOlive}{HTML}{627320}
+\definecolor{SymSlate}{HTML}{475569}
+\definecolor{SymRule}{HTML}{CDDBD4}
+\definecolor{SymMist}{HTML}{EFF5F1}
+\AtBeginDocument{\color{SymInk}}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{caption}
+\DeclareCaptionFont{symcaption}{\color{SymSlate}}
+\captionsetup{font={small,symcaption},labelfont=bf,labelsep=period,skip=7pt}
+\RequirePackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{SymInk}}{\color{SymTeal}\thesection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{SymInk}}{\color{SymTeal}\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{14pt}{5pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\RequirePackage{fancyhdr}
+\RequirePackage[unicode,colorlinks]{hyperref}
+\hypersetup{linkcolor=SymTeal,citecolor=SymTeal,urlcolor=SymTeal}
+\newcommand{\ReportRunningTitle}{Technical report}
+\newcommand{\ReportStatus}{Technical report}
+\newcommand{\ReportLogoFile}{brand/symbiont64-wordmark.pdf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\footnotesize\sffamily\color{SymSlate}\ReportRunningTitle}
+\fancyfoot[L]{\footnotesize\sffamily\color{SymSlate}\ReportStatus}
+\fancyfoot[R]{\footnotesize\sffamily\color{SymSlate}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{symfirst}{\fancyhead{}}
+\newcommand{\reportmeta}[2]{\renewcommand{\ReportRunningTitle}{#1}\renewcommand{\ReportStatus}{#2}}
+\newcommand{\reporttitle}[5]{%
+  \thispagestyle{symfirst}%
+  \noindent\IfFileExists{\ReportLogoFile}{\includegraphics[width=34mm]{\ReportLogoFile}}%
+    {{\sffamily\Large\bfseries symbiont\textcolor{SymTeal}{64}}}%
+  \hfill\raisebox{1.1mm}{\footnotesize\sffamily\bfseries\color{SymSlate}#3}\par
+  \vspace{4pt}\noindent{\color{SymRule}\rule{\linewidth}{0.65pt}}\par\vspace{7pt}
+  {\fontsize{29}{31}\selectfont\bfseries #1\par}\vspace{6pt}
+  {\normalsize\bfseries #2\par}
+  {\small\sffamily\color{SymSlate}#4\if\relax\detokenize{#5}\relax\else\quad|\quad#5\fi\par}%
+}
+\newsavebox{\SymAbstractBox}
+\newenvironment{reportabstract}{%
+  \par\addvspace{12pt}\noindent
+  \begin{lrbox}{\SymAbstractBox}\begin{minipage}{\dimexpr\linewidth-22pt\relax}
+  \setlength{\parskip}{3pt}%
+  \textcolor{SymTeal}{\sffamily\small\bfseries ABSTRACT}\par\smallskip\ignorespaces
+}{%
+  \end{minipage}\end{lrbox}%
+  {\setlength{\fboxsep}{11pt}\colorbox{SymMist}{\usebox{\SymAbstractBox}}}%
+  \par\addvspace{10pt}%
+}
+\newcommand{\reportnote}[1]{{\small\sffamily\color{SymSlate}#1\par}}

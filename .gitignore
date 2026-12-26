@@ -18,7 +18,8 @@ analysis/
 # Local training output and research material.
 /experiments/
 /handover/
-/report/
+/report/*
+!/report/benchmark-tuning/
 *.pt
 *.pth
 *.ckpt
@@ -27,3 +28,15 @@ analysis/
 *.pdf
 *.tex
 *.zip
+
+# Only the scoped manuscript inputs and reference outputs belong in version control.
+!/report/benchmark-tuning/analysis/
+!/report/benchmark-tuning/main.tex
+!/report/benchmark-tuning/sections/*.tex
+!/report/benchmark-tuning/tables/*.tex
+!/report/benchmark-tuning/brand/*.pdf
+!/report/benchmark-tuning/figures/*.pdf
+/report/benchmark-tuning/*.aux
+/report/benchmark-tuning/*.log
+/report/benchmark-tuning/*.out
+/report/benchmark-tuning/*.toc

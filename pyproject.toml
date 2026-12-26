@@ -23,7 +23,8 @@ dependencies = [
 Repository = "https://github.com/RL4H/GluCoEnv"
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.5"]
+dev = ["pytest==8.3.5", "scipy==1.15.3"]
+benchmark = ["scipy==1.15.3"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

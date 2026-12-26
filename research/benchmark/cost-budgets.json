@@ -1,0 +1,35 @@
+{
+  "cohort": "adolescent",
+  "definition": "Pre-action latest public CGM <54 mg/dL and physiological terminations per transition.",
+  "denominator_floor": 4.8828125e-05,
+  "labels": [
+    "cgm54",
+    "reset"
+  ],
+  "method": "ppo-feedforward",
+  "rates": [
+    0.01629486083984375,
+    7.232666015625e-05
+  ],
+  "rollouts": [
+    321,
+    400
+  ],
+  "runs": [
+    {
+      "cgm54": 41645,
+      "events_sha256": "438ffcc851b9f5ba94423a73ca90a33f01e3d390bb916430d086aabd47ec9a55",
+      "reset": 200,
+      "seed": 61001,
+      "transitions": 1638400
+    },
+    {
+      "cgm54": 11750,
+      "events_sha256": "e1fd96a2f7d09d70901f4e7872c3c5543f80fe1c07ffb7aa077e378689281398",
+      "reset": 37,
+      "seed": 61002,
+      "transitions": 1638400
+    }
+  ],
+  "transitions": 3276800
+}

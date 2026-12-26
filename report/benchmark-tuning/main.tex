@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{symbiont64}
+\usepackage{tabularx}
+\reportmeta{Benchmarking and tuning for simulated glucose control}{Research paper \enspace|\enspace v2.0}
+\hypersetup{pdftitle={Benchmarking and tuning reinforcement learning algorithms for simulated glucose control},
+  pdfauthor={Anonymous authors},pdfsubject={A comparative study of established reinforcement learning methods in GluCoEnv},bookmarksnumbered=true}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\captionsetup{hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\topic}[1]{\textbf{#1}\enspace}
+\newcommand{\fig}[3]{\par\smallskip\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=\linewidth]{figures/#1.pdf}
+  \captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\smallskip}
+\newcommand{\tbl}[3][small]{\par\smallskip\begin{minipage}{\linewidth}
+  \captionof{table}{#3}\label{tab:#2}\centering
+  \csname #1\endcsname\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
+  \input{tables/#2}\end{minipage}\par\smallskip}
+\begin{document}
+\reporttitle{\raggedright Benchmarking and tuning\\reinforcement learning algorithms\\for simulated glucose control}
+  {Anonymous authors}{RESEARCH PAPER}{December 2026 \quad\textbullet\quad v2.0}{}
+\begin{reportabstract}
+We benchmark 14 reinforcement learning approaches and adaptations for simulated insulin delivery in GluCoEnv. A CrossQ variant led the fresh tests after 819,200 training decisions. With ten times that budget, feedforward proximal policy optimization (PPO) led in both cohorts. We then evaluated 44 additional PPO settings per cohort. In two independent adult tests, Tuned PPO achieved 77.20\% and 74.35\% time in range. In adolescents, baseline PPO remained the strongest PPO configuration, while Simple Policy Optimization (SPO) led on time in range. Both cohort leaders reduced time below range at the cost of more time above it.
+\end{reportabstract}
+
+\section{Which controller should serve as the benchmark?}\label{sec:intro}
+We simulated ten adults and ten adolescents with type 1 diabetes. Each controller saw one hour of glucose and insulin history. Meals were unannounced. After one unscored day, we scored \textbf{two days} under equally weighted easy, moderate and hard meal schedules. Hard schedules had larger meals and snacks.
+
+\textbf{Time in range (TIR)} is the percentage of minutes with glucose in the 70--180 mg/dL range. \mbox{\textbf{Reward}} sums the simulator's glucose scores over two days. Higher values are better for both measures.
+
+\fig{overview}{Final two-day test. Means cover ten fresh training seeds and four draws per subject and schedule. Bold marks the highest mean in Table~\ref{tab:replicate10} for each cohort. Tuned PPO and PPO (search) are the adult and adolescent search results. SPO uses each cohort's selected settings with a different training objective.}{main}
+
+\textbf{The practical result.} Our PPO benchmarks are Tuned PPO for adults and baseline PPO for adolescents. No alternative satisfied every safety and replication criterion.
+\newpage
+\input{sections/scope}
+\input{sections/task}
+\input{sections/design}
+\input{sections/benchmark}
+\input{sections/tuning}
+\input{sections/outcomes}
+\input{sections/discussion}
+\clearpage
+\input{sections/references}
+\clearpage\appendix
+\input{sections/protocol}
+\input{sections/implementation}
+\input{sections/objectives}
+\input{sections/screens}
+\input{sections/details}
+\input{sections/reproduction}
+\end{document}

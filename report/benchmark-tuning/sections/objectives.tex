@@ -1,0 +1,33 @@
+\subsection{How the replay and fixed-data objectives differ}\label{app:replay}
+Let $(h,a,r,h',d)$ be a sampled history, normalized action, reward, next history and termination flag. An action value $Q(h,a)$ estimates the discounted return from taking $a$ at $h$ and continuing under a policy. A bar denotes a slowly updated target network. Where used, a target parameter is updated by $\bar\theta\leftarrow(1-\tau)\bar\theta+\tau\theta$. All the scalar twin critics below minimize squared prediction errors against a detached target $y$. Their losses differ in the construction of that target and in how their actors use the result.
+
+\topic{SAC.}
+For $a'\sim\pi_\theta(\cdot\mid h')$ and entropy temperature $\alpha_{\rm ent}$,
+\[
+ y_{\rm SAC}=r+\gamma(1-d)
+ \big[\min_{j=1,2}\bar Q_j(h',a')-\alpha_{\rm ent}\log\pi_\theta(a'\mid h')\big].
+\]
+The actor minimizes $\E[\alpha_{\rm ent}\log\pi_\theta(\tilde a\mid h)-\min_j Q_j(h,\tilde a)]$ for fresh policy samples $\tilde a$. We adapt the temperature to the target entropy. The CrossQ adaptation computes current and successor values with shared batch statistics and the same live critic parameters. The successor target remains detached. This isolates the change in how values are estimated while preserving the SAC reward and entropy objectives.
+
+\topic{TD3.}
+Let $f$ denote the deterministic actor and $\xi\sim\mathcal N(0,0.2^2)$. The smoothed next action is $a'=\clip(\bar f(h')+\clip(\xi,-0.5,0.5),-1,1)$. With
+\[
+ y_{\rm TD3}=r+\gamma(1-d)\min_{j=1,2}\bar Q_j(h',a'),
+\]
+the actor maximizes $\E[Q_1(h,f(h))]$ on every second critic update. Evaluating a minimum in the target limits the influence of an overestimated value from either critic alone.
+
+\topic{IQL.}
+Fixed data supply actions from a behavior policy that can differ from the fitted actor. With $e=\min_j\bar Q_j(h,a)-V(h)$, the value minimizes $\E[|0.7-\ind\{e<0\}|e^2]$. The critics use $y=r+\gamma(1-d)V(h')$. The actor maximizes the likelihood of observed actions, weighting them by their estimated advantage as specified in Appendix~\ref{app:survey}. These updates avoid querying the critic at a new actor action for the bootstrap.
+
+\topic{FQL.}
+Let $x_0$ be a standard normal draw and $t$ uniform on $[0,1]$. Fit a velocity $v$ by minimizing
+\[
+ \E\big[\|v(h,(1-t)x_0+ta,t)-(a-x_0)\|^2\big].
+\]
+Ten Euler steps from a new latent draw yield a detached teacher action $a_T$. For the one-pass student's raw action $a_S$ from that same draw, let $Q_S$ average the two critics at $\clip(a_S,-1,1)$. The student minimizes
+\[
+ 3\,\widehat{\E}(a_S-a_T)^2-
+ \frac{\widehat{\E}Q_S}{\max(10^{-6},\widehat{\E}|Q_S|)} .
+\]
+The denominator is held fixed during differentiation. FQL uses the mean of the two target critics at a sampled next student action. The last two algorithms train on previously collected data. Their additional computation and dependence on the donor policy are both relevant to their comparison with online learners.
+\newpage

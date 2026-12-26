@@ -112,7 +112,8 @@ class _Agent:
     def _common_state(self):
         return dict(version=1, algorithm=self.algorithm, config=self.config,
                     update_count=self.update_count, actor=self.actor.state_dict(),
-                    critic=self.critic.state_dict(), critic_target=self.critic_target.state_dict(),
+                    critic=self.critic.state_dict(),
+                    critic_target=None if self.critic_target is None else self.critic_target.state_dict(),
                     actor_optimizer=self.actor_optimizer.state_dict(),
                     critic_optimizer=self.critic_optimizer.state_dict())
 
@@ -124,7 +125,8 @@ class _Agent:
             raise ValueError("checkpoint network architecture differs")
         self.actor.load_state_dict(state["actor"])
         self.critic.load_state_dict(state["critic"])
-        self.critic_target.load_state_dict(state["critic_target"])
+        if self.critic_target is not None:
+            self.critic_target.load_state_dict(state["critic_target"])
         # Optimizer loading can retain same-device moment tensors from the
         # supplied dictionary; independent resumed agents must not share them.
         self.actor_optimizer.load_state_dict(copy.deepcopy(state["actor_optimizer"]))
@@ -142,6 +144,9 @@ class _Agent:
 
 class SACAgent(_Agent):
     algorithm = "sac"
+    actor_type = GaussianActor
+    critic_type = TwinCritic
+    uses_target_critic = True
 
     def __init__(self, obs_shape, device="cpu", hidden=64, lr=3e-4, gamma=.99,
                  tau=.005, alpha=.2, auto_alpha=True, target_entropy=None):
@@ -153,9 +158,9 @@ class SACAgent(_Agent):
             raise ValueError("target_entropy must be finite")
         self.config.update(alpha=alpha, auto_alpha=bool(auto_alpha), target_entropy=target_entropy)
         self.auto_alpha, self.target_entropy = bool(auto_alpha), target_entropy
-        self.actor = GaussianActor(inputs, hidden).to(self.device)
-        self.critic = TwinCritic(inputs, hidden).to(self.device)
-        self.critic_target = copy.deepcopy(self.critic).requires_grad_(False)
+        self.actor = self.actor_type(inputs, hidden).to(self.device)
+        self.critic = self.critic_type(inputs, hidden).to(self.device)
+        self.critic_target = copy.deepcopy(self.critic).requires_grad_(False) if self.uses_target_critic else None
         self.actor_optimizer = torch.optim.Adam(self.actor.parameters(), lr=lr)
         self.critic_optimizer = torch.optim.Adam(self.critic.parameters(), lr=lr)
         self.log_alpha = nn.Parameter(torch.tensor(math.log(alpha), device=self.device, dtype=torch.float32),
@@ -177,17 +182,28 @@ class SACAgent(_Agent):
         continuation = rewards + self.gamma * (torch.minimum(q1, q2) - self.alpha * log_prob)
         return torch.where(terminated, rewards, continuation)
 
-    def update(self, batch):
-        obs, actions, rewards, next_obs, terminated = self._batch(batch)
+    def _critic_values(self, obs, actions, rewards, next_obs, terminated):
         target = self._target(rewards, next_obs, terminated)
         q1, q2 = self.critic(obs, actions)
+        return q1, q2, target
+
+    def _after_critic_step(self):
+        """Optional critic projection before the actor sees the updated values."""
+
+    def _policy_values(self, obs, actions):
+        return self.critic(obs, actions)
+
+    def update(self, batch):
+        obs, actions, rewards, next_obs, terminated = self._batch(batch)
+        q1, q2, target = self._critic_values(obs, actions, rewards, next_obs, terminated)
         critic_loss = F.mse_loss(q1, target) + F.mse_loss(q2, target)
         self.critic_optimizer.zero_grad(set_to_none=True)
         critic_loss.backward()
         self.critic_optimizer.step()
+        self._after_critic_step()
         with _frozen(self.critic):
             policy_actions, log_prob, _ = self.actor.sample(obs)
-            policy_q1, policy_q2 = self.critic(obs, policy_actions)
+            policy_q1, policy_q2 = self._policy_values(obs, policy_actions)
             actor_loss = (self.alpha.detach() * log_prob - torch.minimum(policy_q1, policy_q2)).mean()
             self.actor_optimizer.zero_grad(set_to_none=True)
             actor_loss.backward()
@@ -198,7 +214,8 @@ class SACAgent(_Agent):
             self.alpha_optimizer.zero_grad(set_to_none=True)
             alpha_loss.backward()
             self.alpha_optimizer.step()
-        _soft_update(self.critic_target, self.critic, self.tau)
+        if self.critic_target is not None:
+            _soft_update(self.critic_target, self.critic, self.tau)
         self.update_count += 1
         return {"critic_loss": critic_loss.detach(), "actor_loss": actor_loss.detach(),
                 "alpha_loss": alpha_loss.detach(), "alpha": self.alpha.detach(),

@@ -1,0 +1,56 @@
+\section{Additional checks on PPO tuning}\label{app:extra}
+\subsection{Search around the chosen references}
+Study III ran a further sensitivity analysis using only development draws. Its starting PPO configurations were Tuned PPO in adults and baseline PPO in adolescents. The starting choices had five training seeds each. Seven additional settings per cohort used three seeds each. The original network, a wider network and a residual network were also compared over five seeds.
+
+\tbl{extra}{One-day development means. TIR is a percentage and reward is the total over the scored day. Rows numbered 1 through 7 use different learning rates in the two cohorts because the starting rates differ. Width 128 and residual width 64 use the starting hyperparameters.}
+
+With a scrambled six-dimensional Sobol sequence (seed 12700019), we took seven points from a set of 64. For point $u$ and starting learning rate $\ell_0$, we used
+\[
+ \ell=\ell_0\,2^{2u_1-1},\quad \epsilon=0.1+0.2u_2,\quad
+ \beta=0.01u_4,\quad \gamma=0.98+0.019u_5,\quad
+ \lambda=0.90+0.09u_6 .
+\]
+Equal intervals of $u_3$ chose 3, 5 or 10 epochs. The residual encoder combines its two hidden activations as $(h_1+h_2)/\sqrt2$. The starting configuration, seven settings and two networks account for $5+7\times3+2\times5=36$ PPO fits per cohort. Other controls include the adult clipping comparison in Table~\ref{tab:factor}. We count shared fits once.
+
+\subsection{Why the largest TIR did not determine the reference}
+The seventh adult setting reached 72.94\% TIR but spent 7.26\% of time below 70. The wider network reached 72.20\% TIR, slightly higher than the starting 71.97\%, with a slightly lower reward. In adolescents the fifth setting reached 64.78\% TIR with 4.24\% below 70. These comparisons used development draws. They did not justify replacing the chosen PPO references under the joint criteria.
+
+\subsection{Estimating the interaction in Table~\ref{tab:factor}}
+For seed $s$, let $T_s(e,k)$ denote TIR with clip width $e$ and $k$ epochs. We calculated
+\[
+ D_s=\big[T_s(0.2,10)-T_s(0.2,5)\big]-\big[T_s(0.1,10)-T_s(0.1,5)\big].
+\]
+The estimate is the mean of the five $D_s$, with the paired interval in Section~\ref{sec:design}. This calculation holds the adult learning rate, discount, entropy and trace decay fixed. It does not isolate the effect of any of those four settings.
+\newpage
+\section{Complete fresh outcomes}\label{app:outcomes}
+\subsection{Study II. Five-seed evaluation}
+The following tables order the methods by mean TIR within each cohort and horizon. Parentheses show between-seed sample SD. Low and V. low are percentages of minutes below 70 and 54 mg/dL. High and V. high are percentages above 180 and 250 mg/dL. E40 counts entries below 40 and Reset counts physiological resets, each per 100 subject-days. Rounding can make time percentages sum to slightly more or less than 100.
+
+\tbl[footnotesize]{II-test}{Two scored days with easy, moderate and hard schedules. Each row covers 1,200 subject-days. Return is the total reward per scored draw, averaged across draws, subjects and seeds.}
+
+\tbl[footnotesize]{II-stress}{Seven scored days with hard schedules. Each row covers 1,400 subject-days. These are the same learned policies evaluated on a different set of meal and sensor draws.}
+
+Adult CrossQ averaged 76.11\% TIR on two development seeds and 61.28\% after extension to five development seeds. In the fresh test it reached 62.87\%. The first two of these observations share fits. The fresh test also changes the duration and meal distribution. We use the fresh comparisons within each table for assessment.
+\newpage
+\subsection{Study III. Ten-seed replication}
+The same metric definitions apply here. All PPO, SPO, TD3 and SAC rows in the replication use final checkpoints. The selected adult and adolescent settings for SPO are the respective search settings in Table~\ref{tab:ppo}. The additional adolescent SPO (baseline) row uses baseline PPO settings.
+
+\tbl[footnotesize]{III-test}{Two scored days. Each row covers 2,400 subject-days. Each of the ten fitted policies contributes 120 draws, distributed equally across the 10 subjects and three meal schedules.}
+
+\tbl[footnotesize]{III-stress}{Seven scored days. Each row covers 2,800 subject-days. Each policy contributes 40 hard-schedule draws. Training seeds are paired across methods within a cohort.}
+
+The high variability of TD3 is visible in both cohorts. In contrast, the low incidence of low-glucose events for SAC coincided with very high time above 180. This explains why the protocol couples the low-glucose checks to performance and a limit on time above range.
+\newpage
+\section{Paired comparisons}\label{app:paired}
+We use baseline PPO for every row below. It was the strongest of the original three controls on both mean outcomes in each of these tests. The method's mean minus baseline PPO's mean is computed from unrounded scores within seed. One TIR percentage point (pp) equals 14.4 minutes per day. For full scores see Appendix~\ref{app:outcomes}.
+
+\tbl[footnotesize]{pairs}{Differences from baseline PPO, with descriptive paired 95\% intervals. Wins count seed pairs with strictly higher TIR and reward. The two-day and seven-day rows use the same trained policies.}
+
+\subsection{Why the pairs matter}
+Each algorithm experiences the same evaluation draws within a comparison. Subtracting outcomes within a training seed retains the observed covariance of the two scores. For example, a shared difficult meal schedule can affect both policies. Treating every subject-day as an independent observation would overstate the amount of independent training evidence.
+
+The adult two-day TIR interval in Study II spans zero even though its point estimate exceeds that in Study III. The smaller sample and larger spread across pairs account for the wider interval. We report the studies separately because selection, scenario draws and training seeds differed. No pooled test was used.
+
+\subsection{What the intervals cover}
+The intervals describe variability over the repeated training fits on the specified test draws. They do not account for new subject populations, a different simulator or all choices made during development. The study decisions use the original safety and replication checks, independently of whether a descriptive interval includes zero.
+\newpage

@@ -1,0 +1,26 @@
+\section{Discussion}\label{sec:discussion}
+\subsection{Which benchmark should future studies use?}
+\topic{Adults.}
+We recommend \textbf{Tuned PPO} as the performance benchmark at 8,192,000 decisions. It led TIR at both horizons in both fresh comparisons. A study that compared a well-tuned controller only with baseline PPO would leave unclear how much of the difference tuning could explain. Keep baseline PPO alongside Tuned PPO to measure how a change affects time spent outside the target range.
+
+\topic{Adolescents.}
+Use \textbf{baseline PPO} as the PPO reference and \textbf{SPO} as a separate TIR comparator. The adolescent PPO search did not improve either fresh mean over baseline. SPO's lead in time in range repeated, but the estimated effect remained uncertain. A comparison of the two SPO settings also shows why the optimizer settings must accompany the method name.
+
+\topic{Budget matters.}
+CrossQ merits consideration when only the short training budget is available. The mean alone misses how often a retrained policy may perform poorly. Report the distribution across fits and the cost of obtaining them. Appendix~\ref{app:repro} gives measured costs and the released configurations.
+
+\topic{Where the other variants helped.}
+In the long adolescent screen, changing SAC's critics to TQC raised TIR from 36.3\% to 64.6\%. The SimBa variant reached 56.2\%. Both trailed PPO at 67.8\%. Adding recurrence to PPO gave 64.3\%, and adding prediction to the recurrent model gave 65.1\%. These two-seed comparisons narrow the list of plausible alternatives while leaving their performance after tuning open.
+
+\subsection{Limits of the comparison}
+The benchmark covers specific implementations. PPO received the largest search budget. SAC and TD3 remained fixed controls in the tuning study, CrossQ received a small adult search and the constraint-based methods had a limited adolescent screen. The resulting rankings cannot identify the best achievable performance of each algorithm with equal tuning resources. The two-seed screens may also discard promising but variable settings.
+
+The same twenty simulated subjects appear throughout. Daily schedules repeat within a draw. Resets allow recovery after extreme outcomes, and the seven-day test changes both duration and meal mix. These experiments do not establish performance on unseen physiology, sensor faults or independently varying daily disturbances. They provide no human outcomes or basis for clinical dosing.
+
+The all-pairs rule is stringent. Even if independent matched pairs had a 90\% probability of improving both outcomes, the chance of ten successes would be $0.9^{10}\simeq0.35$ before checking safety. Failure under that rule does not establish equivalence. Rare events and subject-level effects warrant larger studies.
+
+\subsection{Next steps}
+An equal-cost search for PPO, SPO and CrossQ would separate tuning opportunity from algorithm choice. A second experiment should hold out virtual subjects and draw new meals each day. It should specify individual exposure limits and report how often a policy helps the cohort while worsening outcomes for particular subjects. Both comparisons should use fresh seeds and fixed checkpoint rules.
+
+\section{Conclusion}
+CrossQ led at the short budget. Feedforward PPO provided the strongest long-budget reference across cohorts, and tuning it yielded a reproducible adult performance benchmark. The adolescent results favor retaining baseline PPO and testing SPO alongside it. The remaining challenge is to retain the observed TIR gains without increasing high-glucose exposure.

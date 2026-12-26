@@ -1,0 +1,60 @@
+\section{Do the rankings hold in fresh tests?}\label{sec:results}
+We first tested the settings selected in Study II on five new training seeds. Study III repeated the PPO comparisons with ten new seeds and new meal draws. It also evaluated adult SPO and a version of adolescent SPO using baseline PPO hyperparameters. CrossQ appears in Study II only in this comparison. Neither test reuses the one-day development scores.
+
+\tbl{replicate5}{Study II. Means over five fresh training seeds. Each two-day test mixes easy, moderate and hard schedules. The seven-day stress test uses hard schedules only. Bold identifies the best mean in each cohort and column. Total reward depends on duration.}
+
+\tbl{replicate10}{Study III. Means over ten fresh training seeds for all established controllers in the replication. SPO uses a penalty width of 0.3 with each cohort's selected settings. SPO (baseline) uses the original PPO settings with the same penalty width. Appendix~\ref{app:outcomes} reports variability and all exposure metrics.}
+
+\topic{Adults.}
+Tuned PPO led two-day TIR and reward in both studies. At seven days it again led TIR, while SPO earned a slightly higher reward in Study III. The two-day TIR advantage over baseline PPO was 5.37 points in Study II and 2.62 points in Study III. The hyperparameters stayed fixed while the training seeds and meal draws changed.
+
+\topic{Adolescents.}
+Baseline PPO exceeded PPO (search) on both outcomes at both horizons in both studies. SPO had the highest TIR throughout. On the first two-day test, its reward of 522.49 was slightly below baseline PPO's 522.91. In the replication it reached 514.52 against 513.10. Using baseline settings for SPO gave 63.74\% TIR, close to baseline PPO's 63.68\%.
+\newpage
+\subsection{What a higher mean conceals}\label{sec:safety}
+TIR alone cannot tell us how the remaining minutes split between low and high glucose. A large reduction in low glucose can mask a substantial increase in high glucose. Table~\ref{tab:safety} separates those changes from consistency across fits.
+
+\tbl[footnotesize]{safety}{Study III safety outcomes. Below and above columns report percentages of minutes at thresholds in mg/dL. E40 counts excursions below 40, and Reset counts physiological resets, both per 100 subject-days. Wins count seeds with higher TIR \emph{and} reward than baseline PPO. Passing requires all ten pairs and all five mean safety checks.}
+
+\topic{Adult trade-off.}
+On the two-day test, Tuned PPO spent 5.07\% of time below 70 against 10.02\% for baseline PPO. It also spent 20.58\% above 180 against 18.25\%. The corresponding daily averages are about 71 fewer minutes below range, 33 more minutes above range and 38 more minutes in range. Time above range exceeded the allowed limit of 19.25\%. This pattern persisted under stress. Adult SPO spent even less time below range but more time above it.
+
+The paired TIR difference for Tuned PPO was $+2.62$ percentage points (95\% interval $[1.16,4.08]$), and the reward difference was $+2.68$ ($[0.93,4.43]$). In the earlier five-seed test both intervals included zero. Nine of ten replication pairs improved on both outcomes, short of the required ten.
+
+\topic{Adolescent trade-off.}
+SPO reduced two-day time below 70 from 4.29\% to 2.00\%. Time above 180 reached 33.27\%, beyond the allowed 33.03\%. Its TIR difference was $+1.05$ points ($[-0.75,2.85]$) and its reward difference was $+1.42$ ($[-2.27,5.10]$). Under stress, SPO passed all five mean safety checks but improved both outcomes in only five pairs.
+
+\topic{Repeated events in individual subjects.}
+In the two-day adult test, the number of low-40 events fell from 13 under baseline PPO to nine under Tuned PPO. All nine occurred in virtual adult 009, who had eight such events under baseline PPO. In adolescents, subject 003 accounted for 14 of the 18 low-40 events under SPO. The low cohort rates therefore conceal repeated events for particular subjects. Section~\ref{sec:individuals} examines individual TIR.
+
+\topic{How to interpret the decision.}
+The adult intervals support a higher mean under this design. The stricter protocol asks whether the result also repeats in every pair and respects the limits on glucose exposure. No alternative met the full rule. Appendix~\ref{app:paired} gives the paired estimates at both horizons, calculated before rounding.
+\newpage
+\subsection{Does the cohort result describe each subject?}\label{sec:individuals}
+A training seed produces a policy for all ten subjects. A result that repeats across seeds can still be concentrated in a few subjects. To examine this distinction we decomposed the two-day replication by subject and meal schedule after the main comparisons. These analyses are descriptive. We retained all fits and all subjects.
+
+\fig{subjects}{Two-day TIR for each virtual subject, averaged over the ten fresh training seeds and all meal draws. Squares mark baseline PPO. Circles mark Tuned PPO for adults and SPO for adolescents. The lines connect two outcomes for the same subject. The two panels use the same scale.}{subjects}
+
+\topic{Training consistency and individual outcomes.}
+Tuned PPO improved the cohort's mean TIR and reward in nine of ten adult training pairs. Averaging over seeds first, only five of ten adults gained TIR. Subjects 004 and 008 gained 17.13 and 10.51 points, respectively. Together they contributed 2.76 points to the equally weighted cohort mean, more than the net 2.62-point gain. Time above 180 increased for every adult. In adolescents, seven subjects gained TIR with SPO. The largest gain was 6.87 points for subject 003.
+
+\tbl{scenarios}{Study III two-day TIR (\%) by meal schedule. Each entry averages ten subjects, four draws and ten training seeds. Mixed is the equally weighted mean of the three schedules. The hard column uses two scored days, distinct from the seven-day stress evaluation.}
+
+\topic{Meal difficulty.}
+Tuned PPO averaged 82.91\% TIR on easy meals but 63.96\% on hard meals. Its advantage over baseline PPO narrowed from 3.90 to 1.03 points across those schedules. Neither cohort reached the study target of 80\% mean TIR on the full mixture. Reporting the easy results alone would have changed the adult conclusion.
+\newpage
+\section{What did tuning change?}\label{sec:factor}
+\subsection{Clipping and training passes interact}
+The adult search changed four hyperparameters at once. To separate two of them, Study III crossed two clipping widths with five or ten epochs while fixing all other fields at the Tuned PPO values. These are five-seed development runs. Their one-day scores do not enter the fresh results.
+
+\tbl{factor}{Controlled adult PPO comparison. Updates count mean actor optimizer steps. KL is the mean Kullback--Leibler divergence between the old and updated Gaussian policies, a measure of policy change. The third row is Tuned PPO. The wider clip with five epochs retains the tuned learning rate and discount.}
+
+At a clipping width of 0.10, doubling the number of epochs raised TIR from 71.10\% to 71.97\%. At 0.20, the same change raised TIR from 69.08\% to 73.49\%. The paired difference between these effects was 3.54 points (95\% interval $[1.65,5.43]$). The highest-TIR cell also spent 4.73\% of time below 70, exceeding the 4.28\% for baseline PPO on the same draws. Optimizing TIR alone would have favored a different choice.
+
+\subsection{Early performance and final performance differ}
+\fig{curves}{Training progress of the ten replication fits per setting. Each point shows mean TIR on separate one-day tracking scenarios. The six measurements run from initialization to 8.192 million decisions. We used the final checkpoint for every test.}{curves}
+
+After 1.64 million decisions, adult baseline PPO averaged 63.35\% TIR on tracking and Tuned PPO averaged 53.34\%. At the last checkpoint they reached 76.76\% and 75.67\%, respectively. Tuned PPO led on the independent two-day evaluation. The evaluation duration, meal mixture and draws all changed between tracking and testing.
+
+In adolescents, SPO reached only 41.43\% at the first trained checkpoint against 55.31\% for baseline PPO. It finished at 65.20\% against 64.51\%. An early cutoff would have discarded the method that ultimately led adolescent TIR. Appendix~\ref{app:extra} gives the other PPO sensitivity tests.
+\newpage

@@ -1,0 +1,13 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\toprule
+Cohort & Method & TIR (\%) & Reward & Below 70 & Above 180 & Decision \\
+\midrule
+Adults & Baseline PPO & 71.75 & 271.03 & 3.34 & 24.92 & Reference \\
+ & Tuned PPO & 74.46 & 272.59 & 2.99 & 22.56 & Pass \\
+ & PPO, single change & 72.00 & 271.67 & 3.24 & 24.76 & Pass \\
+ & CrossQ variant & 61.28 & 260.70 & 0.40 & 38.32 & Exploratory \\
+\midrule
+Adolescents & Baseline PPO & 62.44 & 253.72 & 1.19 & 36.37 & Reference \\
+ & PPO (search) & 64.32 & 255.56 & 2.34 & 33.34 & Exploratory \\
+ & PPO, other local & 63.43 & 254.29 & 4.27 & 32.30 & Exploratory \\
+ & SPO & 60.94 & 252.20 & 0.69 & 38.37 & Exploratory \\
+\bottomrule\end{tabular*}

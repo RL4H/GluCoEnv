@@ -1,0 +1,4128 @@
+[
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "ppo-feedforward",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.1,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "ppo-c-15",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.1,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "ppo-feedforward",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.9,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002211466152677713,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "ppo-refine-01",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002211466152677713,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002211466152677713,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002211466152677713,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.1,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "spo-parent",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "resolved_method": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.1,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "spo-parent",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "resolved_method": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.9,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002211466152677713,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "spo-refine",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002211466152677713,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002211466152677713,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "resolved_method": {
+      "epsilon": 0.3,
+      "kind": "spo"
+    },
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002211466152677713,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.1,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "c15-clip-1-e5",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.1,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "c15-clip-2-e5",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "c15-clip-2-e10",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "alpha": 0.2,
+      "auto_alpha": true,
+      "gamma": 0.99,
+      "hidden": 64,
+      "lr": 0.0003,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_entropy": -1.0,
+      "tau": 0.005
+    },
+    "algorithm": "sac",
+    "cohort": "adult",
+    "method": "sac",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "alpha_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "sac",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "actor_delay": 2,
+      "exploration_noise": 0.1,
+      "gamma": 0.99,
+      "hidden": 64,
+      "lr": 0.0003,
+      "noise_clip": 0.5,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_noise": 0.2,
+      "tau": 0.005
+    },
+    "algorithm": "td3",
+    "cohort": "adult",
+    "method": "td3",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "td3",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "alpha": 0.2,
+      "auto_alpha": true,
+      "gamma": 0.99,
+      "hidden": 64,
+      "lr": 0.0003,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_entropy": -1.0,
+      "tau": 0.005
+    },
+    "algorithm": "sac",
+    "cohort": "adolescent",
+    "method": "sac",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "alpha_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "sac",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "actor_delay": 2,
+      "exploration_noise": 0.1,
+      "gamma": 0.99,
+      "hidden": 64,
+      "lr": 0.0003,
+      "noise_clip": 0.5,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_noise": 0.2,
+      "tau": 0.005
+    },
+    "algorithm": "td3",
+    "cohort": "adolescent",
+    "method": "td3",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-08,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "td3",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.21621511429548265,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.005820609433576465,
+      "epochs": 5,
+      "gae_lambda": 0.9515075547248125,
+      "gamma": 0.9878485306054353,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0001741788275412074,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-01-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001741788275412074,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001741788275412074,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.21621511429548265,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.005820609433576465,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9515075547248125,
+      "gamma": 0.9878485306054353,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0001741788275412074,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.10001781694591046,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001416015839204192,
+      "epochs": 10,
+      "gae_lambda": 0.9181234177574515,
+      "gamma": 0.9984663283601403,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00041623131676926954,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-02-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00041623131676926954,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00041623131676926954,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.10001781694591046,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001416015839204192,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9181234177574515,
+      "gamma": 0.9984663283601403,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00041623131676926954,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2650748934596777,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.008214551424607634,
+      "epochs": 3,
+      "gae_lambda": 0.928171825921163,
+      "gamma": 0.9930924214543775,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00028787414137990065,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-03-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00028787414137990065,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00028787414137990065,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2650748934596777,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.008214551424607634,
+      "epochs": 3,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.928171825921163,
+      "gamma": 0.9930924214543775,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00028787414137990065,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.15590578615665437,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.0038688756059855225,
+      "epochs": 5,
+      "gae_lambda": 0.9847892251890153,
+      "gamma": 0.9824560780720785,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00012033752065919826,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-04-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00012033752065919826,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00012033752065919826,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.15590578615665437,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.0038688756059855225,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9847892251890153,
+      "gamma": 0.9824560780720785,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00012033752065919826,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2752798568457365,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.003490477604791522,
+      "epochs": 10,
+      "gae_lambda": 0.9586835419200361,
+      "gamma": 0.9821199804740026,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0001433515898447152,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-05-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001433515898447152,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001433515898447152,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2752798568457365,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.003490477604791522,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9586835419200361,
+      "gamma": 0.9821199804740026,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0001433515898447152,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.19111095517873766,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.009066584026440979,
+      "epochs": 3,
+      "gae_lambda": 0.9027736443467439,
+      "gamma": 0.9905300059737637,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002423138349184952,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-06-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002423138349184952,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002423138349184952,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.19111095517873766,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.009066584026440979,
+      "epochs": 3,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9027736443467439,
+      "gamma": 0.9905300059737637,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002423138349184952,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2311076134443283,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001174336588010192,
+      "epochs": 5,
+      "gae_lambda": 0.9352616380993277,
+      "gamma": 0.9946422031894326,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003497776532216992,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "sobol-07-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003497776532216992,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003497776532216992,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2311076134443283,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001174336588010192,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9352616380993277,
+      "gamma": 0.9946422031894326,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003497776532216992,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.21621511429548265,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.005820609433576465,
+      "epochs": 5,
+      "gae_lambda": 0.9515075547248125,
+      "gamma": 0.9878485306054353,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00022021711045882547,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-01-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00022021711045882547,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00022021711045882547,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.21621511429548265,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.005820609433576465,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9515075547248125,
+      "gamma": 0.9878485306054353,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00022021711045882547,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.10001781694591046,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001416015839204192,
+      "epochs": 10,
+      "gae_lambda": 0.9181234177574515,
+      "gamma": 0.9984663283601403,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0005262479898121675,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-02-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0005262479898121675,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0005262479898121675,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.10001781694591046,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001416015839204192,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9181234177574515,
+      "gamma": 0.9984663283601403,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0005262479898121675,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2650748934596777,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.008214551424607634,
+      "epochs": 3,
+      "gae_lambda": 0.928171825921163,
+      "gamma": 0.9930924214543775,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00036396393571715325,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-03-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00036396393571715325,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00036396393571715325,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2650748934596777,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.008214551424607634,
+      "epochs": 3,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.928171825921163,
+      "gamma": 0.9930924214543775,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00036396393571715325,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.15590578615665437,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.0038688756059855225,
+      "epochs": 5,
+      "gae_lambda": 0.9847892251890153,
+      "gamma": 0.9824560780720785,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.000152144674834709,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-04-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.000152144674834709,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.000152144674834709,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.15590578615665437,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.0038688756059855225,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9847892251890153,
+      "gamma": 0.9824560780720785,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.000152144674834709,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2752798568457365,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.003490477604791522,
+      "epochs": 10,
+      "gae_lambda": 0.9586835419200361,
+      "gamma": 0.9821199804740026,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0001812417349508992,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-05-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001812417349508992,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0001812417349508992,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2752798568457365,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.003490477604791522,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9586835419200361,
+      "gamma": 0.9821199804740026,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0001812417349508992,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.19111095517873766,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.009066584026440979,
+      "epochs": 3,
+      "gae_lambda": 0.9027736443467439,
+      "gamma": 0.9905300059737637,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.00030636130293920774,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-06-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00030636130293920774,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.00030636130293920774,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.19111095517873766,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.009066584026440979,
+      "epochs": 3,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9027736443467439,
+      "gamma": 0.9905300059737637,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.00030636130293920774,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2311076134443283,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001174336588010192,
+      "epochs": 5,
+      "gae_lambda": 0.9352616380993277,
+      "gamma": 0.9946422031894326,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0004422295475454877,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "sobol-07-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0004422295475454877,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0004422295475454877,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2311076134443283,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001174336588010192,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.9352616380993277,
+      "gamma": 0.9946422031894326,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0004422295475454877,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.1,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 128,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "wide-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.1,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 128,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.1,
+      "device": "cuda",
+      "encoder": "residual-mlp",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adult",
+    "method": "skip-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0002372824171268572,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {
+      "kind": "ppo",
+      "residual": true
+    },
+    "resolved_method": {
+      "kind": "ppo",
+      "residual": true
+    },
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.1,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 10,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.995,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0002372824171268572,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adult#001",
+        "adult#002",
+        "adult#003",
+        "adult#004",
+        "adult#005",
+        "adult#006",
+        "adult#007",
+        "adult#008",
+        "adult#009",
+        "adult#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 128,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "wide-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {},
+    "resolved_method": {},
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 128,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  },
+  {
+    "agent": {
+      "clip": 0.2,
+      "device": "cuda",
+      "encoder": "residual-mlp",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "initial_log_std": -0.5,
+      "log_std_max": 2.0,
+      "log_std_min": -5.0,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "minibatch_size": 1024,
+      "obs_shape": [
+        12,
+        2
+      ],
+      "target_kl": 0.03,
+      "value_coef": 0.5
+    },
+    "algorithm": "ppo-feedforward",
+    "cohort": "adolescent",
+    "method": "skip-ppo",
+    "optimizer": {
+      "actor_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ],
+      "critic_optimizer": [
+        {
+          "amsgrad": false,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "capturable": false,
+          "differentiable": false,
+          "eps": 1e-05,
+          "foreach": null,
+          "fused": null,
+          "lr": 0.0003,
+          "maximize": false,
+          "weight_decay": 0
+        }
+      ]
+    },
+    "proposal": {
+      "kind": "ppo",
+      "residual": true
+    },
+    "resolved_method": {
+      "kind": "ppo",
+      "residual": true
+    },
+    "training": {
+      "action_curve": 8.0,
+      "actor_delay": 2,
+      "algorithm": "ppo-feedforward",
+      "checkpoint_interval_seconds": 900.0,
+      "checkpoint_interval_updates": 60000,
+      "checkpoint_keep_recent": 64,
+      "clip": 0.2,
+      "compile": false,
+      "device": "cuda",
+      "dtype": "float32",
+      "entropy_coef": 0.001,
+      "epochs": 5,
+      "eval_burnin_minutes": 0,
+      "eval_interval_seconds": 0.0,
+      "eval_interval_transitions": 1638400,
+      "eval_scenarios": [
+        "moderate",
+        "hard"
+      ],
+      "eval_score_minutes": 1440,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "hidden": 64,
+      "holdout_by_protocol_seed": true,
+      "horizon": 128,
+      "learning_starts": 10000,
+      "lr": 0.0003,
+      "max_grad_norm": 0.5,
+      "max_insulin": 0.1,
+      "minibatch_size": 1024,
+      "n_envs": 160,
+      "replay_batch_size": 256,
+      "replay_capacity": 1000000,
+      "solver": "rk4-fused",
+      "study_config_sha256": null,
+      "substeps": 32,
+      "target_kl": 0.03,
+      "task_version": "continuous-infusion-history-v1",
+      "tau": 0.005,
+      "test_patients": [
+        "adolescent#001",
+        "adolescent#002",
+        "adolescent#003",
+        "adolescent#004",
+        "adolescent#005",
+        "adolescent#006",
+        "adolescent#007",
+        "adolescent#008",
+        "adolescent#009",
+        "adolescent#010"
+      ],
+      "threads": 1,
+      "total_transitions": 8192000,
+      "training_scenarios": [
+        "easy",
+        "moderate"
+      ],
+      "utd_denominator": 32,
+      "utd_numerator": 1,
+      "value_coef": 0.5,
+      "wall_seconds": null
+    }
+  }
+]

@@ -9,8 +9,9 @@ import tempfile
 
 import torch
 
+from .candidates import SAC_VARIANTS
 from .checkpoint import capture_rng, read_checkpoint, restore_rng
-from .offpolicy import SACAgent, TD3Agent
+from .offpolicy import TD3Agent
 from .ppo import PPOAgent
 from .provenance import continuation_identity, source_identity
 from .task import TASK_VERSION, normalized_to_insulin
@@ -49,8 +50,8 @@ def _construct(state, device):
     algorithm = state['algorithm']
     if algorithm == 'ppo':
         agent = PPOAgent(device=device, **config)
-    elif algorithm == 'sac':
-        agent = SACAgent(device=device, **config)
+    elif algorithm in SAC_VARIANTS:
+        agent = SAC_VARIANTS[algorithm](device=device, **config)
     elif algorithm == 'td3':
         agent = TD3Agent(device=device, **config)
     else:

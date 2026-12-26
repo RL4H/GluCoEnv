@@ -1,0 +1,26 @@
+\section{Experimental design}\label{sec:design}
+\subsection{What we hold constant}
+Each training run produces a single policy for a cohort. A \emph{seed} specifies the random streams used in one fit. Every full online fit uses 160 parallel simulations, eight easy and eight moderate per subject. A rollout contains 128 decisions per simulation, or 20,480 transitions. The short and long budgets are 40 and 400 rollouts. For offline learning we count the original data collection against the interaction budget. Sharing a device across fits leaves each policy's data, parameters and optimizer state separate.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Study sequence. Numbers count configurations per cohort and distinct training seeds per configuration. A setting extended from two to five seeds retains its first two fits. Each fresh test uses new fits.}\label{tab:plan}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}lYYr@{}}\toprule
+Study & Development & Fresh comparison & Seeds\\\midrule
+I, short & Online and fixed-data screens, two seeds & Three controls and CrossQ & 3\\\addlinespace[3pt]
+I, long & Eleven settings, two seeds & Three controls and one cohort-specific alternative & 5\\\addlinespace[3pt]
+II, tuning & 54 settings, two seeds. Six extend to five seeds & Three controls, selected PPO and one alternative & 5\\\addlinespace[3pt]
+III, replication & Additional PPO settings, networks and controls, three or five seeds & Five adult and six adolescent settings in this comparison & 10\\\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\subsection{How we separate selection and testing}
+Development uses one scored day with two moderate and two hard draws per subject, without a warm-up day. We fix the finalists before fresh training. The main test scores the final checkpoint on four draws for each of three meal schedules after one unscored day. Two scored days give $10\times3\times4\times2=240$ subject-days per policy. A separate stress test uses four hard draws and seven scored days after one unscored day, giving 280 subject-days per policy. We use the same policies at both horizons. The daily meal schedule repeats within a draw.
+
+Study III contributes a retrospective subset of a larger evaluation. We included all final configurations using the standard PPO, SPO, SAC and TD3 objectives and retained every training seed. The inclusion rule depends only on the training objective. The three studies have separate training seeds and evaluation draws. We keep their estimates separate.
+
+\subsection{What counts as an improvement}
+The controls are baseline PPO, SAC and TD3. Study I considered TIR and reward separately. In Studies II and III, an improvement must exceed the strongest control mean on each outcome. The five safety checks permit no increase in mean time below 70 or 54, low-40 events or resets, and at most one percentage point more time above 180. Confirmation also requires higher TIR and reward in \emph{every} matched training pair. We assess stress separately. A higher mean alone establishes a descriptive ranking.
+
+We average draws within subjects, weight all subjects equally, then average over training seeds. For paired differences $d_s$ across $n$ training seeds we give descriptive 95\% intervals $\bar d\pm t_{n-1,0.975}s_d/\sqrt n$, using the sample standard deviation $s_d$. They condition on the subjects and evaluation draws and have no multiplicity adjustment. Appendix~\ref{app:protocol} gives the draw assignments.
+\newpage
