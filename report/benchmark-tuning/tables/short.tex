@@ -1,0 +1,19 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}\toprule
+&\multicolumn{5}{c}{Adults}&\multicolumn{5}{c}{Adolescents}\\\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Method & TIR & Return & Low & High & Sec. & TIR & Return & Low & High & Sec. \\
+\midrule
+Baseline PPO & 46.8 & 244.5 & 0.5 & 52.8 & 88 & 47.4 & 236.9 & 0.0 & 52.6 & 94 \\
+SAC & 22.0 & 204.4 & 0.0 & 78.0 & 187 & 36.2 & 225.6 & 0.0 & 63.7 & 188 \\
+TD3 & 43.0 & 251.1 & 1.9 & 55.1 & 142 & 31.1 & 216.8 & 0.0 & 68.9 & 140 \\
+\midrule
+CrossQ variant & 61.3 & 266.0 & 1.0 & 37.8 & 212 & 59.3 & 251.6 & 3.0 & 37.7 & 205 \\
+SimBa variant & 52.4 & 249.8 & 1.7 & 45.8 & 254 & 58.5 & 250.2 & 4.2 & 37.3 & 244 \\
+Window LSTM & 37.5 & 238.6 & 0.1 & 62.3 & 104 & 46.8 & 236.2 & 0.1 & 53.1 & 101 \\
+Predictive PPO & 38.8 & 242.0 & 0.4 & 60.8 & 104 & 43.4 & 218.7 & 0.0 & 56.6 & 98 \\
+\midrule
+IQL & 22.5 & 189.3 & 0.0 & 77.5 & 320 & 27.2 & 215.5 & 0.0 & 72.8 & 322 \\
+IQL + model & 19.4 & 196.1 & 0.0 & 80.6 & 401 & 27.5 & 213.4 & 0.0 & 72.5 & 403 \\
+FQL & 30.7 & 183.5 & 0.0 & 69.3 & 340 & 38.0 & 210.2 & 0.0 & 62.0 & 342 \\
+IQL, CrossQ data & 63.1 & 262.8 & 4.1 & 32.8 & 344 & -- & -- & -- & -- & -- \\
+FQL, CrossQ data & 37.4 & 188.1 & 0.1 & 62.4 & 362 & -- & -- & -- & -- & -- \\
+\bottomrule\end{tabular*}

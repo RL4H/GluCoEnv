@@ -1,0 +1,76 @@
+{
+  "baselines": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "cohorts": {
+    "adolescent": 10
+  },
+  "confirmation": {
+    "model_seeds": [
+      17101,
+      17102,
+      17103
+    ],
+    "protocol_seeds": [
+      44001,
+      44002,
+      44003,
+      44004
+    ],
+    "split": "test"
+  },
+  "cost": {
+    "batch_size": 256,
+    "cadence_minutes": 5,
+    "cgm_max_mg_dl": 600.0,
+    "cgm_min_mg_dl": 39.0,
+    "checkpoint_interval": 5000,
+    "full_cost_mg_dl": 70.0,
+    "gamma": 0.99,
+    "hard_wall_cap_seconds": 300,
+    "hidden": 64,
+    "lr": 0.0003,
+    "onset_mg_dl": 90.0,
+    "sensor": "GuardianRT",
+    "tau": 0.005,
+    "terminal_cost": 1.0,
+    "updates": 25287
+  },
+  "development": {
+    "model_seeds": [
+      17001,
+      17002
+    ],
+    "protocol_seeds": [
+      34001,
+      34002
+    ],
+    "split": "validation"
+  },
+  "evaluation": {
+    "burnin_minutes": 1440,
+    "confirmation_wall_cap_seconds": 240,
+    "development_wall_cap_seconds": 180,
+    "scenarios": [
+      "easy",
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 2880
+  },
+  "schema_version": 1,
+  "source_interactions": 819200,
+  "source_method": "sac-crossq",
+  "variants": {
+    "crossq-cgm-cost": {
+      "offsets": [
+        0.0,
+        -0.075,
+        -0.15
+      ],
+      "weight": 1.0
+    }
+  }
+}

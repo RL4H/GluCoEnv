@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "test": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "hard"
+    ],
+    "score_minutes": 10080,
+    "seeds": [
+      47001,
+      47002,
+      47003,
+      47004
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+\section{Benchmark screens and supplementary tests}\label{app:survey}
+\subsection{Short-budget comparisons}
+\tbl[footnotesize]{short}{Two-seed one-day development results at 819,200 interactions. Low and High are percentages below 70 and above 180. Seconds are mean charged fitting time including the donor and offline prior where applicable. A dash marks an untested condition.}
+
+\topic{Online architectures.}
+The windowed long short-term memory (LSTM) network~\cite{lstm,rec} reads the twelve observations in order and resets its hidden state at each decision. Predictive PPO~\cite{g2p2c} adds an auxiliary critic head that predicts ten times the change in normalized continuous glucose monitor (CGM) reading, given the encoded history and action. A smooth absolute error loss has weight 0.25, with termination and time-limit transitions masked. The SimBa-inspired SAC~\cite{simba} uses an input projection, two residual blocks with layer normalization before the transformation, twofold hidden expansion and a final layer normalization. Input scaling remains fixed. CrossQ uses ordinary batch normalization in its two critics, joint current and successor statistics and a detached target.
+
+\topic{Learning from logged data.}
+We revealed matched SAC trajectories in chronological blocks of 163,840 transitions. For a prefix of length $N$, the critic update allowance was $\lfloor\max(0,N-10000)/32\rfloor$. No donor weights entered the new policy. Implicit Q-Learning (IQL)~\cite{iql} fits a scalar value to the smaller target action value $Q$ using asymmetric squared loss with weight 0.7 on positive residuals and 0.3 on negative ones. It fits the actor by weighted likelihood of logged actions with weight $\min(\exp(3(Q-V)),100)$. Replacing SAC data with adult CrossQ data raised development TIR from 22.5 to 63.1\%, alongside more low exposure. This two-seed result makes data quality an important confounder.
+
+Flow Q-Learning (FQL)~\cite{fql} fits a velocity field along straight paths from Gaussian noise to logged actions. Its one-pass actor trades normalized critic loss against a squared imitation loss of weight 3 toward a detached ten-step Euler prediction. Evaluation uses a zero latent input. IQL and FQL had the same prefix, batch size and critic allowance. FQL also paid for flow and distillation updates.
+
+\topic{Short model-based lookahead.}
+Inspired by ensemble planning~\cite{pets}, three resampled models predicted sensor change, reward and termination. For up to four alternatives within 0.2 of the normalized IQL action, a conditional central 90\% support filter and a two-step forecast screened alternatives. The second step followed IQL with a terminal value estimate. We subtracted half the ensemble SD and kept IQL for gains below 0.01. The short forecast failed to improve both outcomes over IQL in either cohort.
+\newpage
+\subsection{Long-budget comparisons}
+\tbl[footnotesize]{long}{Two-seed development means at 8,192,000 decisions. Units follow Table~\ref{tab:short}. The longer-trace PPO setting is separate from the later Tuned PPO configuration.}
+
+\topic{Credit, critic capacity and replay frequency.}
+The longer PPO trace raised $(\gamma,\lambda)$ to $(0.995,0.97)$. A width-174 SAC control assessed capacity alongside the residual network. A further SAC run doubled the replay update rate. The truncated quantile critics (TQC) variant~\cite{tqc} predicted 25 quantiles per critic and removed the four largest of the pooled 50 for the target. The actor used the mean critic estimate with its usual entropy term. This truncation reduces the influence of large estimated returns. It produced very different outcomes in the two cohorts.
+
+The two-seed adult CrossQ lead over Baseline PPO was 3.4 points in development. Its fresh five-seed result changed the ordering (Table~\ref{tab:budget}). For adolescents the predictive recurrent policy had the highest TIR among the non-control settings in the long screen, narrowly above TQC. It still trailed Baseline PPO. Both findings argue for fresh replication after screening.
+
+\subsection{Supplementary safety interventions}
+The frozen-policy comparisons below used separate two-day development evaluations after a one-day burn-in. The online cost fit used the one-day long-budget protocol.
+
+\topic{Post-processing frozen CrossQ actions.}
+We compared a uniform 10\% reduction in physical insulin with three trend rules. Given current sensor reading $g$ and reading $g_{-15}$ from 15 minutes earlier, set $p=g+20\min(0,(g-g_{-15})/15)$. Multiply the original dose by $1-a\clip((110-p)/30,0,1)$ for $a\in\{0.25,0.50,0.75\}$. The trend rules changed little. On new adult evaluation draws the uniform rule reduced time below 70 from 2.70 to 1.93\% and low-40 rates from 3.33 to 1.94 per 100 days. PPO still had 0.85\% and zero events. These three short-budget policies had appeared in earlier tests, so the new draws replicate only part of the comparison.
+
+\topic{Costs learned from observable signals.}
+A terminal interval cost one. Otherwise the cost was $\clip((90-g_{\rm next})/20,0,1)$ from the next sensor reading. Two cost critics fitted to frozen adolescent CrossQ data ranked the original action and reductions of 0.075 and 0.15 in normalized units. Reductions had to lower predicted cost. The score subtracted the larger cost estimate from the lower reward estimate. Low-40 rates fell from 14.17 to 5.00 per 100 days, with TIR falling from 56.86 to 56.27\%. A separate online cost penalty at unit weight reached 66.32\% TIR and 3.70\% below 70 in two long-budget development fits. Neither comparison established a replacement.
+\newpage
+\subsection{Checkpoint selection and long-duration evaluation}
+\tbl[footnotesize]{replicate}{Study I supplementary tests, five training seeds per row. The top panels compare checkpoint rules on the same adult fits and the same two-day draws. The lower panels evaluate the earlier long-budget finalists over seven hard days. Parentheses give sample SD. Low and V. low denote \% below 70 and 54. High and V. high denote \% above 180 and 250. E40 and Reset are rates per 100 days.}
+
+\topic{Checkpoint comparison.}
+Each setting used a new adult training seed set and a common two-day evaluation bank. The validation rule chose the largest one-day TIR on the long-study validation draws, including initialization and breaking ties toward the earliest checkpoint. Compared with using the final checkpoint, it increased the mean test TIR of three of four learners. For all four learners the low-40 excursion rate increased. For SAC the higher test TIR coincided with a sharp loss in return. Maximizing validation TIR alone is therefore a poor proxy for this study's multi-outcome goal.
+
+\topic{Hard scenarios.}
+Adult CrossQ averaged 0.73 points more time in range than Baseline PPO on the hard-only bank. Its return was lower, and the across-seed SD of TIR rose to 17.10 points compared with 2.55 for PPO. Among adolescents the predictive policy lost 3.51 points versus PPO while producing 19.64 low-40 excursions per 100 days. We kept the final-checkpoint rule for the principal comparisons in Studies II and III.
+
+\topic{Scope of the supplementary tests.}
+Study I used 158 online and 18 logged-data or cost-model fits. Additional evaluations of frozen policies reused their training histories. The supplemental comparisons were motivated by the earlier screens. Their role is to characterize failure cases, and their results were never pooled with the subsequent confirmation pairs.
+\newpage

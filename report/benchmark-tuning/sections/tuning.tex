@@ -1,0 +1,49 @@
+\section{Tuning PPO for glucose control}\label{sec:tuning}
+\subsection{Which parts of the learning rule can we tune?}
+A hyperparameter is a choice we fix before training. The learning rate sets the scale of each update. The other five choices affect how PPO learns from each rollout. Its critic $V$ estimates the discounted reward still to come. Generalized advantage estimation (GAE)~\cite{gae} combines errors in that forecast to score a sampled action. Let $d_t$ denote a physiological termination and $\ell_t$ a time limit. With $h^-_{t+1}$ the last history before any reset, the recursion over one rollout ends at $G_{128}=0$ and takes the form
+\begin{align}
+ \delta_t &= r_t+\gamma(1-d_t)V(h^-_{t+1})-V(h_t),\nonumber\\
+ G_t &= \delta_t+\gamma\lambda(1-d_t)(1-\ell_t)G_{t+1},\qquad
+ Y_t=\frac{G_t-\bar G}{s_G+10^{-8}}. \label{eq:gae}
+\end{align}
+We use the rollout mean $\bar G$ and population standard deviation $s_G$. A positive $Y_t$ means the action received above-average credit. The discount $\gamma$ sets how strongly later rewards contribute. The decay $\lambda$ controls how far later prediction errors influence the current estimate. The critic target is $G_t+V(h_t)$.
+
+Let $\rho_t=\pi_\theta(u_t\mid h_t)/\pi_{\rm old}(u_t\mid h_t)$ compare the current action density with that of the policy that collected the rollout. The common transformation to insulin rate cancels in the ratio. With $c_t=\clip(\rho_t,1-\epsilon,1+\epsilon)$, PPO~\cite{ppo} maximizes
+\begin{equation}
+ L(\theta)=\widehat{\E}_t\!\left[P_t(Y_t)+\beta\,\mathcal H_t\right],\qquad
+ P_t(Y_t)=\min\{\rho_tY_t,c_tY_t\} . \label{eq:ppo}
+\end{equation}
+Clipping limits the benefit of increasing the probability of a good action, or decreasing that of a poor action, beyond the specified ratio. The entropy term $\mathcal H_t$ encourages exploration. Each epoch is one pass through the rollout. More passes reuse the same experience, which makes the clipping width particularly relevant.
+
+\subsection{How the selected settings differ from baseline}
+\begin{minipage}{\linewidth}
+\captionof{table}{The six hyperparameters varied in the search. Bold entries differ from baseline. \textbf{Tuned PPO} denotes the selected adult configuration throughout. \textbf{PPO (search)} denotes the adolescent setting advanced for exploratory testing. Rates are rounded here. Table~\ref{tab:exact} gives full precision and the shared settings.}\label{tab:ppo}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+ & Both cohorts & Adults & Adolescents\\
+Hyperparameter & Baseline PPO & \textcolor{SymTeal}{\textbf{Tuned PPO}} & PPO (search)\\\midrule
+Learning rate & 0.000300 & \textbf{0.000237} & \textbf{0.000221}\\
+Clipping width $\epsilon$ & 0.20 & \textbf{0.10} & 0.20\\
+Epochs per rollout & 5 & \textbf{10} & \textbf{10}\\
+Discount $\gamma$ & 0.990 & \textbf{0.995} & \textbf{0.995}\\
+GAE decay $\lambda$ & 0.95 & 0.95 & \textbf{0.90}\\
+Entropy coefficient $\beta$ & 0.001 & 0.001 & 0.001\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+Both searches favored a smaller learning rate, twice as many passes through each rollout and a higher discount. The adult setting also halved the clipping width. The adolescent setting retained the original width and shortened the GAE trace. The observation history, two 64-unit hidden layers, action mapping, reward and total interactions stayed fixed. Section~\ref{sec:factor} examines the interaction between clipping and epochs.
+\newpage
+\subsection{How we searched and selected settings}
+Study II evaluated the baseline and 44 additional PPO settings per cohort. We first spread 12 choices across the six-dimensional search space with a scrambled Sobol sequence~\cite{sobol}. We then tried four local variations, 12 single changes and 16 joint changes. These stages used the same two development seeds. Table~\ref{tab:plan} separates this search from subsequent tests.
+
+\fig{search}{One-day development means for the 45 PPO settings in each cohort. Five adult alternatives passed the performance and safety screen, including the setting marked with a diamond. None passed in adolescents. Overlapping points can hide nearby settings.}{search}
+
+Settings that passed took priority. Within each group we ranked by the smaller relative gain across TIR and reward, then by the minimum TIR across seeds and a fixed identifier. We extended the top two new PPO settings per cohort to five development seeds, retaining the initial two. We fixed the selected setting in each cohort before comparing alternative policy objectives.
+
+\tbl[small]{development}{Five-seed development means for the PPO finalists, baseline and leading alternative per cohort. Below and above denote percentages of minutes. Exploratory entries missed at least one requirement. SAC and TD3 also received five seeds. The table shows the strongest original control, baseline PPO.}
+
+\topic{Other objectives.}
+SPO~\cite{spo} replaces $P_t$ in Eq.~\eqref{eq:ppo} by $\rho_tY_t-|Y_t|(\rho_t-1)^2/(2\epsilon_s)$. We tested three penalty widths on each cohort's selected PPO settings. Four adult CrossQ settings varied the actor learning rate and projection of critic weights~\cite{projection}. Three adolescent PPO-Lagrangian settings and one CSPO setting tested explicit costs. They reached only 35.68--38.40\% TIR. Appendix~\ref{app:costs} details all 14 comparisons across the two cohorts.
+
+We advanced CrossQ in adults and SPO in adolescents alongside the selected PPO and three controls. In adolescents, the leading PPO setting had higher TIR than baseline in development but spent 2.34\% of time below 70 against 1.19\%. Its advancement was exploratory.
+\newpage

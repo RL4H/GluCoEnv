@@ -1,0 +1,77 @@
+{
+  "baselines": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "cohorts": {
+    "adolescent": 10,
+    "adult": 10
+  },
+  "confirmation": {
+    "model_seeds": [
+      17101,
+      17102,
+      17103
+    ],
+    "protocol_seeds": [
+      43001,
+      43002,
+      43003,
+      43004
+    ],
+    "split": "test"
+  },
+  "development": {
+    "model_seeds": [
+      17001,
+      17002
+    ],
+    "protocol_seeds": [
+      33001,
+      33002
+    ],
+    "split": "validation"
+  },
+  "evaluation": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "easy",
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 2880
+  },
+  "gate": {
+    "cadence_minutes": 5,
+    "cgm_max_mg_dl": 600.0,
+    "cgm_min_mg_dl": 39.0,
+    "full_reduction_at_mg_dl": 80.0,
+    "projection_minutes": 20,
+    "reduction_starts_below_mg_dl": 110.0,
+    "sensor": "GuardianRT",
+    "trend_minutes": 15
+  },
+  "schema_version": 1,
+  "source_interactions": 819200,
+  "source_method": "sac-crossq",
+  "variants": {
+    "crossq-trend25": {
+      "kind": "trend",
+      "strength": 0.25
+    },
+    "crossq-trend50": {
+      "kind": "trend",
+      "strength": 0.5
+    },
+    "crossq-trend75": {
+      "kind": "trend",
+      "strength": 0.75
+    },
+    "crossq-uniform10": {
+      "kind": "uniform",
+      "strength": 0.1
+    }
+  }
+}

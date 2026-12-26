@@ -1,0 +1,17 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+&&\multicolumn{2}{c}{Two days, mixed meals}&\multicolumn{2}{c}{Seven days, hard meals}\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Cohort & Method & TIR (\%) & Reward & TIR (\%) & Reward \\
+\midrule
+Adults & Baseline PPO & 71.73 & 541.82 & 60.67 & 1847.77 \\
+ & Tuned PPO & \textcolor{SymTeal}{\textbf{74.35}} & \textcolor{SymTeal}{\textbf{544.50}} & \textcolor{SymTeal}{\textbf{62.51}} & 1860.20 \\
+ & SPO & 73.10 & 544.06 & 62.37 & \textcolor{SymTeal}{\textbf{1862.58}} \\
+ & TD3 & 40.72 & 411.98 & 40.61 & 1465.92 \\
+ & SAC & 6.49 & 411.27 & 6.69 & 1383.22 \\
+\midrule
+Adolescents & Baseline PPO & 63.68 & 513.10 & 58.09 & 1744.60 \\
+ & PPO (search) & 63.12 & 512.03 & 57.37 & 1738.53 \\
+ & SPO & \textcolor{SymTeal}{\textbf{64.73}} & \textcolor{SymTeal}{\textbf{514.52}} & \textcolor{SymTeal}{\textbf{59.33}} & \textcolor{SymTeal}{\textbf{1754.42}} \\
+ & SPO (baseline) & 63.74 & 513.58 & 58.68 & 1753.26 \\
+ & TD3 & 51.49 & 477.70 & 48.95 & 1648.88 \\
+ & SAC & 27.93 & 440.58 & 28.48 & 1491.69 \\
+\bottomrule\end{tabular*}

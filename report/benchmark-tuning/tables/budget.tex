@@ -1,0 +1,15 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+&&\multicolumn{3}{c}{819,200 decisions}&\multicolumn{3}{c}{8,192,000 decisions}\\\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Cohort & Method & TIR (SD) & Reward & Low & TIR (SD) & Reward & Low \\
+\midrule
+Adults & Baseline PPO & 45.93 (4.73) & 489.13 & 1.04 & 72.95 (1.97) & 543.29 & 7.35 \\
+ & SAC & 1.96 (0.96) & 378.97 & 0.00 & 16.59 (18.33) & 440.44 & 0.00 \\
+ & TD3 & 29.83 (3.77) & 433.91 & 1.74 & 64.46 (21.91) & 530.97 & 3.97 \\
+ & CrossQ variant & 65.28 (5.58) & 534.32 & 4.09 & 69.79 (20.82) & 538.19 & 4.50 \\
+\midrule
+Adolescents & Baseline PPO & 47.23 (2.86) & 476.69 & 0.58 & 65.17 (2.89) & 522.16 & 7.86 \\
+ & SAC & 29.13 (4.67) & 441.59 & 0.00 & 33.15 (8.30) & 458.25 & 0.00 \\
+ & TD3 & 37.36 (16.14) & 429.44 & 4.48 & 59.16 (12.55) & 506.25 & 6.29 \\
+ & CrossQ variant & 63.69 (1.85) & 517.21 & 4.06 & -- & -- & -- \\
+ & Predictive PPO & -- & -- & -- & 61.90 (4.14) & 516.01 & 7.26 \\
+\bottomrule\end{tabular*}

@@ -1,0 +1,35 @@
+\section{Glucose control without meal announcements}\label{sec:task}
+\subsection{What the controller can observe and change}
+We use GluCoEnv~\cite{gluco} to model each virtual subject $i$ as a partially observed controlled process. An unobserved state $x_t$ evolves under a simulator kernel $P_i(x_{t+1}\mid x_t,I_t)$ that includes meal disturbances. A noisy sensor reports glucose every five minutes. Each history entry averages the held sensor values within that interval. For each cohort of ten virtual subjects we train one policy. It receives $h_t\in[-1,1]^{12\times2}$, the last twelve sensor and applied insulin pairs, scaled using the intervals $[39,600]$ mg/dL and $[0,0.1]$ U/min. Subject identity, clock, planned meals and internal glucose are unavailable to the actor. Even a recurrent encoder in this study sees only that window.
+
+For the stochastic PPO actor, a latent draw $u_t$ with standard normal noise $z_t$ produces a bounded action $a_t$ and an insulin rate $I_t$ in units per minute,
+\begin{equation}
+ u_t=\mu_\theta(h_t)+\sigma_\theta(h_t)z_t,\qquad
+ a_t=\tanh u_t,\qquad I_t=0.1\,\frac{\exp(4(a_t+1))-1}{\exp(8)-1}.
+ \label{eq:action}
+\end{equation}
+All learners use the same physical map from $a_t$. During evaluation we transform the latent mean of the Gaussian policies. This need not equal the expected physical dose under stochastic sampling.
+
+\topic{Observation versus state.}
+Two identical histories can conceal different meals or residual insulin effects. Feedforward PPO treats the twelve pairs as a single vector. Recurrent PPO processes them in sequence, with a new initial state for each window. This comparison changes how the controller uses the available information while holding the information itself fixed.
+
+\subsection{The reward and evaluation measures answer different questions}
+Let $b_t$ be mean simulated interstitial glucose during the five minutes after a decision. The simulator assigns the step reward
+\begin{equation}
+ r(b)=\begin{cases}
+ -15 & b<40,\\
+ 1-0.1\big[1.509\big((\ln b)^{1.084}-5.381\big)\big]^2 & 40\le b\le600,\\
+ 0 & b>600 .
+ \end{cases}\label{eq:reward}
+\end{equation}
+Extreme steps reset the physiology. The evaluation clock continues. The training objective for a reward-maximizing learner is $J_\gamma(\theta)=\frac1{10}\sum_i \E_{\pi_\theta,P_i}[\sum_{t=0}^{\tau-1}\gamma^t r(b_t)]$, with an episode boundary at $\tau$. Entropy bonuses and cost penalties modify particular learners. The reported \emph{return} $R$ is the undiscounted sum of all scored step rewards, including those across resets.
+
+Let $g_m$ denote minute-level interstitial glucose. For a scored window of $M$ minutes our second outcome, time in range (TIR), is
+\begin{equation}
+ T=\frac{100}{M}\sum_{m=1}^{M}\ind\{70\le g_m\le180\}.
+ \label{eq:tir}
+\end{equation}
+We compute time below 70 and 54 and above 180 and 250 with strict inequalities. All thresholds use mg/dL. A low-40 event is an excursion below 40, counted on entry, including an excursion already present at the first scored minute. We report events and resets per 100 scored subject-days. A short low excursion need not trigger a reset.
+
+Because reward varies within the target interval and averages within a step, two policies with identical TIR can earn different returns. If Low and High denote the percentages below and above range, $\Delta T=-\Delta\mathrm{Low}_{70}-\Delta\mathrm{High}_{180}$ exactly. This identity lets us trace a TIR difference to time spent on each side of the range.
+\newpage

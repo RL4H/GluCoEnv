@@ -10,6 +10,7 @@
   <a href="#installation">Install</a> ·
   <a href="#first-simulation">Simulate</a> ·
   <a href="#train-independent-policies">Train</a> ·
+  <a href="research/benchmark/README.md">Reproduce the paper</a> ·
   <a href="#60-policy-ppo-benchmark">Run the benchmark</a> ·
   <a href="#citing">Cite</a>
 </p>
@@ -29,6 +30,20 @@ controllers in parallel.
 
 GluCoEnv is research software for simulation only. Do not use it to make
 treatment decisions or control a medical device.
+
+## Reproduce the benchmarking and tuning paper
+
+Follow the [manuscript experiment guide](research/benchmark/README.md) for the
+published schedule, learner implementations, testing instructions and new runs.
+The [paper and data](report/benchmark-tuning/README.md) include the measurements
+needed to rebuild all tables and figures on CPU. From this checkout, install
+the package with `python -m pip install -e '.[benchmark]'` after selecting
+the PyTorch build below. Then run
+
+```bash
+python -m research.benchmark plan
+python -m research.benchmark paper --output results/manuscript
+```
 
 ## Installation
 

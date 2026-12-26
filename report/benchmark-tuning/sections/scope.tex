@@ -1,0 +1,55 @@
+\section{Motivation and related work}\label{sec:motivation}
+An insulin command can affect glucose long after the controller issues it. In the meantime, a meal the controller cannot observe may raise glucose, and earlier insulin may still be acting. A controller can avoid many low readings by delivering less insulin, yet leave glucose high for much of the day. These features make a ranking by average reward alone difficult to interpret.
+
+Reinforcement learning (RL) offers several ways to address the problem. A learner can reuse past experience, learn from a fixed set of trajectories, encode recent history in a recurrent network or explicitly penalize unwanted outcomes. Before investing a large tuning budget in any one method, we asked which of these choices worked reliably under the same information and interaction limits.
+
+Consider two controllers with similar average time in range. One may reach that performance after a small number of simulated days but occasionally fail when training starts from a different random initialization. The other may learn more slowly and finish consistently. A study with a short budget could prefer the first controller, while a study that needs a reproducible reference could prefer the second. We measure both learning speed and the spread of final scores.
+
+\subsection{Why another comparison is useful}
+\topic{Controllers and simulators.}
+Fox et al.~\cite{fox} studied deep RL for closed-loop glucose control. G2P2C~\cite{g2p2c} combined glucose prediction and planning with policy learning. Here we examine prediction and planning separately. In the Hovorka model, Baldisseri et al.~\cite{hov} found that a method with two value estimates, TD3, led on several glucose outcomes. Kwon et al.~\cite{kwon} studied how changes in test conditions affect safety. A ranking in one simulator need not carry over when the controller sees a different history, follows a different reward or faces different meals. We fix the control interface in GluCoEnv~\cite{gluco} and vary the learner, training budget and evaluation schedule.
+
+\topic{The role of tuning.}
+Implementation choices can change the performance of policy optimization~\cite{andry}. Tuning and testing on the same random seeds risks overestimating a configuration's performance~\cite{eimer}. With few independent runs, the mean can also hide substantial uncertainty~\cite{agarwal}. We therefore distinguish the results used to choose settings from results obtained after fixing those settings and training again. We use the same virtual subjects throughout, so these tests measure reproducibility on known physiology.
+
+\subsection{Contributions}
+\topic{1. A benchmark across learning strategies.}
+We organize the 14 approaches in Table~\ref{tab:catalogue} by what they change, document which were screened or replicated, and compare training cost, glucose outcomes and variability across independent fits. Testing two budgets exposes a reversal in the ranking of PPO and CrossQ.
+
+\topic{2. A reproducible tuning study.}
+We select PPO from the longer comparison, evaluate 44 additional configurations in each cohort and report how each hyperparameter differs from baseline. We test the selected settings against competing objectives and examine how clipping and the number of training passes interact.
+
+\topic{3. A benchmark for subsequent experiments.}
+We provide the adult Tuned PPO configuration, the adolescent PPO reference and the seed-level measurements needed to reproduce the comparisons. We also examine which meal schedules and individual subjects account for the reported averages.
+\newpage
+\section{Which approaches did we compare?}\label{sec:catalogue}
+A \emph{policy} maps the available history to an action or a distribution over actions. An \emph{actor} implements the policy. A \emph{critic} predicts future reward. An on-policy learner updates from recent experience under its own policy. An off-policy learner can reuse older experience. An offline learner trains on a fixed dataset without collecting new interactions.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Fourteen benchmark entries. Some are adaptations or network choices within the same algorithm. The citations identify the sources of the ideas. Appendices~\ref{app:tuning} and~\ref{app:survey} specify what we implemented. A screen uses development data. A test uses fresh training seeds.}\label{tab:catalogue}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{44mm}Y>{\raggedright\arraybackslash}p{31mm}@{}}\toprule
+Method & What changes in learning & Evaluation\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Online policies and replay}}\\[2pt]
+Proximal policy optimization (PPO)~\cite{ppo} & Limit the incentive to change action probabilities too far in a single update. & Both budgets, tuning and tests\\\addlinespace[3pt]
+Soft actor-critic (SAC)~\cite{sac} & Reuse stored transitions and reward a broader distribution of actions. & Both budgets and tests\\\addlinespace[3pt]
+Twin delayed deep deterministic policy gradient (TD3)~\cite{td3} & Take the lower of two critic predictions and update the deterministic actor less frequently than the critics. & Both budgets and tests\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Value estimation and representations}}\\[2pt]
+CrossQ variant~\cite{crossq} & Normalize current and next inputs together when fitting SAC critics. & Both budgets, adult follow-up\\\addlinespace[3pt]
+Truncated quantile critics (TQC)~\cite{tqc} & Estimate a distribution of returns and remove its highest target values. & Long screen\\\addlinespace[3pt]
+SimBa variant~\cite{simba} & Add normalized residual layers to SAC so features can pass through successive layers. & Both screens\\\addlinespace[3pt]
+Windowed LSTM-PPO~\cite{ppo,lstm,rec} & Read the same twelve observations in order using a long short-term memory network. & Both screens\\\addlinespace[3pt]
+Predictive PPO~\cite{g2p2c,ppo} & Train the recurrent critic to predict the next sensor change as well as reward. & Both screens, adolescent test\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Learning from fixed data and model-based planning}}\\[2pt]
+Implicit Q-learning (IQL)~\cite{iql} & Give greater weight to logged actions estimated to be better than usual. & Short screen\\\addlinespace[3pt]
+Flow Q-learning (FQL)~\cite{fql} & Learn to transform noise into logged actions, then train a one-step actor. & Short screen\\\addlinespace[3pt]
+IQL with model-based lookahead~\cite{iql,pets} & Forecast outcomes with three learned models before choosing among nearby actions. & Short screen\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Alternative objectives and constraints}}\\[2pt]
+Simple policy optimization (SPO)~\cite{spo} & Penalize changes in action probability ratios with a quadratic term. & Tuning and tests\\\addlinespace[3pt]
+PPO-Lagrangian~\cite{ppo,lag} & Increase the penalty when the frequency of low readings or terminations exceeds a budget. & Adolescent screen\\\addlinespace[3pt]
+Constraint-sensitive policy optimization (CSPO)~\cite{cspo} & Scale each penalty by the sensitivity of its cost to policy changes. & Adolescent screen\\\bottomrule
+\end{tabularx}
+\end{minipage}
+
+We also varied the SAC network width, the frequency of replay updates, the data source for offline training and the duration over which PPO assigns credit. We treat these as settings within the corresponding entries. The last three rows entered after we selected PPO for tuning.
+\newpage

@@ -1,0 +1,796 @@
+{
+  "cohorts": {
+    "adolescent": {
+      "challenger": "spo-3",
+      "development_leader": "retain-original-references",
+      "five_seed_evidence": {
+        "ranking": [
+          {
+            "cohort": "adolescent",
+            "endpoints": {
+              "reward": {
+                "gain": 1.843522272310821,
+                "passed": false,
+                "positive_pairs": 3,
+                "reference": "ppo-feedforward",
+                "reference_mean": 253.7202507616137,
+                "relative_gain": 0.007265964253058095,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 1.0,
+                  "tar180_pct": -3.0329861111111143,
+                  "tbr54_pct": 0.240625,
+                  "tbr70_pct": 1.1472222222222221
+                },
+                "safety_failures": [
+                  "tbr70_pct",
+                  "tbr54_pct",
+                  "resets_per_100_days"
+                ]
+              },
+              "tir_pct": {
+                "gain": 1.8857638888888815,
+                "passed": false,
+                "positive_pairs": 3,
+                "reference": "ppo-feedforward",
+                "reference_mean": 62.43680555555556,
+                "relative_gain": 0.030202760569019667,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 1.0,
+                  "tar180_pct": -3.0329861111111143,
+                  "tbr54_pct": 0.240625,
+                  "tbr70_pct": 1.1472222222222221
+                },
+                "safety_failures": [
+                  "tbr70_pct",
+                  "tbr54_pct",
+                  "resets_per_100_days"
+                ]
+              }
+            },
+            "means": {
+              "high600_per_100_days": 7.5,
+              "low40_per_100_days": 0.0,
+              "low54_per_100_days": 7.5,
+              "mean_glucose_mg_dl": 172.9566943474478,
+              "observed_cgm54_pct": 0.7135416666666666,
+              "resets_per_100_days": 7.5,
+              "reward": 255.56377303392452,
+              "tar180_pct": 33.33611111111111,
+              "tar250_pct": 18.08888888888889,
+              "tbr54_pct": 0.38993055555555556,
+              "tbr70_pct": 2.3413194444444443,
+              "tir_pct": 64.32256944444444
+            },
+            "method": "ppo-refine-01",
+            "passed": false,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": 0.007265964253058095,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 61.16840277777778
+          },
+          {
+            "cohort": "adolescent",
+            "endpoints": {
+              "reward": {
+                "gain": 0.5663088678917916,
+                "passed": false,
+                "positive_pairs": 3,
+                "reference": "ppo-feedforward",
+                "reference_mean": 253.7202507616137,
+                "relative_gain": 0.002232020763781582,
+                "safety_differences": {
+                  "low40_per_100_days": 0.5,
+                  "resets_per_100_days": 4.5,
+                  "tar180_pct": -4.067361111111111,
+                  "tbr54_pct": 0.4913194444444444,
+                  "tbr70_pct": 3.0711805555555554
+                },
+                "safety_failures": [
+                  "tbr70_pct",
+                  "tbr54_pct",
+                  "low40_per_100_days",
+                  "resets_per_100_days"
+                ]
+              },
+              "tir_pct": {
+                "gain": 0.9961805555555543,
+                "passed": false,
+                "positive_pairs": 3,
+                "reference": "ppo-feedforward",
+                "reference_mean": 62.43680555555556,
+                "relative_gain": 0.015955021188090158,
+                "safety_differences": {
+                  "low40_per_100_days": 0.5,
+                  "resets_per_100_days": 4.5,
+                  "tar180_pct": -4.067361111111111,
+                  "tbr54_pct": 0.4913194444444444,
+                  "tbr70_pct": 3.0711805555555554
+                },
+                "safety_failures": [
+                  "tbr70_pct",
+                  "tbr54_pct",
+                  "low40_per_100_days",
+                  "resets_per_100_days"
+                ]
+              }
+            },
+            "means": {
+              "high600_per_100_days": 10.5,
+              "low40_per_100_days": 0.5,
+              "low54_per_100_days": 14.0,
+              "mean_glucose_mg_dl": 171.12406318661903,
+              "observed_cgm54_pct": 1.253472222222222,
+              "resets_per_100_days": 11.0,
+              "reward": 254.2865596295055,
+              "tar180_pct": 32.30173611111111,
+              "tar250_pct": 17.97951388888889,
+              "tbr54_pct": 0.640625,
+              "tbr70_pct": 4.2652777777777775,
+              "tir_pct": 63.43298611111111
+            },
+            "method": "ppo-refine-03",
+            "passed": false,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": 0.002232020763781582,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 61.88715277777778
+          },
+          {
+            "cohort": "adolescent",
+            "endpoints": {
+              "reward": {
+                "gain": -1.5214851742761368,
+                "passed": false,
+                "positive_pairs": 0,
+                "reference": "ppo-feedforward",
+                "reference_mean": 253.7202507616137,
+                "relative_gain": -0.005996703730620497,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": 2.0038194444444457,
+                  "tbr54_pct": -0.002083333333333326,
+                  "tbr70_pct": -0.5086805555555555
+                },
+                "safety_failures": [
+                  "tar180_pct"
+                ]
+              },
+              "tir_pct": {
+                "gain": -1.4951388888888886,
+                "passed": false,
+                "positive_pairs": 0,
+                "reference": "ppo-feedforward",
+                "reference_mean": 62.43680555555556,
+                "relative_gain": -0.023946434728447645,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": 2.0038194444444457,
+                  "tbr54_pct": -0.002083333333333326,
+                  "tbr70_pct": -0.5086805555555555
+                },
+                "safety_failures": [
+                  "tar180_pct"
+                ]
+              }
+            },
+            "means": {
+              "high600_per_100_days": 6.5,
+              "low40_per_100_days": 0.0,
+              "low54_per_100_days": 2.0,
+              "mean_glucose_mg_dl": 185.17458235324753,
+              "observed_cgm54_pct": 0.11631944444444445,
+              "resets_per_100_days": 6.5,
+              "reward": 252.19876558733756,
+              "tar180_pct": 38.37291666666667,
+              "tar250_pct": 20.896527777777777,
+              "tbr54_pct": 0.14722222222222223,
+              "tbr70_pct": 0.6854166666666667,
+              "tir_pct": 60.94166666666667
+            },
+            "method": "spo-3",
+            "passed": false,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": -0.023946434728447645,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 59.24305555555556
+          }
+        ],
+        "receipts": {
+          "dev/adolescent/ppo-feedforward/seed-61001/complete.json": "aefde1746d3bd3f1c22211d8aa000f72698636b589fa7dab90cdc6bb8c243591",
+          "dev/adolescent/ppo-feedforward/seed-61002/complete.json": "c293be122453ef1ac2931885f321fb2d1123caf0b1df10b43535c85d06c8eed7",
+          "dev/adolescent/ppo-feedforward/seed-61003/complete.json": "d1dcf43aadfd30538bb10627b98201c10b9725fee2042de189fcfed6121c5de4",
+          "dev/adolescent/ppo-feedforward/seed-61004/complete.json": "84c15e68f498eae7bd0c5f93aceaf2f2ba32aafc3e6da79291b4782acb8ddf07",
+          "dev/adolescent/ppo-feedforward/seed-61005/complete.json": "2d164c2e75bffec231c6a91f4abc1feb575e9ded373abe6066ed7b6421c5f2ec",
+          "dev/adolescent/ppo-refine-01/seed-61001/complete.json": "1ef204b36845bb4235248fb3acd06070f76c10a471846304aa92b707495a552c",
+          "dev/adolescent/ppo-refine-01/seed-61002/complete.json": "639d36d6d2112d5eaeb93ff601ecc0ceaff132964fd8c6adaadad25960d4e306",
+          "dev/adolescent/ppo-refine-01/seed-61003/complete.json": "e562da4d4bed7cb00c6e388781623a1835047ca7b254ec6de54e9196ea1d2c0f",
+          "dev/adolescent/ppo-refine-01/seed-61004/complete.json": "f00c50237c35cefcc2c1c9991b2eef0b0dafe635942cfe0bfcf09b21e46533d0",
+          "dev/adolescent/ppo-refine-01/seed-61005/complete.json": "e75a328233b7b89bf3a88cd6aa5781fae49651a8aff1376f67b6c71478bbea04",
+          "dev/adolescent/ppo-refine-03/seed-61001/complete.json": "a053f03b93edfff93f7ab32c58203e706ede8dfd32244fafdc20c2d81356dffe",
+          "dev/adolescent/ppo-refine-03/seed-61002/complete.json": "e2baf209752ba8d330d1780e0da733729196d2b811095b758f55603d7eb3f423",
+          "dev/adolescent/ppo-refine-03/seed-61003/complete.json": "40cc2ab13a74a713de32b752870233914e8fe8ea3e6cc96dc97c01f0a1a1c30e",
+          "dev/adolescent/ppo-refine-03/seed-61004/complete.json": "dc98fb2a02cb4588ebaeebdf8f976c54a1a8196012b8612772bf31007de841c6",
+          "dev/adolescent/ppo-refine-03/seed-61005/complete.json": "46e21dae818798989d7a969eaa5722e5a613769df441a22d3afd0abf46bdd991",
+          "dev/adolescent/sac/seed-61001/complete.json": "9fc6ad32a495f1b71fc5ee284ef59cbe89ede7469f45601b7642376738e3c449",
+          "dev/adolescent/sac/seed-61002/complete.json": "d1efcc2525f1f09428d3d0b8847a166b95be8c36331bce4ad28a884ba92ad24d",
+          "dev/adolescent/sac/seed-61003/complete.json": "fd5b192db952a18fd7594bbf97316257453694925e6653e53c1f995ea4abc05a",
+          "dev/adolescent/sac/seed-61004/complete.json": "82adf0b47dccdc8457959513cfd56188d75801e81cec8296163b19af0331039f",
+          "dev/adolescent/sac/seed-61005/complete.json": "91c9a879e9b42a61374cb4913fc33f014aeab1c4caf26f965c16da6098ffa528",
+          "dev/adolescent/spo-3/seed-61001/complete.json": "83201f1399c1de81b63979a6688fb37394423a3a567b93ef5754f967b42ed81b",
+          "dev/adolescent/spo-3/seed-61002/complete.json": "4684377be1feb4fe614eedbbbef38a2dc2d7374bfdc878b4379e16752e42e204",
+          "dev/adolescent/spo-3/seed-61003/complete.json": "9f54596137510b1ed76a64dce158b5e7b2afdcf92fd716be2fe77e420aac0f74",
+          "dev/adolescent/spo-3/seed-61004/complete.json": "0d6d51434fa5cdc5e65665d931fc9db71318ad1972a89ff298cee2e49a83c0f1",
+          "dev/adolescent/spo-3/seed-61005/complete.json": "3a94f6d92d6a366ae4c77bf690da5c85419ed0369ffeb9c7e838fd4ee1cd7ac5",
+          "dev/adolescent/td3/seed-61001/complete.json": "1ead6fd1c922295a989c86b1ffc12e7278c53e61e0df1e4117fb25f8fa2851b9",
+          "dev/adolescent/td3/seed-61002/complete.json": "e4a63b0ccaa7e7c94f0084b330d176c0d20bf7073bfa48b40922f2df23be48c2",
+          "dev/adolescent/td3/seed-61003/complete.json": "bbc0074b942905bcd881962d284eaa358993f8a6486a07cfbdb126804496d426",
+          "dev/adolescent/td3/seed-61004/complete.json": "b991c4e85853cf661685a05d6c9bd8c927a41e0e4979341067cc4bbe3231635e",
+          "dev/adolescent/td3/seed-61005/complete.json": "5bb291ad05dddaa0d93031a638ba602a95e8afacb28d2f7e9b1f79db9b13e60f"
+        },
+        "recipes": {
+          "ppo-feedforward": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adolescent",
+            "method": "ppo-feedforward",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "ppo-refine-01": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adolescent",
+            "method": "ppo-refine-01",
+            "overrides": {
+              "clip": 0.2,
+              "entropy_coef": 0.001,
+              "epochs": 10,
+              "gae_lambda": 0.9,
+              "gamma": 0.995,
+              "lr": 0.0002211466152677713
+            },
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "ppo-refine-03": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adolescent",
+            "method": "ppo-refine-03",
+            "overrides": {
+              "clip": 0.2,
+              "entropy_coef": 0.001,
+              "epochs": 10,
+              "gae_lambda": 0.9,
+              "gamma": 0.99,
+              "lr": 0.0002764332690847141
+            },
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "sac": {
+            "algorithm": "sac",
+            "cohort": "adolescent",
+            "method": "sac",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "spo-3": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adolescent",
+            "method": "spo-3",
+            "overrides": {
+              "clip": 0.2,
+              "entropy_coef": 0.001,
+              "epochs": 10,
+              "gae_lambda": 0.9,
+              "gamma": 0.995,
+              "lr": 0.0002211466152677713
+            },
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {
+              "epsilon": 0.3,
+              "kind": "spo"
+            }
+          },
+          "td3": {
+            "algorithm": "td3",
+            "cohort": "adolescent",
+            "method": "td3",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          }
+        }
+      },
+      "recipes": {
+        "ppo-feedforward": {
+          "algorithm": "ppo-feedforward",
+          "cohort": "adolescent",
+          "method": "ppo-feedforward",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "ppo-refine-01": {
+          "algorithm": "ppo-feedforward",
+          "cohort": "adolescent",
+          "method": "ppo-refine-01",
+          "overrides": {
+            "clip": 0.2,
+            "entropy_coef": 0.001,
+            "epochs": 10,
+            "gae_lambda": 0.9,
+            "gamma": 0.995,
+            "lr": 0.0002211466152677713
+          },
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "sac": {
+          "algorithm": "sac",
+          "cohort": "adolescent",
+          "method": "sac",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "spo-3": {
+          "algorithm": "ppo-feedforward",
+          "cohort": "adolescent",
+          "method": "spo-3",
+          "overrides": {
+            "clip": 0.2,
+            "entropy_coef": 0.001,
+            "epochs": 10,
+            "gae_lambda": 0.9,
+            "gamma": 0.995,
+            "lr": 0.0002211466152677713
+          },
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {
+            "epsilon": 0.3,
+            "kind": "spo"
+          }
+        },
+        "td3": {
+          "algorithm": "td3",
+          "cohort": "adolescent",
+          "method": "td3",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        }
+      },
+      "status": {
+        "ppo-refine-01": "exploratory",
+        "spo-3": "exploratory"
+      },
+      "tuned": "ppo-refine-01"
+    },
+    "adult": {
+      "challenger": "crossq-base-100",
+      "development_leader": "ppo-c-15",
+      "five_seed_evidence": {
+        "ranking": [
+          {
+            "cohort": "adult",
+            "endpoints": {
+              "reward": {
+                "gain": 1.5655767297744774,
+                "passed": true,
+                "positive_pairs": 4,
+                "reference": "ppo-feedforward",
+                "reference_mean": 271.0258003474772,
+                "relative_gain": 0.00577648595730473,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": -2.35798611111111,
+                  "tbr54_pct": -0.38576388888888885,
+                  "tbr70_pct": -0.34895833333333304
+                },
+                "safety_failures": []
+              },
+              "tir_pct": {
+                "gain": 2.7069444444444457,
+                "passed": true,
+                "positive_pairs": 3,
+                "reference": "ppo-feedforward",
+                "reference_mean": 71.74826388888889,
+                "relative_gain": 0.03772836160379415,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": -2.35798611111111,
+                  "tbr54_pct": -0.38576388888888885,
+                  "tbr70_pct": -0.34895833333333304
+                },
+                "safety_failures": []
+              }
+            },
+            "means": {
+              "high600_per_100_days": 0.0,
+              "low40_per_100_days": 0.0,
+              "low54_per_100_days": 6.5,
+              "mean_glucose_mg_dl": 145.7786138349374,
+              "observed_cgm54_pct": 0.6180555555555556,
+              "resets_per_100_days": 0.0,
+              "reward": 272.59137707725165,
+              "tar180_pct": 22.557986111111113,
+              "tar250_pct": 3.0440972222222222,
+              "tbr54_pct": 0.15729166666666666,
+              "tbr70_pct": 2.9868055555555557,
+              "tir_pct": 74.45520833333333
+            },
+            "method": "ppo-c-15",
+            "passed": true,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": 0.00577648595730473,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 72.32118055555556
+          },
+          {
+            "cohort": "adult",
+            "endpoints": {
+              "reward": {
+                "gain": 0.6466078163683733,
+                "passed": true,
+                "positive_pairs": 4,
+                "reference": "ppo-feedforward",
+                "reference_mean": 271.0258003474772,
+                "relative_gain": 0.0023857795661496777,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": -0.15243055555555785,
+                  "tbr54_pct": -0.38402777777777775,
+                  "tbr70_pct": -0.09583333333333321
+                },
+                "safety_failures": []
+              },
+              "tir_pct": {
+                "gain": 0.24826388888888573,
+                "passed": true,
+                "positive_pairs": 1,
+                "reference": "ppo-feedforward",
+                "reference_mean": 71.74826388888889,
+                "relative_gain": 0.0034602076124567037,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 0.0,
+                  "tar180_pct": -0.15243055555555785,
+                  "tbr54_pct": -0.38402777777777775,
+                  "tbr70_pct": -0.09583333333333321
+                },
+                "safety_failures": []
+              }
+            },
+            "means": {
+              "high600_per_100_days": 0.0,
+              "low40_per_100_days": 0.0,
+              "low54_per_100_days": 4.0,
+              "mean_glucose_mg_dl": 147.92403066164917,
+              "observed_cgm54_pct": 0.6527777777777777,
+              "resets_per_100_days": 0.0,
+              "reward": 271.67240816384555,
+              "tar180_pct": 24.763541666666665,
+              "tar250_pct": 3.4194444444444443,
+              "tbr54_pct": 0.15902777777777777,
+              "tbr70_pct": 3.2399305555555555,
+              "tir_pct": 71.99652777777777
+            },
+            "method": "ppo-b-04",
+            "passed": true,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": 0.0023857795661496777,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 68.45138888888889
+          },
+          {
+            "cohort": "adult",
+            "endpoints": {
+              "reward": {
+                "gain": -10.323418740007298,
+                "passed": false,
+                "positive_pairs": 2,
+                "reference": "ppo-feedforward",
+                "reference_mean": 271.0258003474772,
+                "relative_gain": -0.038090169743145615,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 1.5,
+                  "tar180_pct": 13.406944444444441,
+                  "tbr54_pct": -0.5142361111111111,
+                  "tbr70_pct": -2.9340277777777777
+                },
+                "safety_failures": [
+                  "resets_per_100_days",
+                  "tar180_pct"
+                ]
+              },
+              "tir_pct": {
+                "gain": -10.472916666666663,
+                "passed": false,
+                "positive_pairs": 2,
+                "reference": "ppo-feedforward",
+                "reference_mean": 71.74826388888889,
+                "relative_gain": -0.14596752728240614,
+                "safety_differences": {
+                  "low40_per_100_days": 0.0,
+                  "resets_per_100_days": 1.5,
+                  "tar180_pct": 13.406944444444441,
+                  "tbr54_pct": -0.5142361111111111,
+                  "tbr70_pct": -2.9340277777777777
+                },
+                "safety_failures": [
+                  "resets_per_100_days",
+                  "tar180_pct"
+                ]
+              }
+            },
+            "means": {
+              "high600_per_100_days": 1.5,
+              "low40_per_100_days": 0.0,
+              "low54_per_100_days": 1.0,
+              "mean_glucose_mg_dl": 175.63295796238052,
+              "observed_cgm54_pct": 0.04861111111111112,
+              "resets_per_100_days": 1.5,
+              "reward": 260.7023816074699,
+              "tar180_pct": 38.322916666666664,
+              "tar250_pct": 12.578472222222222,
+              "tbr54_pct": 0.028819444444444446,
+              "tbr70_pct": 0.4017361111111111,
+              "tir_pct": 61.27534722222222
+            },
+            "method": "crossq-base-100",
+            "passed": false,
+            "phase": "dev",
+            "require_every_pair": false,
+            "score": -0.14596752728240614,
+            "seeds": [
+              61001,
+              61002,
+              61003,
+              61004,
+              61005
+            ],
+            "worst_tir_pct": 43.604166666666664
+          }
+        ],
+        "receipts": {
+          "dev/adult/crossq-base-100/seed-61001/complete.json": "73b165260c3221bc9600896bcbcec5bc30830f16d872b8ad41fa146d78a6d153",
+          "dev/adult/crossq-base-100/seed-61002/complete.json": "1dcf5d4199bfad24b5eb38f7fe0fdb31aba22d32493364d800602dbe1a2edacf",
+          "dev/adult/crossq-base-100/seed-61003/complete.json": "25686a8a7ed51e17e139049e093a1d36220f9436c403ad547db7d3df8676477b",
+          "dev/adult/crossq-base-100/seed-61004/complete.json": "07d437391a7547a63a0cd6ea17b1d949e206f5cf7d89c5428e65e4ed9600bf01",
+          "dev/adult/crossq-base-100/seed-61005/complete.json": "bc18863c50c81292689fd518a2818195d2acd990f62be627eda75ea94b10819d",
+          "dev/adult/ppo-b-04/seed-61001/complete.json": "7fa9c5aaf4164c01b132df6121b22ae8e422f41d9ff7890fd158226280e14939",
+          "dev/adult/ppo-b-04/seed-61002/complete.json": "51754b0937d6dd4f3a37edad0d03db70983d70ff38b2959aab164164853693fa",
+          "dev/adult/ppo-b-04/seed-61003/complete.json": "be59b7187575fec8c80709b92599f8d029ac50b5bd08e873ea9d3ece94330e1e",
+          "dev/adult/ppo-b-04/seed-61004/complete.json": "0f0770ae04997513827b0de80477986170c426635817a21d2afa1375ecee45e2",
+          "dev/adult/ppo-b-04/seed-61005/complete.json": "02fb3e569e2ffe22aefc164d2c84216f8a1f0039951ee44b565616f35d845715",
+          "dev/adult/ppo-c-15/seed-61001/complete.json": "2015917c3d7989fd11b8ec73dfa626e42c2868338cb6891ecbaac456b40276e3",
+          "dev/adult/ppo-c-15/seed-61002/complete.json": "2354d7afd0ad6d1d5ef76b3bf5cab29ca9622d429485b00306aa52a1f591e675",
+          "dev/adult/ppo-c-15/seed-61003/complete.json": "967bd9e258a7028105b54488c33ab579737d6f11e950f29b292ccfe9fee57699",
+          "dev/adult/ppo-c-15/seed-61004/complete.json": "a72c14f0470c8a43675efa914cc110a0e9b8e9647ee3ce45460f0c3cb4a9e7ff",
+          "dev/adult/ppo-c-15/seed-61005/complete.json": "b6ec05c0e2cebe1f62e88bf95c20b514ce1b52190013988b0d4affce90c23cfa",
+          "dev/adult/ppo-feedforward/seed-61001/complete.json": "575576586150c6f03b60692218d47800a62d49ff829cd0fcea31c1def765c462",
+          "dev/adult/ppo-feedforward/seed-61002/complete.json": "7d34b7b36743d304ad2dc93e61d066ce3d3dab781e0f786a09142ce1e43e9d8e",
+          "dev/adult/ppo-feedforward/seed-61003/complete.json": "651d6a711b925ba88281fd6bb7bafacc7c94c98eefeb582181ddcd8750abed45",
+          "dev/adult/ppo-feedforward/seed-61004/complete.json": "5348e98e82cfebe579b500f96416061d6d8b217c44e2ad7ea3aaba477c61ba0b",
+          "dev/adult/ppo-feedforward/seed-61005/complete.json": "e8dfd232d3fc934eed01f2a2dccdfca9a6a65b36aff9911d76a894e1c08cb339",
+          "dev/adult/sac/seed-61001/complete.json": "21b580c763addf12ed7125c6d935fc8d218cb70fe84fe877a53ffed5290e092d",
+          "dev/adult/sac/seed-61002/complete.json": "005952b3c311753f25b9c53adddb2e670e813fb470ed17c2fff00990fb343f65",
+          "dev/adult/sac/seed-61003/complete.json": "d3512b240b62a3eb9458122077b9a95932a79f042fa001816d4d9c98a75e017e",
+          "dev/adult/sac/seed-61004/complete.json": "4b6cd3f0c30a44b01bdc4c919845b5acb38108d805b111bb7c4431746b3790fe",
+          "dev/adult/sac/seed-61005/complete.json": "abb391c0a0914a694c841ca910b73999b8d8acc4474d2a86572daf6571258af1",
+          "dev/adult/td3/seed-61001/complete.json": "1e2e1b4c3c21b979f0e1645da813162280486cbc092d3d818fdd8ea6af5b8bbe",
+          "dev/adult/td3/seed-61002/complete.json": "df6efd1d2e083e248b0137ae9f978731b73cfda47c39d5ac42e6c6eca1542f77",
+          "dev/adult/td3/seed-61003/complete.json": "400c015f2706beb480573074428163fbbb057fca37f9de3c6d3cde71f93b0b0e",
+          "dev/adult/td3/seed-61004/complete.json": "e0b39c4b5fbac9b469d47ac8629a176259c682b2435f586de27a127384b3a5aa",
+          "dev/adult/td3/seed-61005/complete.json": "8e542d3687f917c2e6e9a5ece8b0f06b924f496b1af8a8addc9de91640eff8f8"
+        },
+        "recipes": {
+          "crossq-base-100": {
+            "algorithm": "sac-crossq",
+            "cohort": "adult",
+            "method": "crossq-base-100",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {
+              "actor_lr_scale": 1.0,
+              "kind": "crossq",
+              "weight_normalization": false
+            }
+          },
+          "ppo-b-04": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adult",
+            "method": "ppo-b-04",
+            "overrides": {
+              "clip": 0.1,
+              "entropy_coef": 0.001,
+              "epochs": 5,
+              "gae_lambda": 0.95,
+              "gamma": 0.995,
+              "lr": 0.0002571260972275
+            },
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "ppo-c-15": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adult",
+            "method": "ppo-c-15",
+            "overrides": {
+              "clip": 0.1,
+              "entropy_coef": 0.001,
+              "epochs": 10,
+              "gae_lambda": 0.95,
+              "gamma": 0.995,
+              "lr": 0.0002372824171268572
+            },
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "ppo-feedforward": {
+            "algorithm": "ppo-feedforward",
+            "cohort": "adult",
+            "method": "ppo-feedforward",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "sac": {
+            "algorithm": "sac",
+            "cohort": "adult",
+            "method": "sac",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          },
+          "td3": {
+            "algorithm": "td3",
+            "cohort": "adult",
+            "method": "td3",
+            "overrides": {},
+            "phase": "dev",
+            "seed": 61001,
+            "variant": {}
+          }
+        }
+      },
+      "recipes": {
+        "crossq-base-100": {
+          "algorithm": "sac-crossq",
+          "cohort": "adult",
+          "method": "crossq-base-100",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {
+            "actor_lr_scale": 1.0,
+            "kind": "crossq",
+            "weight_normalization": false
+          }
+        },
+        "ppo-c-15": {
+          "algorithm": "ppo-feedforward",
+          "cohort": "adult",
+          "method": "ppo-c-15",
+          "overrides": {
+            "clip": 0.1,
+            "entropy_coef": 0.001,
+            "epochs": 10,
+            "gae_lambda": 0.95,
+            "gamma": 0.995,
+            "lr": 0.0002372824171268572
+          },
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "ppo-feedforward": {
+          "algorithm": "ppo-feedforward",
+          "cohort": "adult",
+          "method": "ppo-feedforward",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "sac": {
+          "algorithm": "sac",
+          "cohort": "adult",
+          "method": "sac",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        },
+        "td3": {
+          "algorithm": "td3",
+          "cohort": "adult",
+          "method": "td3",
+          "overrides": {},
+          "phase": "dev",
+          "seed": 61001,
+          "variant": {}
+        }
+      },
+      "status": {
+        "crossq-base-100": "exploratory",
+        "ppo-c-15": "qualified"
+      },
+      "tuned": "ppo-c-15"
+    }
+  },
+  "cost_budgets_sha256": "2f1d9ed761406248626d9b99f160c6403a4b577557d356b9b8f5ae56706f634d",
+  "created_utc": "2026-12-19T10:00:04.534399+00:00",
+  "decisions_sha256": {
+    "extension-plan.json": "851af6a85211cb9243e498a013bf3b9a4d9fa8376d610cea045d65495e11134f",
+    "ppo-extension-plan.json": "d32eea3ac2acfa1f0d1c3c5f3e222099b276423923d618dc8cd4b84067a7469e",
+    "refinement-plan.json": "64d509b0e7db32960b1b35375920d2e433a72b00cea70d56ab0a590eb3e5d1a0",
+    "tuned-ppo.json": "6db1620603e17a1e25ccbf0f38961d2fd8d8e5eca2cdcc05f80f965d774ca3fa"
+  },
+  "dev_jobs": 252,
+  "extra_plans": {
+    "06b-plan.json": "2bb4f8ac6377f179022cc7f2f7f91e713ab22eea9200907cee02357b82da9ba6",
+    "06c-plan.json": "f9002f3d290cf3fa018904f31592fc44fbc1ac04e7d876c845f856ce53108f5e"
+  },
+  "protocol_sha256": "48a558fc5f4b88b3cc17ecfa2daa17be0e67d67954e1360d7aa7a2c58fccc3ae"
+}

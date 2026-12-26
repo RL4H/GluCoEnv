@@ -62,7 +62,7 @@ class _Encoder(nn.Module):
                     nn.init.orthogonal_(parameter)
                 else:
                     nn.init.zeros_(parameter)
-        elif kind == 'mlp':
+        elif kind in ('mlp', 'residual-mlp'):
             self.network = nn.Sequential(
                 nn.Flatten(start_dim=1),
                 nn.Linear(math.prod(obs_shape), hidden, dtype=torch.float32, device='cpu'), nn.Tanh(),
@@ -72,12 +72,16 @@ class _Encoder(nn.Module):
                     nn.init.orthogonal_(module.weight, math.sqrt(2))
                     nn.init.zeros_(module.bias)
         else:
-            raise ValueError('encoder must be windowed-lstm or mlp')
+            raise ValueError('encoder must be windowed-lstm, mlp or residual-mlp')
 
     def forward(self, observations):
         if self.kind == 'windowed-lstm':
             _, (hidden, _) = self.network(observations)
             return hidden[-1]
+        if self.kind == 'residual-mlp':
+            net = self.network
+            first = net[2](net[1](net[0](observations)))
+            return (first + net[4](net[3](first))) * math.sqrt(.5)
         return self.network(observations)
 
 
@@ -97,15 +101,25 @@ class _Actor(nn.Module):
 
 
 class _Critic(nn.Module):
-    def __init__(self, obs_shape, encoder, hidden):
+    def __init__(self, obs_shape, encoder, hidden, predict_cgm=False):
         super().__init__()
         self.encoder = _Encoder(obs_shape, encoder, hidden)
         self.head = nn.Linear(hidden, 1, dtype=torch.float32, device='cpu')
         nn.init.orthogonal_(self.head.weight, 1.)
         nn.init.zeros_(self.head.bias)
+        if predict_cgm:
+            # Match the base PPO initialization and training RNG under paired seeds.
+            with torch.random.fork_rng(devices=[]):
+                self.prediction = nn.Linear(hidden + 1, 1, dtype=torch.float32, device='cpu')
+                nn.init.orthogonal_(self.prediction.weight, .01)
+                nn.init.zeros_(self.prediction.bias)
 
     def forward(self, observations):
         return self.head(self.encoder(observations))
+
+    def predictive_forward(self, observations, actions):
+        features = self.encoder(observations)
+        return self.head(features), self.prediction(torch.cat((features, actions), dim=-1))
 
 
 class PPOAgent:
@@ -115,6 +129,8 @@ class PPOAgent:
     and next_values. Optional values are the collection-time value predictions;
     if absent, the unchanged pre-update critic computes them. truncated is an
     optional time-limit mask distinct from physiological termination.
+    With prediction_coef > 0, next_cgm supplies the newest sample in the next
+    normalized public observation. Episode boundaries are masked in the loss.
     """
     algorithm = 'ppo'
     policy_version = 'tanh-gaussian-v1'
@@ -122,7 +138,7 @@ class PPOAgent:
     def __init__(self, obs_shape, device='cpu', encoder='windowed-lstm', hidden=64, lr=3e-4,
                  gamma=.99, gae_lambda=.95, clip=.2, entropy_coef=.001, value_coef=.5,
                  epochs=5, minibatch_size=1024, max_grad_norm=.5, target_kl=.03,
-                 initial_log_std=-.5, log_std_min=-5., log_std_max=2.):
+                 initial_log_std=-.5, log_std_min=-5., log_std_max=2., prediction_coef=0.):
         obs_shape = tuple(int(size) for size in obs_shape)
         if not obs_shape or min(obs_shape) <= 0 or min(hidden, epochs, minibatch_size) < 1:
             raise ValueError('Observation dimensions, hidden size, epochs and minibatch size must be positive')
@@ -136,15 +152,21 @@ class PPOAgent:
             raise ValueError('Learning rate, clipping norm, value weight and KL target must be positive')
         if not log_std_min <= initial_log_std <= log_std_max:
             raise ValueError('Initial log standard deviation must lie inside its explicit bounds')
+        if not math.isfinite(prediction_coef) or prediction_coef < 0:
+            raise ValueError('Prediction coefficient must be finite and nonnegative')
+        if prediction_coef and (len(obs_shape) != 2 or obs_shape[-1] != 2):
+            raise ValueError('CGM prediction requires observations with (history, CGM/insulin) dimensions')
         self.config = dict(obs_shape=list(obs_shape), device=str(torch.device(device)), encoder=encoder,
                            hidden=int(hidden), lr=float(lr), gamma=float(gamma), gae_lambda=float(gae_lambda),
                            clip=float(clip), entropy_coef=float(entropy_coef), value_coef=float(value_coef),
                            epochs=int(epochs), minibatch_size=int(minibatch_size), max_grad_norm=float(max_grad_norm),
                            target_kl=target_kl, initial_log_std=float(initial_log_std),
                            log_std_min=float(log_std_min), log_std_max=float(log_std_max))
+        if prediction_coef:
+            self.config['prediction_coef'] = float(prediction_coef)
         self.device, self.obs_shape = torch.device(device), obs_shape
         self.actor = _Actor(obs_shape, encoder, hidden, initial_log_std, log_std_min, log_std_max).to(self.device)
-        self.critic = _Critic(obs_shape, encoder, hidden).to(self.device)
+        self.critic = _Critic(obs_shape, encoder, hidden, predict_cgm=bool(prediction_coef)).to(self.device)
         self.actor_optimizer = torch.optim.Adam(self.actor.parameters(), lr=lr, eps=1e-5)
         self.critic_optimizer = torch.optim.Adam(self.critic.parameters(), lr=lr, eps=1e-5)
         self.counters = dict(rollout_updates=0, interactions=0, actor_updates=0, critic_updates=0,
@@ -201,6 +223,8 @@ class PPOAgent:
 
     def _prepare(self, rollout):
         required = ('obs', 'actions', 'raw_actions', 'old_log_probs', 'rewards', 'terminated', 'next_values')
+        if 'prediction_coef' in self.config:
+            required += ('next_cgm',)
         if any(key not in rollout for key in required):
             raise ValueError(f'Rollout requires {required}')
         observations = torch.as_tensor(rollout['obs'], dtype=torch.float32, device=self.device).detach()
@@ -237,6 +261,13 @@ class PPOAgent:
             raise ValueError('Normalized actions must equal tanh(raw_actions); physical insulin is not a policy action')
         return result
 
+    def _actor_advantages(self, data, normalized_advantages):
+        return normalized_advantages
+
+    def _actor_objective(self, ratio, advantages):
+        clip = self.config['clip']
+        return torch.minimum(ratio * advantages, ratio.clamp(1 - clip, 1 + clip) * advantages)
+
     def update(self, rollout):
         data = self._prepare(rollout)
         with torch.no_grad():
@@ -248,10 +279,15 @@ class PPOAgent:
             normalized_advantages = (advantages - advantage_mean) / (advantage_std + 1e-8)
         count = data['obs'].shape[0] * data['obs'].shape[1]
         flat = {key: value.reshape(count, *value.shape[2:]) for key, value in data.items()}
-        advantages = normalized_advantages.reshape(count, 1)
+        advantages = self._actor_advantages(data, normalized_advantages).reshape(count, 1)
         returns = returns.reshape(count, 1)
+        prediction_coef = self.config.get('prediction_coef', 0.)
+        if prediction_coef:
+            prediction_valid = ~(flat['terminated'] | flat['truncated'])
+            # The standard CGM normalization makes one target unit equal 18 mg/dL.
+            cgm_delta = 10. * (flat['next_cgm'] - flat['obs'][:, -1, 0:1])
         # Metrics stay on the learner device until the rollout update finishes.
-        sums = torch.zeros(6, dtype=torch.float32, device=self.device)
+        sums = torch.zeros(7 if prediction_coef else 6, dtype=torch.float32, device=self.device)
         actor_steps = critic_steps = actor_examples = critic_examples = kl_samples = 0
         actor_stopped = False
         # Match the float32 tensor comparison while reading KL just once per minibatch.
@@ -278,8 +314,7 @@ class PPOAgent:
                         actor_stopped = True
                     else:
                         minibatch_advantages = advantages[indices]
-                        objective = torch.minimum(ratio * minibatch_advantages,
-                                                  ratio.clamp(1 - self.config['clip'], 1 + self.config['clip']) * minibatch_advantages)
+                        objective = self._actor_objective(ratio, minibatch_advantages)
                         # Current-policy Monte Carlo entropy of the TRANSFORMED
                         # density, not Gaussian entropy or old-action cross entropy.
                         _, entropy_log_prob, _ = sample_tanh_normal(mean, log_std)
@@ -296,12 +331,23 @@ class PPOAgent:
                         sums[2] += norm.detach()
                         actor_steps += 1
                         actor_examples += len(indices)
-                predictions = self.critic(observations)
+                if prediction_coef:
+                    predictions, cgm_prediction = self.critic.predictive_forward(observations, flat['actions'][indices])
+                    valid = prediction_valid[indices]
+                    errors = F.smooth_l1_loss(cgm_prediction, cgm_delta[indices], reduction='none')
+                    prediction_error = errors.masked_fill(~valid, 0.).sum()
+                    auxiliary_loss = prediction_coef * prediction_error / valid.sum().clamp_min(1)
+                    sums[6] += prediction_error.detach()
+                else:
+                    predictions = self.critic(observations)
                 critic_loss = F.mse_loss(predictions, returns[indices])
-                if not math.isfinite(critic_loss.item()):
+                weighted_loss = self.config['value_coef'] * critic_loss
+                if prediction_coef:
+                    weighted_loss = weighted_loss + auxiliary_loss
+                if not math.isfinite(weighted_loss.item()):
                     raise FloatingPointError('PPO critic loss is nonfinite')
                 self.critic_optimizer.zero_grad(set_to_none=True)
-                (self.config['value_coef'] * critic_loss).backward()
+                weighted_loss.backward()
                 norm = nn.utils.clip_grad_norm_(self.critic.parameters(), self.config['max_grad_norm'], error_if_nonfinite=True)
                 self.critic_optimizer.step()
                 sums[3] += critic_loss.detach()
@@ -317,6 +363,9 @@ class PPOAgent:
                       sums[4] / critic_steps, sums[5] / max(kl_samples, 1),
                       advantage_mean, advantage_std, returns_variance, explained_variance,
                       data['rewards'].mean()]
+            if prediction_coef:
+                valid_examples = prediction_valid.sum() * self.config['epochs']
+                values.append(sums[6] / valid_examples.clamp_min(1))
             numbers = torch.stack(values).cpu().tolist()
         if not all(math.isfinite(number) for number in numbers):
             raise FloatingPointError('PPO update metrics are nonfinite')
@@ -329,6 +378,8 @@ class PPOAgent:
         keys = ('actor_loss', 'entropy', 'actor_grad_norm', 'critic_loss', 'critic_grad_norm',
                 'approx_kl', 'advantage_mean', 'advantage_std', 'returns_variance',
                 'explained_variance', 'reward_mean')
+        if prediction_coef:
+            keys += ('prediction_loss',)
         return dict(zip(keys, numbers), actor_steps=actor_steps, critic_steps=critic_steps,
                     actor_early_stopped=actor_stopped, rollout_transitions=count, **self.counters)
 

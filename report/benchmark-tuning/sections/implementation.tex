@@ -1,0 +1,68 @@
+\section{Implementation and hyperparameters}\label{app:tuning}
+\subsection{Shared settings and controls}
+\begin{minipage}{\linewidth}
+\captionof{table}{Baseline and search configurations at full learning-rate precision. Values shared across all three columns are repeated to make the training budget and model size explicit.}\label{tab:exact}
+\footnotesize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Field & Baseline PPO & Tuned PPO & PPO (search)\\\midrule
+Cohort & Both & Adults & Adolescents\\
+Learning rate & 0.0003 & 0.0002372824171268572 & 0.0002211466152677713\\
+Clip / epochs & 0.2 / 5 & 0.1 / 10 & 0.2 / 10\\
+Discount / GAE decay & 0.99 / 0.95 & 0.995 / 0.95 & 0.995 / 0.90\\
+Entropy weight & 0.001 & 0.001 & 0.001\\\midrule
+Hidden units, each network & $64,64$ & $64,64$ & $64,64$\\
+Simulations $\times$ steps & $160\times128$ & $160\times128$ & $160\times128$\\
+Minibatch / rollout size & 1,024 / 20,480 & 1,024 / 20,480 & 1,024 / 20,480\\
+Maximum actor steps & 40,000 & 80,000 & 80,000\\
+Training decisions & 8,192,000 & 8,192,000 & 8,192,000\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\topic{Shared PPO design.}
+Separate actor and value networks use two 64-unit hidden layers with tanh activations. The hidden weights use orthogonal initialization with gain $\sqrt{2}$, and the mean head has gain 0.01. Biases start at zero. A Gaussian actor starts with a single learned log standard deviation of $-0.5$, bounded to $[-5,2]$. The value loss weight is 0.5. Each optimizer is Adam with coefficients $(0.9,0.999)$, numerical stabilizer $10^{-5}$, no weight decay and gradient norm limit 0.5. The flattened rollout has 20,480 samples. We reshuffle minibatches of 1,024 each epoch. To limit large changes, we stop actor updates using the minibatch estimate $\widehat{\E}[\rho-1-\log\rho]$ of Kullback--Leibler (KL) divergence, a measure of policy change, with threshold 0.03. Critic updates finish the schedule. The entropy estimate uses samples from the transformed policy.
+
+\topic{Replay controls.}
+For SAC and TD3 the discount is 0.99, learning rate $3\times10^{-4}$, hidden width 64, target averaging rate 0.005, replay capacity $10^6$, warm-up 10,000 and minibatch size 256. One critic update follows each 32 new transitions in aggregate. SAC learns an entropy temperature initialized to 0.2 with target entropy $-1$. TD3 adds exploration noise of scale 0.1, smooths target actions with noise of scale 0.2 clipped at 0.5 and updates the actor every second critic step.
+
+\subsection{How to reproduce the search}
+For a unit-cube coordinate $u_1$, the initial learning rate was $9\times10^{-5}\,10^{u_1}$. A scrambled six-dimensional Sobol sequence (seed 63019) supplied the first 12 of 16 points. Remaining coordinates selected equal-width bins in this order,
+\[
+\begin{array}{rlrl}
+ \epsilon &\in\{0.1,0.2,0.3\}, & \text{epochs}&\in\{3,5,10\},\\
+ \beta &\in\{0,10^{-4},10^{-3},10^{-2}\},&
+ \gamma&\in\{0.98,0.99,0.995,0.999\},\\
+ \lambda&\in\{0.90,0.95,0.97,0.99\}.&&
+\end{array}
+\]
+Four local probes changed the leading rate by factors 0.8 and 1.25 or moved the discount or trace decay one grid level. The next 12 single changes cycled through the two leading new settings and baseline PPO. The final 16 joint changes cycled through the leading three and baseline PPO, using a separate scrambled net (seed 63411). Learning rates varied log-uniformly by factors 0.60--1.67 within the original bounds. Each other field kept its value for the lower half of its coordinate and otherwise drew an alternative from those anchors, using registered levels when unanimous. Duplicate configurations were excluded. The search ended after this wave. All retained settings and optimizer fields are included in \texttt{II-settings.json}.
+\newpage
+\subsection{Alternative objectives and their search budgets}\label{app:costs}
+\topic{SPO and replay changes.}
+SPO~\cite{spo} maximizes $\rho Y-|Y|(\rho-1)^2/(2\epsilon_s)$ plus the inherited entropy term, keeping the same policy stopping rule. We tested $\epsilon_s\in\{0.1,0.2,0.3\}$ on each selected Study II parent. Study III used 0.3. For adult CrossQ we crossed full or half actor learning rate with an optional projection of each hidden critic weight row to unit Euclidean norm after each update. The projection left biases and output weights unchanged. We use $Y$ for the standardized advantage, $c$ for the clipped ratio and $P(Y)$ for the PPO term in Eq.~\eqref{eq:ppo}.
+
+\topic{PPO-Lagrangian.}
+In adolescents the costs were a pre-action sensor measurement below 54 and a termination flag. Baseline PPO supplied rates $b_1=53395/3276800$ and $b_2=237/3276800$ from training. These positive budgets define normalized excess $e_j=(\hat c_j-b_j)/b_j$, where $\hat c_j$ is the observed rate. From zero, update multipliers $\nu_j\leftarrow\max(0,\nu_j+\eta e_j)$ for $\eta\in\{0.001,0.01,0.1\}$. We trained separate value functions for each cost. The clipped objective uses $(Y-\sum_j\nu_j A^c_j)/(1+\sum_j\nu_j)$, with standardized cost advantages $A^c_j$. This uses integral feedback from constrained policy optimization~\cite{lag}.
+
+\topic{Constraint-sensitive policy optimization (CSPO).}
+The one-setting adaptation~\cite{cspo} fixed $\eta=0.01$. Let $U_j(\rho)=\widehat{\E}\max(\rho A^c_j,c A^c_j)$ and $v_j=e_j+U_j(\rho)-U_j(1)$. The reward objective before entropy becomes
+\[
+ \frac{\widehat{\E}P(Y)-\sum_j\{\nu_jv_j+0.005\,w_j[\max(0,v_j)]^2\}}{1+\sum_j\nu_j}.
+\]
+The sensitivity $w_j$ uses the reciprocal of the squared full-rollout cost gradient norm plus $10^{-8}$ in the denominator, clipped to $[0.01,10]$ and smoothed with 0.9 weight on its previous value. We adapted the surrogate to normalized per-decision rates. The original study's theoretical guarantees do not carry over.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Study II two-seed development means. The ordering of entries within cells follows the setting column. The projected and unprojected CrossQ rows use the same two actor rates.}\label{tab:costs}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr r@{}}\toprule
+Cohort & Method & Setting & TIR (\%) & Return\\\midrule
+Adult & CrossQ & Full, half & 76.11, 51.02 & 273.16, 251.50\\
+ & Projected CrossQ & Full, half & 70.39, 69.48 & 270.19, 269.92\\
+ & SPO & 0.1, 0.2, 0.3 & 60.83, 66.88, 72.00 & 265.50, 269.39, 271.57\\\midrule
+Adolescent & SPO & 0.1, 0.2, 0.3 & 55.69, 56.86, 61.13 & 246.06, 247.25, 251.78\\
+ & Lagrangian & 0.001, 0.01, 0.1 & 38.40, 36.61, 36.93 & 232.29, 216.91, 216.96\\
+ & CSPO & 0.01 & 35.68 & 230.72\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+Five-seed development extended all three original controls, two PPO settings and one algorithmic challenger per cohort. The leading single change and Tuned PPO reached 72.00 and 74.46\% TIR. The two adolescent local settings reached 64.32 and 63.43\%. Unprojected full-rate adult CrossQ fell to 61.28\%. Adolescent SPO at 0.3 reached 60.94\%. Selection used only development outcomes. We locked five settings per cohort and retained the strongest original controls for the direct comparisons.
+\newpage

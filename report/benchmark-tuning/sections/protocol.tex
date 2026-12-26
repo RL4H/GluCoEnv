@@ -1,0 +1,36 @@
+\section{Simulator, randomization and decision rules}\label{app:protocol}
+\subsection{Fixed task and scenario distribution}
+The task uses the GluCoEnv continuous-infusion history interface with GuardianRT sensor simulation, float32 arithmetic and the fused fourth-order Runge--Kutta solver at 32 substeps. Cohorts are the ten numbered virtual adults and ten numbered virtual adolescents (001--010 within each cohort). Histories are clipped to the normalized bounds. Each controller sees only its own observation. Training gives each subject and each of the two training scenarios equal numbers of parallel environments.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Daily meal configuration. Entries are carbohydrate amount means in grams from the simulator presets. The final two columns are occurrence probabilities for each main meal or snack opportunity. A dash disables a snack.}\label{tab:meals}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Scenario & Breakfast & Lunch & Dinner & Each snack & Meal probability & Snack probability\\\midrule
+Easy &30&60&70&--&0.95&0\\
+Moderate&45&70&80&10&0.95&0.30\\
+Hard&60&80&100&30&0.95&0.30\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+The configured time centers are 7, 9.5, 12, 15, 18 and 21.5 hours. Their windows are $[5,9]$, $[9,10]$, $[10,14]$, $[14,16]$, $[16,20]$ and $[20,23]$ hours. Main meals use a time scale of 60 minutes and an amount scale of 10 g. Snacks use 30 minutes and 5 g. Each evaluation draw fixes a daily schedule, repeated over days and retained through resets. The sensor sequence is distinct from the underlying interstitial glucose used for scoring.
+
+\subsection{Seed assignments}
+A scenario bank fixes the subjects, meal realizations and evaluation streams used by all methods in a comparison. We use separate draws for development, test and stress. Studies II and III reserve a further bank to track fresh training. A seed match pairs two stochastic fits under a common design. Once policies diverge their states need not coincide.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Inclusive seed ranges. In each column, the right endpoint abbreviates only the changing suffix. The two Study I main tiers used their own validation draws for tracking. The adult checkpoint replication is separate.}\label{tab:seeds}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Study & Train, dev. & Train, fresh & Validation & Tracking & Test & Stress\\\midrule
+I short &17001--2&17101--3&31001--2&31001--2&41001--4&--\\
+I long &17201--2&17301--5&32001--2&32001--2&42001--4&47001--4\\
+I replication&--&17401--5&32001--2&--&46001--4&--\\
+II&61001--5&62001--5&71001--2&72001--2&81001--4&91001--4\\
+III&12100001--5&12200001--10&12300001--2&12400001--2&12500001--4&12600001--4\\\bottomrule
+\end{tabular*}
+\end{minipage}
+
+\subsection{Aggregation and ranking}
+For metric $X$ let $X_{sijr}$ denote one policy seed $s$, subject $i$, scenario $j$ and realization $r$. Equal lengths and draw counts give $\bar X_s=10^{-1}\sum_i (JD)^{-1}\sum_{j=1}^J\sum_{r=1}^D X_{sijr}$. We average these $\bar X_s$ over seeds. A development ordering score is $\min_{X\in\{T,R\}}(\bar X-\bar X_{\rm ref})/|\bar X_{\rm ref}|$, with positive reference means here. Safety is checked separately against each required reference. All calculations use full precision. Ranks by mean TIR in the appendix are descriptive.
+\newpage

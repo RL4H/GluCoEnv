@@ -1,0 +1,40 @@
+\section{Computational cost and reproducibility}\label{app:repro}
+\subsection{Training cost}
+We used an NVIDIA GeForce RTX 2080 SUPER. Study I collected 910,950,400 online decisions across the benchmark and related checks. Tables~\ref{tab:short} and~\ref{tab:long} give its measured costs by algorithm. Study II used 302 fits with 2,473,984,000 decisions and 100 separate evaluations. Training occupied 13.38 device-hours and the full study 13.99. Two interrupted projected CrossQ runs resumed with their earlier work charged.
+
+Our Study III subset contains 132 development fits, 110 fresh fits and 220 evaluations. These 242 fits consumed 1,982,464,000 decisions. Their allocated device time including separate evaluations was 8.48 hours. This is the share attributed to the included configurations in a shared schedule. It is not a measurement of a standalone rerun.
+
+\tbl[footnotesize]{timing}{Fresh training only. Elapsed minutes give mean (SD) process time for a policy under the observed schedule. Share allocates each occupied second among concurrent workers and then among their policies. Actor steps are the mean number of actor optimizer updates.}
+
+Fits in a group share process time. Adding elapsed times would count a busy second more than once. A larger training group can take longer to finish while completing more policies per hour. For example, adult Tuned PPO took 6.96 minutes per fit in Study II and 14.60 in Study III. Their allocated shares were 65.35 and 63.47 seconds. A comparison of elapsed minutes alone would misrepresent this change in scheduling.
+\newpage
+\subsection{Efficient execution}
+The implementation simulated independent policies together. Each policy retained its own random streams, state, weights, optimizer and rollout. In Study II, two PPO workers completed 38,646 decisions per second over two fits including startup and evaluation. Comparing equivalent steady training windows, the same two-worker design achieved 42,073 decisions per second and one worker with eight policies achieved 235,090. These rates apply to their measured workloads.
+
+For Study III, a 32-rollout check measured 23,673 transitions per second with a single-policy reference and 239,119 across eight policies using joint simulation with the original per-policy matrix operations. A faster stacked implementation differed on 792 reset indicators starting at rollout 17. We excluded it. The chosen execution path used CUDA graphs to replay repeated operations without changing the per-policy interaction budget.
+
+\subsection{Reusable research configurations}
+The accompanying archive contains four JSON files in \texttt{settings/}. Each file records the agent, both optimizers, the simulator and training configuration, and the replication training seeds. Model identifiers and checkpoint digests are in \texttt{analysis/checks/fresh-models.csv}.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{PPO configuration files. Names refer to the settings in Table~\ref{tab:ppo}. Each row specifies a cohort-level training run with ten available replication seeds.}\label{tab:files}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+File & Intended comparison\\\midrule
+\texttt{adult-tuned-ppo.json} & Adult performance benchmark\\
+\texttt{adult-baseline-ppo.json} & Adult reference for the original decision rule\\
+\texttt{adolescent-baseline-ppo.json} & Strongest PPO configuration for adolescents\\
+\texttt{adolescent-search-ppo.json} & Adolescent exploratory search result\\\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\subsection{Code and evidence}
+The simulator is under \texttt{glucoenv/}. Its \texttt{learning/} directory contains \texttt{ppo.py} and \texttt{offpolicy.py}. The study runners are in \texttt{research/}. The README maps these paths to the archived releases. The identifiers below give the Study I release and the Study II and III fresh training revisions.
+
+\begingroup\small
+Study I\quad\texttt{36a455a03c953c11ff7f2bb7e76fa726b68efdc3}\\
+Study II\quad\texttt{8ac6cb9b2fde5c0f828113bd3fe13b5c2fc0cdf6}\\
+Study III\quad\texttt{974e1824361728ed477b9d8042b02c381935ab33}
+\endgroup
+
+The analysis scripts reproduce the tables and vector figures from the supplied extracts. Checks use 355 Study I score records, all 402 Study II endpoints and 27,280 subject--scenario records from the Study III subset. Original model weights, raw trajectories and training code remain in the separate research archive. These checks verify the saved results and their aggregation. They cannot validate the simulator against human physiology.

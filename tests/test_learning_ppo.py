@@ -146,6 +146,28 @@ class ResearchPPOTests(unittest.TestCase):
         self.assertEqual(metrics['critic_steps'], 1)
         compare_nested(self, actor, agent.actor.state_dict())
 
+    def test_cgm_prediction_masks_reset_observations_and_restores_head(self):
+        torch.manual_seed(35)
+        agent = PPOAgent((12, 2), hidden=8, epochs=2, minibatch_size=3, prediction_coef=.25)
+        rollout = make_rollout(agent)
+        rollout['next_cgm'] = rollout['obs'][:, :, -1, 0:1].tanh()
+        rollout['truncated'] = torch.zeros_like(rollout['terminated'])
+        rollout['truncated'][2, 1] = True
+        rng = torch.random.get_rng_state()
+        before = agent.checkpoint_state()
+        metrics = agent.update(rollout)
+        after = agent.checkpoint_state()
+        self.assertGreater(metrics['prediction_loss'], 0.)
+        self.assertFalse(torch.equal(before['critic']['prediction.weight'], after['critic']['prediction.weight']))
+
+        restored = PPOAgent(**before['config'])
+        restored.load_checkpoint_state(before)
+        invalid = rollout['terminated'] | rollout['truncated']
+        rollout['next_cgm'] = rollout['next_cgm'].masked_fill(invalid, -1.)
+        torch.random.set_rng_state(rng)
+        self.assertEqual(metrics, restored.update(rollout))
+        compare_nested(self, after, restored.checkpoint_state())
+
     def test_full_checkpoint_and_restored_global_rng_reproduce_next_update_exactly(self):
         for encoder in ('mlp', 'windowed-lstm'):
             torch.manual_seed(44)

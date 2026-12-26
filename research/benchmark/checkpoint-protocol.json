@@ -1,0 +1,90 @@
+{
+  "analysis": {
+    "best_validation_rule": "Maximize adult equal-patient interstitial TIR on the existing long development bank across the scheduled training checkpoints, including initialization. Keep the earliest checkpoint on ties.",
+    "checkpoint_rules": [
+      "final",
+      "best-validation"
+    ],
+    "cohort": "adult",
+    "comparison": "Within each checkpoint rule match on the five model seeds and apply the original safety and improvement criteria versus the strongest PPO, SAC or TD3 reference for each endpoint. Also report the direct paired comparison of checkpoint rules within each learner.",
+    "interpretation": "Fresh adult five-seed checkpoint-selection replication. Both rules charge the full 8,192,000-interaction fit. A held-out result cannot influence either checkpoint rule.",
+    "safety_rule": "For each efficacy claim, use the PPO/SAC/TD3 baseline with the highest value of that efficacy endpoint as its sole reference on the same cohort, phase and paired seed set. Against that reference a method must show no increase in cohort mean TBR below 70 or 54, no increase in low40 excursion rate per scored patient-day, no increase in terminal rate per scored patient-day, and at most +1 percentage point of TAR above 180. These simulation criteria are relative to the chosen reference."
+  },
+  "baselines": [
+    "ppo-feedforward",
+    "sac",
+    "td3"
+  ],
+  "candidates": [
+    "sac-crossq"
+  ],
+  "cohorts": {
+    "adolescent": 10,
+    "adult": 10
+  },
+  "hard_deadline_utc": "2026-12-18T21:52:59Z",
+  "schema_version": 1,
+  "started_utc": "2026-12-18T12:38:54Z",
+  "test": {
+    "burnin_minutes": 1440,
+    "hard_wall_cap_seconds": 1800,
+    "scenarios": [
+      "easy",
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 2880,
+    "seeds": [
+      46001,
+      46002,
+      46003,
+      46004
+    ]
+  },
+  "training": {
+    "checkpoint_interval_seconds": 900,
+    "checkpoint_interval_updates": 60000,
+    "checkpoint_keep_recent": 64,
+    "confirmation_seeds": [],
+    "device": "cuda",
+    "dtype": "float32",
+    "epochs": 5,
+    "hard_wall_cap_seconds": 5400,
+    "horizon": 128,
+    "learning_starts": 10000,
+    "minibatch_size": 1024,
+    "n_envs": 160,
+    "replay_batch_size": 256,
+    "replay_capacity": 1000000,
+    "scenarios": [
+      "easy",
+      "moderate"
+    ],
+    "screening_seeds": [
+      17401,
+      17402,
+      17403,
+      17404,
+      17405
+    ],
+    "solver": "rk4-fused",
+    "substeps": 32,
+    "threads": 1,
+    "total_transitions": 8192000,
+    "utd_denominator": 32,
+    "utd_numerator": 1
+  },
+  "validation": {
+    "burnin_minutes": 0,
+    "interval_transitions": 1638400,
+    "scenarios": [
+      "moderate",
+      "hard"
+    ],
+    "score_minutes": 1440,
+    "seeds": [
+      32001,
+      32002
+    ]
+  }
+}

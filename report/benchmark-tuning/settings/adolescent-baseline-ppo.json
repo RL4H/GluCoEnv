@@ -1,0 +1,139 @@
+{
+  "agent": {
+    "clip": 0.2,
+    "device": "cuda",
+    "encoder": "mlp",
+    "entropy_coef": 0.001,
+    "epochs": 5,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden": 64,
+    "initial_log_std": -0.5,
+    "log_std_max": 2.0,
+    "log_std_min": -5.0,
+    "lr": 0.0003,
+    "max_grad_norm": 0.5,
+    "minibatch_size": 1024,
+    "obs_shape": [
+      12,
+      2
+    ],
+    "target_kl": 0.03,
+    "value_coef": 0.5
+  },
+  "checkpoint": "final",
+  "cohort": "adolescent",
+  "evaluation": "Deterministic latent mean. See Appendix A for draws and windows.",
+  "name": "adolescent-baseline-ppo",
+  "optimizer": {
+    "actor_optimizer": [
+      {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "capturable": false,
+        "differentiable": false,
+        "eps": 1e-05,
+        "foreach": null,
+        "fused": null,
+        "lr": 0.0003,
+        "maximize": false,
+        "weight_decay": 0
+      }
+    ],
+    "critic_optimizer": [
+      {
+        "amsgrad": false,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "capturable": false,
+        "differentiable": false,
+        "eps": 1e-05,
+        "foreach": null,
+        "fused": null,
+        "lr": 0.0003,
+        "maximize": false,
+        "weight_decay": 0
+      }
+    ]
+  },
+  "training": {
+    "action_curve": 8.0,
+    "actor_delay": 2,
+    "algorithm": "ppo-feedforward",
+    "checkpoint_interval_seconds": 900.0,
+    "checkpoint_interval_updates": 60000,
+    "checkpoint_keep_recent": 64,
+    "clip": 0.2,
+    "compile": false,
+    "device": "cuda",
+    "dtype": "float32",
+    "entropy_coef": 0.001,
+    "epochs": 5,
+    "eval_burnin_minutes": 0,
+    "eval_interval_seconds": 0.0,
+    "eval_interval_transitions": 1638400,
+    "eval_scenarios": [
+      "moderate",
+      "hard"
+    ],
+    "eval_score_minutes": 1440,
+    "gae_lambda": 0.95,
+    "gamma": 0.99,
+    "hidden": 64,
+    "holdout_by_protocol_seed": true,
+    "horizon": 128,
+    "learning_starts": 10000,
+    "lr": 0.0003,
+    "max_grad_norm": 0.5,
+    "max_insulin": 0.1,
+    "minibatch_size": 1024,
+    "n_envs": 160,
+    "replay_batch_size": 256,
+    "replay_capacity": 1000000,
+    "solver": "rk4-fused",
+    "study_config_sha256": null,
+    "substeps": 32,
+    "target_kl": 0.03,
+    "task_version": "continuous-infusion-history-v1",
+    "tau": 0.005,
+    "test_patients": [
+      "adolescent#001",
+      "adolescent#002",
+      "adolescent#003",
+      "adolescent#004",
+      "adolescent#005",
+      "adolescent#006",
+      "adolescent#007",
+      "adolescent#008",
+      "adolescent#009",
+      "adolescent#010"
+    ],
+    "threads": 1,
+    "total_transitions": 8192000,
+    "training_scenarios": [
+      "easy",
+      "moderate"
+    ],
+    "utd_denominator": 32,
+    "utd_numerator": 1,
+    "value_coef": 0.5,
+    "wall_seconds": null
+  },
+  "training_seeds": [
+    12200001,
+    12200002,
+    12200003,
+    12200004,
+    12200005,
+    12200006,
+    12200007,
+    12200008,
+    12200009,
+    12200010
+  ]
+}

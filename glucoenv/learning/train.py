@@ -25,16 +25,18 @@ import torch
 
 from glucoenv import T1DEnv
 from glucoenv.env.scenario import Scenario
+from .candidates import SAC_VARIANTS
 from .checkpoint import load_checkpoint, save_checkpoint
 from .evaluation import evaluate_policy, make_evaluation_bank
-from .offpolicy import SACAgent, TD3Agent
+from .offpolicy import TD3Agent
 from .ppo import PPOAgent
+from .variants import variant_factory
 from .batch_memory import check_batch_memory
 from .provenance import canonical_hash, continuation_identity, source_identity
 from .replay import ReplayBuffer
 from .task import TASK_VERSION, normalize_observation, normalized_to_insulin
 
-ALGORITHMS = ('ppo-windowed-lstm', 'ppo-feedforward', 'sac', 'td3')
+ALGORITHMS = ('ppo-windowed-lstm', 'ppo-feedforward', 'ppo-predictive-lstm', *SAC_VARIANTS, 'td3')
 
 
 @dataclass(frozen=True)
@@ -88,8 +90,13 @@ class TrainConfig:
     study_config_sha256: str | None = None
     task_version: str = TASK_VERSION
     holdout_by_protocol_seed: bool = False
+    variant: dict | None = None
 
     def validate(self):
+        if self.variant is not None:
+            allowed = {'ppo-feedforward': ('spo', 'lag', 'cspo', 'residual'), 'sac-crossq': ('crossq',)}
+            if not isinstance(self.variant, dict) or self.variant.get('kind') not in allowed.get(self.algorithm, ()):
+                raise ValueError('Training variant does not match algorithm')
         if self.algorithm not in ALGORITHMS:
             raise ValueError('Unknown algorithm')
         if (self.total_transitions is None) == (self.wall_seconds is None):
@@ -314,12 +321,21 @@ def _make_environment(config):
 def _make_agent(config, obs_shape):
     common = dict(obs_shape=obs_shape, device=config.device, hidden=config.hidden, lr=config.lr, gamma=config.gamma)
     if config.algorithm.startswith('ppo'):
-        return PPOAgent(**common, encoder='windowed-lstm' if config.algorithm == 'ppo-windowed-lstm' else 'mlp',
-                        gae_lambda=config.gae_lambda, clip=config.clip, entropy_coef=config.entropy_coef,
-                        value_coef=config.value_coef, epochs=config.epochs, minibatch_size=config.minibatch_size,
-                        max_grad_norm=config.max_grad_norm, target_kl=config.target_kl)
-    if config.algorithm == 'sac':
-        return SACAgent(**common, tau=config.tau)
+        predictive = {'prediction_coef': .25} if config.algorithm == 'ppo-predictive-lstm' else {}
+        encoder = 'mlp' if config.algorithm == 'ppo-feedforward' else 'windowed-lstm'
+        factory = PPOAgent
+        if config.variant:
+            if config.variant['kind'] == 'residual':
+                encoder = 'residual-mlp'
+            else:
+                factory = variant_factory(config.variant)
+        return factory(**common, encoder=encoder,
+                       gae_lambda=config.gae_lambda, clip=config.clip, entropy_coef=config.entropy_coef,
+                       value_coef=config.value_coef, epochs=config.epochs, minibatch_size=config.minibatch_size,
+                       max_grad_norm=config.max_grad_norm, target_kl=config.target_kl, **predictive)
+    if config.algorithm in SAC_VARIANTS:
+        factory = variant_factory(config.variant) if config.variant else SAC_VARIANTS[config.algorithm]
+        return factory(**common, tau=config.tau)
     return TD3Agent(**common, tau=config.tau, actor_delay=config.actor_delay)
 
 
@@ -618,6 +634,13 @@ def run_training(config, output, *, resume=None, attempt_wall_cap_seconds=None,
         safe = False
         began = time.perf_counter()
         metrics = {key: _number(value) for key, value in agent.update(batch).items()}
+        if ppo:
+            # Log public-sensor and reset counts for paired constraint budgets.
+            # Use the actual sensor bounds, not normalize_observation's defaults.
+            low = env.sensor.min()
+            threshold = 2 * (54. - low) / (env.sensor.max() - low) - 1
+            metrics['observed_cgm54_count'] = int((batch['obs'][..., -1, 0] < threshold).sum().item())
+            metrics['reset_count'] = int(batch['terminated'].sum().item())
         synchronize()
         state['phase_seconds']['optimization'] += time.perf_counter() - began
         state['updates'] += 1
@@ -670,10 +693,16 @@ def run_training(config, output, *, resume=None, attempt_wall_cap_seconds=None,
             replay = ReplayBuffer(config.replay_capacity, obs_shape, device=device, generator=generator)
         normalize = lambda value: normalize_observation(value, cgm_min=env.sensor.min(), cgm_max=env.sensor.max(), max_insulin=config.max_insulin)
         bank = make_evaluation_bank('validation', config.eval_patients, config.eval_scenarios, config.eval_seeds)
+        pending = {key: [] for key in ('obs', 'actions', 'raw_actions', 'old_log_probs', 'values',
+                                        'rewards', 'terminated', 'next_values')}
+        if config.algorithm == 'ppo-predictive-lstm':
+            pending['next_cgm'] = []
+        if getattr(agent, 'needs_next_observation', False):
+            pending['next_obs'] = []
         state = dict(
             interactions=0, updates=0, actor_updates=0, critic_updates=0,
             actor_optimizer_examples=0, critic_optimizer_examples=0, utd_credit=0,
-            obs=normalize(observations), pending={key: [] for key in ('obs', 'actions', 'raw_actions', 'old_log_probs', 'values', 'rewards', 'terminated', 'next_values')},
+            obs=normalize(observations), pending=pending,
             checkpoint_sequence=0, last_checkpoint_updates=0, next_checkpoint_elapsed=config.checkpoint_interval_seconds,
             evaluation_count=0, evaluation_attempts=0, initial_evaluation_done=False,
             last_evaluation_complete=False, last_evaluation_interactions=-1, last_evaluation_updates=-1,
@@ -785,6 +814,10 @@ def run_training(config, output, *, resume=None, attempt_wall_cap_seconds=None,
                     values = dict(obs=obs, actions=action, raw_actions=sample['raw_action'],
                                   old_log_probs=sample['log_prob'], values=sample['value'],
                                   rewards=rewards, terminated=terminated, next_values=agent.value(following))
+                    if config.algorithm == 'ppo-predictive-lstm':
+                        values['next_cgm'] = following[:, -1, 0:1]
+                    if 'next_obs' in state['pending']:
+                        values['next_obs'] = following
                     for key, value in values.items():
                         state['pending'][key].append(value.detach().clone())
                 else:
